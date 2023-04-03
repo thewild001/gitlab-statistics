@@ -1,0 +1,4 @@
+deb http://debian.uci.cu/debian buster main contrib non-free
+deb http://debian.uci.cu/debian buster-updates main contrib non-free
+deb http://debian.uci.cu/debian buster-backports main contrib non-free
+deb http://debian.uci.cu/debian buster-proposed-updates main contrib non-free

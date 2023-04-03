@@ -1,0 +1,40 @@
+version: '3.2'
+
+
+networks:
+  django_backend_network:
+    external:
+      name: server_network
+
+services:
+
+  django-backend:
+    hostname: django-backend
+    image: django-backend:0.0.1
+    working_dir: /usr/src/app
+    ports:
+      - 8010:8000
+       
+    # command: sh -c "python manage.py makemigrations &&
+    #                 python manage.py migrate &&
+    #                 python manage.py collectstatic --noinput &&
+    #                 python manage.py runserver 0.0.0.0:8000" 
+
+    # command: sh -c "python manage.py makemigrations &&
+    #                 python manage.py migrate &&
+    #                 python manage.py collectstatic --noinput &&
+    #                 daphne -b 0.0.0.0 -p 8000 project.asgi:application" 
+        
+    command: sh -c "python manage.py makemigrations &&
+                    python manage.py migrate &&
+                    python manage.py compilemessages &&
+                    python manage.py collectstatic --noinput &&
+                    python manage.py loaddata provinces &&
+                    python -m gunicorn project.asgi:application  -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --preload" 
+
+    networks:
+        - django_backend_network
+    env_file:
+      - variables.env
+    volumes:
+      - .:/usr/src/app

@@ -1,0 +1,36 @@
+# pull official base image
+FROM python:3.11-rc-slim-buster
+
+LABEL django.author="fortes" django.email="fortes@uci.cu"
+
+#USER root
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+ENV DEBIAN_FRONTEND=noninteractive
+
+COPY sources.list /etc/apt/sources.list
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --allow-remove-essential libpq-dev openssh-client curl ca-certificates gnupg gettext libncurses5 libtinfo5 nano \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -fs /usr/share/zoneinfo/America/Havana /etc/localtime && dpkg-reconfigure -f noninteractive tzdata
+
+
+# Create the appropriate directories
+ENV APP_PATH=/usr/src/app
+RUN mkdir -p ${APP_PATH}
+WORKDIR ${APP_PATH}
+
+COPY pip.conf /root/.pip/pip.conf
+
+# install dependencies
+COPY ./requirements ./requirements/
+
+RUN pip install --upgrade pip &&  \
+    pip install --no-cache-dir -r requirements/dev.txt
+
+
+
