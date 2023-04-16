@@ -25,7 +25,7 @@ WORKDIR ${APP_PATH}
 COPY . .
 
 # Instala las dependencias de la aplicación
-RUN python -m pip install --upgrade pip && python -m pip install --no-cache-dir -r requirements/dev.txt
+RUN python -m pip install --no-cache-dir -r requirements/dev.txt
 
 # Define la variable de ambiente para el proyecto Django
 ENV DJANGO_SETTINGS_MODULE=project.settings_dev
