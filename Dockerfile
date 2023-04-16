@@ -10,9 +10,6 @@ ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Define la variable de ambiente para el proyecto Django
-ENV DJANGO_SETTINGS_MODULE=project.settings_dev
-
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends --allow-remove-essential libpq-dev openssh-client curl ca-certificates gnupg gettext libncurses5 libtinfo5 nano \
@@ -29,6 +26,9 @@ COPY . .
 
 # Instala las dependencias de la aplicación
 RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements/dev.txt
+
+# Define la variable de ambiente para el proyecto Django
+ENV DJANGO_SETTINGS_MODULE=project.settings_dev
 
 # Establece el script como ejecutable y luego lo corre
 RUN chmod +x scripts/entrypoint.sh
