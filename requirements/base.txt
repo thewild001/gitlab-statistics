@@ -1,5 +1,5 @@
 # django
-django==4.2
+django==4.1.6
 
 # django libs
 django-utils-six
@@ -26,10 +26,10 @@ django-extensions==3.2.1
 django-soft-delete==0.9.21
 #django-mail-admin==0.3.1
 django_mail_admin==0.3.1
-django-admin-object-actions
+django-admin-object-actions==0.1.1
 
 # djangorestframework libs
-djangorestframework==3.14.0
+djangorestframework==3.13.1
 djangorestframework-simplejwt==5.2.2
 djangorestframework-datatables==0.7.0
 djangorestframework-word-filter==0.2.0
@@ -59,8 +59,7 @@ Twisted[tls,http2]
 # db
 databases==0.6.1
 asyncpg
-#psycopg2-binary==2.9.5
-psycopg-binary==3.1.8
+psycopg2-binary==2.9.5
 
 
 # auth
