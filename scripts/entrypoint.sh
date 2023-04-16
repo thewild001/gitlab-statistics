@@ -6,7 +6,7 @@ sleep 60
 python manage.py compilemessages
 sleep 60
 python manage.py collectstatic --noinput
-sleep 60
+sleep 120
                     
 
 # Iniciar Gunicorn
