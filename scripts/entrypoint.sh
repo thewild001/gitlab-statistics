@@ -3,8 +3,8 @@
 python manage.py makemigrations 
 python manage.py migrate 
 sleep 60
-python manage.py compilemessages
-sleep 60
+#python manage.py compilemessages
+#sleep 60
 python manage.py collectstatic --noinput
 sleep 120
                     
