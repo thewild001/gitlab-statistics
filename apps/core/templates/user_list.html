@@ -1,0 +1,331 @@
+
+{% extends 'base/layout_base.html' %}
+{% load static i18n settings_value %}
+
+{% block stylesheet %}
+      <!-- DataTables -->
+  
+    <link href="{% static 'core/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'core/plugins/datatables-responsive/css/responsive.bootstrap4.min.css' %}" rel="stylesheet"/>
+
+    <link href="{% static 'core/plugins/datatables-buttons/css/buttons.bootstrap4.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'core/plugins/datatables-select/css/select.bootstrap4.min.css' %}" rel="stylesheet"/>
+  
+
+
+{% endblock %}
+
+
+{% block content %}
+
+
+    <h1 class="text-center"> WELCOME {{ user.get_username }} !!!! </h1>
+    <br/><br/>
+
+    <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'core:home_page' %}">{% trans 'Dashboard' %}</a></li>
+                  <li class="breadcrumb-item"><a href="#">Library</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Data</li>
+                </ol>
+              </nav>
+          </div>
+        </div>
+      </section>
+      <section class="content">
+          <div class="container-fluid">
+              <div class="row">
+
+                    
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            This is a heading of bootstrap panel
+                        </div>
+                        <div class="panel-body">
+                            
+                            {% if perms.user.add %}
+                                <div class="float-md-right" style="float: right">
+                                <a class="btn btn-primary" href="#"   id="btn_add_user" > {% trans 'Add' %}</a>
+                                </div>
+                            {% endif %}
+                            <table id="user-table" class="table table-bordered table-striped dataTable" style="width: 100%;">
+                                <thead>
+                                <tr>
+                                    <th class="head-checkbox"><input type="checkbox" id="head-checkbox"/></th>
+                                    <th>{% trans 'Is enabled' %}</th>
+                                    <th>{% trans 'Username' %}</th>
+                                    <th>{% trans 'Email' %}</th>
+                                    <th>{% trans 'Is Superuser' %}</th>
+                                    <th>{% trans 'Options' %}</th>
+                                </tr>
+                                </thead>
+                            </table>
+                            
+                            
+
+                        </div>
+                    </div>
+                 
+                      
+              </div>
+
+              
+
+
+          </div>
+      </section>
+    
+
+
+
+{% endblock %}
+
+
+
+{% block javascript %}
+
+
+   
+    <script src="{% static 'core/plugins/datatables/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'core/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'core/plugins/datatables-responsive/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'core/plugins/datatables-responsive/js/responsive.bootstrap4.min.js' %}"></script>
+
+    <script src="{% static 'core/plugins/datatables-select/js/dataTables.select.min.js' %}"></script>
+    <script src="{% static 'core/plugins/datatables-select/js/select.bootstrap4.min.js' %}"></script>
+
+
+
+
+
+<!-- Boostrat Confirmation -->
+<script src="{% static 'core/plugins/popper/popper.min.js' %}"></script>
+<script src="{% static 'core/plugins/bootstrap-confirmation/bootstrap-confirmation.min.js' %}"></script>
+
+
+
+    <script type="text/javascript">
+        // page_size = '{% settings_value "REST_FRAMEWORK"|escape %}'
+        page_size = 100
+        let table = null;
+        const url_batch_delete = "{% url 'user_api:user-batch-delete'%}";
+        const url_user_table = "{% url 'user_api:user-list' format='datatables' %}" + "?exclude_type_type={{ schoolType }}";
+        const url_user_detail_api = "{% url 'user_api:user-detail' pk='00000000-0000-0000-0000-000000000000' %}";
+
+        const batch_delete = '{{ perms.user.delete_user }}';
+        const can_delete = '{{ perms.user.delete_user }}';
+        const can_edit = '{{ perms.user.change_user }}';
+        const perm = '{{ perms.user }}';
+
+        const url_provinces_select = "{% url 'core_api:province-list' format='select2' %}";
+        const url_municipalities_select = "{% url 'core_api:municipality-list' format='select2' %}";
+
+    </script>
+
+        <!-- The fallowing JS contains the logic of this page -->
+    <script src="{% static 'core/js/batch_action.js' %}"></script>
+    <script type="text/javascript" src="{% static 'core/js/core-utils.js' %}"></script>
+     <script >
+
+        /*function loadTable() {
+            table = $('#user-table').DataTable({
+                paging: true,
+                responsive: true,
+                processing: true,
+                serverSide: true,
+                dom: 'l<"toolbar">frtip',
+                initComplete: function () {
+                    let select = batchSelectOption();
+        
+                    if (batch_delete == 'True') {
+                        $("div.toolbar").html(select);
+                        $("div.toolbar").addClass('float-md-left');
+        
+                        loadBtnBatchAction($("div.toolbar"), table, url_batch_delete)
+                    }
+                },
+                ajax: {
+                    url: url_user_table
+                },
+                select: {
+                    style: 'multi',
+                    selector: 'td:first-child'
+                },
+                order: [
+                    [1, 'asc']
+                ],
+                columns: [{
+                    orderable: false,
+                    searchable: false,
+                    className: 'select-checkbox',
+                    render: (object, type, row) => {
+                        return ''
+                    }
+                },
+                    {
+                        data: 'is_enabled',
+                        searchable: false,
+                        render: (value, type, row) => {
+                            if (value)
+                                return 'Si'
+                            return 'No'
+                        }
+                    },
+                    {
+                        data: 'username',
+                        render: (object, type, row) => {
+                            let url = url_user_detail_api.replace('00000000-0000-0000-0000-000000000000', row.id);
+                            return '<a href="' + url + '">' + row.username + '</a>'
+                        }
+                    },
+                    {data: 'email'},
+                    {
+                        data: 'is_superuser',
+                        searchable: false,
+                        render: (value, type, row) => {
+                            if (value)
+                                return 'Si'
+                            return 'No'
+                        }
+                    },
+                    {
+                        orderable: false,
+                        searchable: false,
+                        render: (object, type, row) => {
+                            // return "<a data-toggle=\"modal\" href='#'><i class=\"fas fa-fw fa-cog\"> </i></a>";
+                            let id = row.id;
+                            let opt = '';
+        
+                            if (can_edit == 'True') {
+                                opt = "<button class='btn btn-default btn-sm' id='btn_edit_user' onclick='alert(111)'><i class='fas fa-edit'></i></button>\n";
+                            }
+                            if (can_delete == 'True') {
+                                opt = opt + "<button data-toggle='confirmation' data-popout='true' data-singleton='true' onclick='confirm_action( this  , false, false, delete_user , false )'  class='btn btn-default btn-sm del-btn'><i class='far fa-trash-alt'></i></button>\n";
+                            }
+        
+                            return "<div class='btn-group' data-id='" + id + "'>\n" + opt +
+                                "</div>";
+        
+                        }
+                    },
+                ]
+            });
+        
+        }
+
+        $(function(){
+
+            loadTable()
+
+
+        })*/
+
+/**
+ * List persons.
+ */
+function loadUserTable() {
+
+    person_table = $('table#user-table').DataTable({
+        paging: true,
+        responsive: true,
+        processing: true,
+        serverSide: true,
+        dom: 'l<"toolbar">frtip',
+        language: {
+            "search": gettext("Search:"),
+            "zeroRecords": gettext("No matching records found"),
+            "emptyTable": gettext("No data available in table"),
+            "info": gettext("Showing _START_ to _END_ of _TOTAL_ records"),
+            "infoEmpty": gettext("Showing 0 to 0 of 0 records"),
+            "infoFiltered": gettext("filtering from _MAX_ records"),
+            "lengthMenu": gettext("Display _MENU_ records"),
+            "loadingRecords": gettext("Loading..."),
+            "processing": gettext("Processing..."),
+            "paginate": {
+                "first": gettext("First"),
+                "last": gettext("Last"),
+                "next": gettext("Next"),
+                "previous": gettext("Previous")
+            },
+        },
+        initComplete: function() {
+
+            //Get the total rows
+            //console.log('rows: ' + this.fnGetData().length);
+            //console.log(this.fnGetData())
+
+            let select = batchSelectOption(person_table, url_batch_delete);
+
+            //if (batch_delete == 'True') {
+            let bach_actions_container = $('div#person-table_wrapper').find("div.toolbar");
+            $(bach_actions_container).html(select);
+            $(bach_actions_container).addClass('float-md-left');
+
+            loadBtnBatchAction($(bach_actions_container), person_table, url_batch_delete)
+                //}
+
+        },
+        ajax: {
+            url: url_user_table
+        },
+        select: {
+            style: 'multi',
+            selector: 'td:first-child'
+        },
+        order: [
+            [1, 'asc']
+        ],
+        columns: [{
+                orderable: false,
+                searchable: false,
+                className: 'select-checkbox',
+                render: (object, type, row) => {
+                    return ''
+                }
+            },
+            {
+                data: 'is_enabled'
+            },
+            {
+                data: 'username'
+            },
+            {
+                data: 'email'
+            },
+            {
+                data: 'is_superuser'
+            },
+            {
+                orderable: false,
+                searchable: false,
+                data: 'id',
+                render: (object, type, row) => {
+
+                    let id = row.id.toString();
+                    return "<div class='btn-group' data-id='" + id + "'>\n" +
+                        "    <button data-toggle='confirmation' data-popout='true' data-singleton='true' onclick='confirm_action(  this  , false, false, alert(id) , false )'  class='btn btn-default btn-sm del-btn'><i class='far fa-trash-alt'></i></button>\n" +
+                        "    <button class='btn btn-default btn-sm' data-toggle='modal' data-target='#edit-person-modal' onclick='edit_person(this)'><i class='fas fa-edit'></i></button>\n" +
+                        "</div>";
+                }
+            },
+        ]
+
+    });
+}
+
+$(function(){
+
+    loadUserTable()
+
+
+})
+
+     </script>
+
+{% endblock %}

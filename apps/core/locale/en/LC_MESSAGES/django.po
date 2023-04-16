@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-17 22:48-0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: apps/core/templates/base/layout_ajax.html:23
+msgid "Project - Content Loading via Ajax"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:89
+msgid "ADMINISTRATION"
+msgstr "ADMINISTRATION"
+
+#: apps/core/templates/base/layout_ajax.html:107
+msgid "Home"
+msgstr "Home"
+
+#: apps/core/templates/base/layout_ajax.html:112
+msgid "Mega"
+msgstr "Mega"
+
+#: apps/core/templates/base/layout_ajax.html:123
+msgid "Layouts"
+msgstr "Layouts"
+
+#: apps/core/templates/base/layout_ajax.html:127
+msgid "Dashboard - Mega Menu"
+msgstr "Dashboard - Mega Menu"
+
+#: apps/core/templates/base/layout_ajax.html:131
+msgid "Horizontal - Sidebar Menu"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:135
+msgid "Layout with Glyphicon"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:136
+msgid "new"
+msgstr "new"
+
+#: apps/core/templates/base/layout_ajax.html:141
+msgid "Horizontal Mega Menu 1"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:145
+msgid "Horizontal Mega Menu 2"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:149
+msgid "Search Box On Header 1"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:156
+msgid "More Layouts"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:160
+msgid "Search Box On Header 2"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:164
+msgid "Sidebar Search Option 1"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:168
+msgid "Sidebar Search Option 2"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:172
+msgid "Right Sidebar Page"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:176
+msgid "Sidebar Fixed Page"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:180
+msgid "Sidebar Closed Page"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:187
+msgid "Even More"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:191
+msgid "Content Loading via Ajax"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:195
+msgid "Disabled Menu Links"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:199
+msgid "Blank Page"
+msgstr "Blank Page"
+
+#: apps/core/templates/base/layout_ajax.html:203
+msgid "Boxed Page"
+msgstr "Boxed Page"
+
+#: apps/core/templates/base/layout_ajax.html:207
+msgid "Language Switch Bar"
+msgstr ""
+
+#: apps/core/templates/base/layout_ajax.html:219
+msgid "Classic"
+msgstr "Classic"
+
+#: apps/core/templates/base/layout_ajax.html:286
+msgid "Search..."
+msgstr "Search..."

@@ -1,0 +1,2011 @@
+[
+    {
+      "model": "core.province",
+      "pk": 1,
+      "fields": {
+        "name": "Pinar del Río",
+        "short_name": "PIR",
+        "code": "21",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 2,
+      "fields": {
+        "name": "Artemisa",
+        "short_name": "ART",
+        "code": "22",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 3,
+      "fields": {
+        "name": "La Habana",
+        "short_name": "HAB",
+        "code": "23",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 4,
+      "fields": {
+        "name": "Mayabeque",
+        "short_name": "MAY",
+        "code": "24",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 5,
+      "fields": {
+        "name": "Matanzas",
+        "short_name": "MTZ",
+        "code": "25",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 6,
+      "fields": {
+        "name": "Villa Clara",
+        "short_name": "VLC",
+        "code": "26",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 7,
+      "fields": {
+        "name": "Cienfuegos",
+        "short_name": "CFG",
+        "code": "27",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 8,
+      "fields": {
+        "name": "Sancti Spíritus",
+        "short_name": "SSP",
+        "code": "28",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 9,
+      "fields": {
+        "name": "Ciego de Ávila",
+        "short_name": "CAV",
+        "code": "29",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 10,
+      "fields": {
+        "name": "Camagüey",
+        "short_name": "CMG",
+        "code": "30",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 11,
+      "fields": {
+        "name": "Las Tunas",
+        "short_name": "LTU",
+        "code": "31",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 12,
+      "fields": {
+        "name": "Holguín",
+        "short_name": "HOL",
+        "code": "32",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 13,
+      "fields": {
+        "name": "Granma",
+        "short_name": "GRM",
+        "code": "33",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 14,
+      "fields": {
+        "name": "Santiago de Cuba",
+        "short_name": "SGC",
+        "code": "34",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 15,
+      "fields": {
+        "name": "Guantánamo",
+        "short_name": "GTM",
+        "code": "35",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.province",
+      "pk": 16,
+      "fields": {
+        "name": "Isla de la Juventud",
+        "short_name": "ISL",
+        "code": "40",
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 1,
+      "fields": {
+        "name": "Sandino",
+        "short_name": "Sandino",
+        "code": "01",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 2,
+      "fields": {
+        "name": "Mantua",
+        "short_name": "Mantua",
+        "code": "02",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 3,
+      "fields": {
+        "name": "Minas de Matahambre",
+        "short_name": "Minas de Matahambre",
+        "code": "03",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 4,
+      "fields": {
+        "name": "Viñales",
+        "short_name": "Viñales",
+        "code": "04",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 5,
+      "fields": {
+        "name": "La Palma",
+        "short_name": "La Palma",
+        "code": "05",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 6,
+      "fields": {
+        "name": "Los Palacios",
+        "short_name": "Los Palacios",
+        "code": "06",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 7,
+      "fields": {
+        "name": "Consolación del Sur",
+        "short_name": "Consolación del Sur",
+        "code": "07",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 8,
+      "fields": {
+        "name": "Pinar del Río",
+        "short_name": "Pinar del Río",
+        "code": "08",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 9,
+      "fields": {
+        "name": "San Luis",
+        "short_name": "San Luis",
+        "code": "09",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 10,
+      "fields": {
+        "name": "San Juan y Martínez",
+        "short_name": "San Juan y Martínez",
+        "code": "10",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 11,
+      "fields": {
+        "name": "Guane",
+        "short_name": "Guane",
+        "code": "11",
+        "province": 1,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 12,
+      "fields": {
+        "name": "Bahía Honda",
+        "short_name": "Bahía Honda",
+        "code": "01",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 13,
+      "fields": {
+        "name": "Mariel",
+        "short_name": "Mariel",
+        "code": "02",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 14,
+      "fields": {
+        "name": "Guanajay",
+        "short_name": "Guanajay",
+        "code": "03",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 15,
+      "fields": {
+        "name": "Caimito",
+        "short_name": "Caimito",
+        "code": "04",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 16,
+      "fields": {
+        "name": "Bauta",
+        "short_name": "Bauta",
+        "code": "05",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 17,
+      "fields": {
+        "name": "San Antonio de los Baños",
+        "short_name": "San Antonio de los Baños",
+        "code": "06",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 18,
+      "fields": {
+        "name": "Güira de Melena",
+        "short_name": "Güira de Melena",
+        "code": "07",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 19,
+      "fields": {
+        "name": "Alquízar",
+        "short_name": "Alquízar",
+        "code": "08",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 20,
+      "fields": {
+        "name": "Artemisa",
+        "short_name": "Artemisa",
+        "code": "09",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 21,
+      "fields": {
+        "name": "Candelaria",
+        "short_name": "Candelaria",
+        "code": "10",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 22,
+      "fields": {
+        "name": "San Cristóbal",
+        "short_name": "San Cristóbal",
+        "code": "11",
+        "province": 2,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 23,
+      "fields": {
+        "name": "Playa",
+        "short_name": "Playa",
+        "code": "01",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 24,
+      "fields": {
+        "name": "Plaza de la Revolución",
+        "short_name": "Plaza de la Revolución",
+        "code": "02",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 25,
+      "fields": {
+        "name": "Centro Habana",
+        "short_name": "Centro Habana",
+        "code": "03",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 26,
+      "fields": {
+        "name": "La Habana Vieja",
+        "short_name": "La Habana Vieja",
+        "code": "04",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 27,
+      "fields": {
+        "name": "Regla",
+        "short_name": "Regla",
+        "code": "05",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 28,
+      "fields": {
+        "name": "La Habana del Este",
+        "short_name": "La Habana del Este",
+        "code": "06",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 29,
+      "fields": {
+        "name": "Guanabacoa",
+        "short_name": "Guanabacoa",
+        "code": "07",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 30,
+      "fields": {
+        "name": "San Miguel del Padrón",
+        "short_name": "San Miguel del Padrón",
+        "code": "08",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 31,
+      "fields": {
+        "name": "Diez de Octubre",
+        "short_name": "Diez de Octubre",
+        "code": "09",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 32,
+      "fields": {
+        "name": "Cerro",
+        "short_name": "Cerro",
+        "code": "10",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 33,
+      "fields": {
+        "name": "Marianao",
+        "short_name": "Marianao",
+        "code": "11",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 34,
+      "fields": {
+        "name": "La Lisa",
+        "short_name": "La Lisa",
+        "code": "12",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 35,
+      "fields": {
+        "name": "Boyeros",
+        "short_name": "Boyeros",
+        "code": "13",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 36,
+      "fields": {
+        "name": "Arroyo Naranjo",
+        "short_name": "Arroyo Naranjo",
+        "code": "14",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 37,
+      "fields": {
+        "name": "Cotorro",
+        "short_name": "Cotorro",
+        "code": "15",
+        "province": 3,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 38,
+      "fields": {
+        "name": "Bejucal",
+        "short_name": "Bejucal",
+        "code": "01",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 39,
+      "fields": {
+        "name": "San José de las Lajas",
+        "short_name": "San José de las Lajas",
+        "code": "02",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 40,
+      "fields": {
+        "name": "Jaruco",
+        "short_name": "Jaruco",
+        "code": "03",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 41,
+      "fields": {
+        "name": "Santa Cruz del Norte",
+        "short_name": "Santa Cruz del Norte",
+        "code": "04",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 42,
+      "fields": {
+        "name": "Madruga",
+        "short_name": "Madruga",
+        "code": "05",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 43,
+      "fields": {
+        "name": "Nueva Paz",
+        "short_name": "Nueva Paz",
+        "code": "06",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 44,
+      "fields": {
+        "name": "San Nicolás",
+        "short_name": "San Nicolás",
+        "code": "07",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 45,
+      "fields": {
+        "name": "Güines",
+        "short_name": "Güines",
+        "code": "08",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 46,
+      "fields": {
+        "name": "Melena del Sur",
+        "short_name": "Melena del Sur",
+        "code": "09",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 47,
+      "fields": {
+        "name": "Batabanó",
+        "short_name": "Batabanó",
+        "code": "10",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 48,
+      "fields": {
+        "name": "Quivicán",
+        "short_name": "Quivicán",
+        "code": "11",
+        "province": 4,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 49,
+      "fields": {
+        "name": "Matanzas",
+        "short_name": "Matanzas",
+        "code": "01",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 50,
+      "fields": {
+        "name": "Cárdenas",
+        "short_name": "Cárdenas",
+        "code": "02",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 51,
+      "fields": {
+        "name": "Martí",
+        "short_name": "Martí",
+        "code": "03",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 52,
+      "fields": {
+        "name": "Colón",
+        "short_name": "Colón",
+        "code": "04",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 53,
+      "fields": {
+        "name": "Perico",
+        "short_name": "Perico",
+        "code": "05",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 54,
+      "fields": {
+        "name": "Jovellanos",
+        "short_name": "Jovellanos",
+        "code": "06",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 55,
+      "fields": {
+        "name": "Pedro Betancourt",
+        "short_name": "Pedro Betancourt",
+        "code": "07",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 56,
+      "fields": {
+        "name": "Limonar",
+        "short_name": "Limonar",
+        "code": "08",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 57,
+      "fields": {
+        "name": "Unión de Reyes",
+        "short_name": "Unión de Reyes",
+        "code": "09",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 58,
+      "fields": {
+        "name": "Ciénaga de Zapata",
+        "short_name": "Ciénaga de Zapata",
+        "code": "10",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 59,
+      "fields": {
+        "name": "Jaguey Grande",
+        "short_name": "Jaguey Grande",
+        "code": "11",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 60,
+      "fields": {
+        "name": "Calimete",
+        "short_name": "Calimete",
+        "code": "12",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 61,
+      "fields": {
+        "name": "Los Arabos",
+        "short_name": "Los Arabos",
+        "code": "13",
+        "province": 5,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 62,
+      "fields": {
+        "name": "Corralillo",
+        "short_name": "Corralillo",
+        "code": "01",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 63,
+      "fields": {
+        "name": "Quemado de Guines",
+        "short_name": "Quemado de Guines",
+        "code": "02",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 64,
+      "fields": {
+        "name": "Sagua La Grande",
+        "short_name": "Sagua La Grande",
+        "code": "03",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 65,
+      "fields": {
+        "name": "Encrucijada",
+        "short_name": "Encrucijada",
+        "code": "04",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 66,
+      "fields": {
+        "name": "Camajuaní",
+        "short_name": "Camajuaní",
+        "code": "05",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 67,
+      "fields": {
+        "name": "Caibarién",
+        "short_name": "Caibarién",
+        "code": "06",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 68,
+      "fields": {
+        "name": "Remedios",
+        "short_name": "Remedios",
+        "code": "07",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 69,
+      "fields": {
+        "name": "Placetas",
+        "short_name": "Placetas",
+        "code": "08",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 70,
+      "fields": {
+        "name": "Santa Clara",
+        "short_name": "Santa Clara",
+        "code": "09",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 71,
+      "fields": {
+        "name": "Cifuentes",
+        "short_name": "Cifuentes",
+        "code": "10",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 72,
+      "fields": {
+        "name": "Santo Domingo",
+        "short_name": "Santo Domingo",
+        "code": "11",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 73,
+      "fields": {
+        "name": "Ranchuelo",
+        "short_name": "Ranchuelo",
+        "code": "12",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 74,
+      "fields": {
+        "name": "Manicaragua",
+        "short_name": "Manicaragua",
+        "code": "13",
+        "province": 6,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 75,
+      "fields": {
+        "name": "Aguada de Pasajeros",
+        "short_name": "Aguada de Pasajeros",
+        "code": "01",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 76,
+      "fields": {
+        "name": "Rodas",
+        "short_name": "Rodas",
+        "code": "02",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 77,
+      "fields": {
+        "name": "Palmira",
+        "short_name": "Palmira",
+        "code": "03",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 78,
+      "fields": {
+        "name": "Lajas",
+        "short_name": "Lajas",
+        "code": "04",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 79,
+      "fields": {
+        "name": "Cruces",
+        "short_name": "Cruces",
+        "code": "05",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 80,
+      "fields": {
+        "name": "Cumanayagua",
+        "short_name": "Cumanayagua",
+        "code": "06",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 81,
+      "fields": {
+        "name": "Cienfuegos",
+        "short_name": "Cienfuegos",
+        "code": "07",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 82,
+      "fields": {
+        "name": "Abreus",
+        "short_name": "Abreus",
+        "code": "08",
+        "province": 7,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 83,
+      "fields": {
+        "name": "Yaguajay",
+        "short_name": "Yaguajay",
+        "code": "01",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 84,
+      "fields": {
+        "name": "Jatibonico",
+        "short_name": "Jatibonico",
+        "code": "02",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 85,
+      "fields": {
+        "name": "Taguasco",
+        "short_name": "Taguasco",
+        "code": "03",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 86,
+      "fields": {
+        "name": "Cabaiguán",
+        "short_name": "Cabaiguán",
+        "code": "04",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 87,
+      "fields": {
+        "name": "Fomento",
+        "short_name": "Fomento",
+        "code": "05",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 88,
+      "fields": {
+        "name": "Trinidad",
+        "short_name": "Trinidad",
+        "code": "06",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 89,
+      "fields": {
+        "name": "Sancti Spíritus",
+        "short_name": "Sancti Spíritus",
+        "code": "07",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 90,
+      "fields": {
+        "name": "La Sierpe",
+        "short_name": "La Sierpe",
+        "code": "08",
+        "province": 8,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 91,
+      "fields": {
+        "name": "Chambas",
+        "short_name": "Chambas",
+        "code": "01",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 92,
+      "fields": {
+        "name": "Morón",
+        "short_name": "Morón",
+        "code": "02",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 93,
+      "fields": {
+        "name": "Bolivia",
+        "short_name": "Bolivia",
+        "code": "03",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 94,
+      "fields": {
+        "name": "Primero de Enero",
+        "short_name": "Primero de Enero",
+        "code": "04",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 95,
+      "fields": {
+        "name": "Ciro Redondo",
+        "short_name": "Ciro Redondo",
+        "code": "05",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 96,
+      "fields": {
+        "name": "Florencia",
+        "short_name": "Florencia",
+        "code": "06",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 97,
+      "fields": {
+        "name": "Majagua",
+        "short_name": "Majagua",
+        "code": "07",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 98,
+      "fields": {
+        "name": "Ciego de Ávila",
+        "short_name": "Ciego de Ávila",
+        "code": "08",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 99,
+      "fields": {
+        "name": "Venezuela",
+        "short_name": "Venezuela",
+        "code": "09",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 100,
+      "fields": {
+        "name": "Baraguá",
+        "short_name": "Baraguá",
+        "code": "10",
+        "province": 9,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 101,
+      "fields": {
+        "name": "Carlos Manuel de Céspedes",
+        "short_name": "Carlos Manuel de Céspedes",
+        "code": "01",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 102,
+      "fields": {
+        "name": "Esmeralda",
+        "short_name": "Esmeralda",
+        "code": "02",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 103,
+      "fields": {
+        "name": "Sierra de Cubitas",
+        "short_name": "Sierra de Cubitas",
+        "code": "03",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 104,
+      "fields": {
+        "name": "Minas",
+        "short_name": "Minas",
+        "code": "04",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 105,
+      "fields": {
+        "name": "Nuevitas",
+        "short_name": "Nuevitas",
+        "code": "05",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 106,
+      "fields": {
+        "name": "Guáimaro",
+        "short_name": "Guáimaro",
+        "code": "06",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 107,
+      "fields": {
+        "name": "Sibanicú",
+        "short_name": "Sibanicú",
+        "code": "07",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 108,
+      "fields": {
+        "name": "Camagüey",
+        "short_name": "Camagüey",
+        "code": "08",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 109,
+      "fields": {
+        "name": "Florida",
+        "short_name": "Florida",
+        "code": "09",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 110,
+      "fields": {
+        "name": "Vertientes",
+        "short_name": "Vertientes",
+        "code": "10",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 111,
+      "fields": {
+        "name": "Jimaguayú",
+        "short_name": "Jimaguayú",
+        "code": "11",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 112,
+      "fields": {
+        "name": "Najasa",
+        "short_name": "Najasa",
+        "code": "12",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 113,
+      "fields": {
+        "name": "Santa Cruz del Sur",
+        "short_name": "Santa Cruz del Sur",
+        "code": "13",
+        "province": 10,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 114,
+      "fields": {
+        "name": "Manatí",
+        "short_name": "Manatí",
+        "code": "01",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 115,
+      "fields": {
+        "name": "Puerto Padre",
+        "short_name": "Puerto Padre",
+        "code": "02",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 116,
+      "fields": {
+        "name": "Jesús Menéndez",
+        "short_name": "Jesús Menéndez",
+        "code": "03",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 117,
+      "fields": {
+        "name": "Majibacoa",
+        "short_name": "Majibacoa",
+        "code": "04",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 118,
+      "fields": {
+        "name": "Las Tunas",
+        "short_name": "Las Tunas",
+        "code": "05",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 119,
+      "fields": {
+        "name": "Jobabo",
+        "short_name": "Jobabo",
+        "code": "06",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 120,
+      "fields": {
+        "name": "Colombia",
+        "short_name": "Colombia",
+        "code": "07",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 121,
+      "fields": {
+        "name": "Amancio",
+        "short_name": "Amancio",
+        "code": "08",
+        "province": 11,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 122,
+      "fields": {
+        "name": "Gibara",
+        "short_name": "Gibara",
+        "code": "01",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 123,
+      "fields": {
+        "name": "Rafael Freyre",
+        "short_name": "Rafael Freyre",
+        "code": "02",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 124,
+      "fields": {
+        "name": "Banes",
+        "short_name": "Banes",
+        "code": "03",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 125,
+      "fields": {
+        "name": "Antilla",
+        "short_name": "Antilla",
+        "code": "04",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 126,
+      "fields": {
+        "name": "Báguanos",
+        "short_name": "Báguanos",
+        "code": "05",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 127,
+      "fields": {
+        "name": "Holguín",
+        "short_name": "Holguín",
+        "code": "06",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 128,
+      "fields": {
+        "name": "Calixto García",
+        "short_name": "Calixto García",
+        "code": "07",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 129,
+      "fields": {
+        "name": "Cacocúm",
+        "short_name": "Cacocúm",
+        "code": "08",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 130,
+      "fields": {
+        "name": "Urbano Noris",
+        "short_name": "Urbano Noris",
+        "code": "09",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 131,
+      "fields": {
+        "name": "Cueto",
+        "short_name": "Cueto",
+        "code": "10",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 132,
+      "fields": {
+        "name": "Mayarí",
+        "short_name": "Mayarí",
+        "code": "11",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 133,
+      "fields": {
+        "name": "Frank País",
+        "short_name": "Frank País",
+        "code": "12",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 134,
+      "fields": {
+        "name": "Sagua de Tánamo",
+        "short_name": "Sagua de Tánamo",
+        "code": "13",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 135,
+      "fields": {
+        "name": "Moa",
+        "short_name": "Moa",
+        "code": "14",
+        "province": 12,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 136,
+      "fields": {
+        "name": "Río Cauto",
+        "short_name": "Río Cauto",
+        "code": "01",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 137,
+      "fields": {
+        "name": "Cauto Cristo",
+        "short_name": "Cauto Cristo",
+        "code": "02",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 138,
+      "fields": {
+        "name": "Jiguaní",
+        "short_name": "Jiguaní",
+        "code": "03",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 139,
+      "fields": {
+        "name": "Bayamo",
+        "short_name": "Bayamo",
+        "code": "04",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 140,
+      "fields": {
+        "name": "Yara",
+        "short_name": "Yara",
+        "code": "05",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 141,
+      "fields": {
+        "name": "Manzanillo",
+        "short_name": "Manzanillo",
+        "code": "06",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 142,
+      "fields": {
+        "name": "Campechuela",
+        "short_name": "Campechuela",
+        "code": "07",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 143,
+      "fields": {
+        "name": "Media Luna",
+        "short_name": "Media Luna",
+        "code": "08",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 144,
+      "fields": {
+        "name": "Niquero",
+        "short_name": "Niquero",
+        "code": "09",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 145,
+      "fields": {
+        "name": "Pilón",
+        "short_name": "Pilón",
+        "code": "10",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 146,
+      "fields": {
+        "name": "Bartolomé Masó",
+        "short_name": "Bartolomé Masó",
+        "code": "11",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 147,
+      "fields": {
+        "name": "Buey Arriba",
+        "short_name": "Buey Arriba",
+        "code": "12",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 148,
+      "fields": {
+        "name": "Guisa",
+        "short_name": "Guisa",
+        "code": "13",
+        "province": 13,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 149,
+      "fields": {
+        "name": "Contramaestre",
+        "short_name": "Contramaestre",
+        "code": "01",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 150,
+      "fields": {
+        "name": "Mella",
+        "short_name": "Mella",
+        "code": "02",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 151,
+      "fields": {
+        "name": "San Luis",
+        "short_name": "San Luis",
+        "code": "03",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 152,
+      "fields": {
+        "name": "Segundo Frente",
+        "short_name": "Segundo Frente",
+        "code": "04",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 153,
+      "fields": {
+        "name": "Songo - La Maya",
+        "short_name": "Songo - La Maya",
+        "code": "05",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 154,
+      "fields": {
+        "name": "Santiago de Cuba",
+        "short_name": "Santiago de Cuba",
+        "code": "06",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 155,
+      "fields": {
+        "name": "Palma Soriano",
+        "short_name": "Palma Soriano",
+        "code": "07",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 156,
+      "fields": {
+        "name": "Tercer Frente",
+        "short_name": "Tercer Frente",
+        "code": "08",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 157,
+      "fields": {
+        "name": "Guamá",
+        "short_name": "Guamá",
+        "code": "09",
+        "province": 14,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 158,
+      "fields": {
+        "name": "El Salvador",
+        "short_name": "El Salvador",
+        "code": "01",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 159,
+      "fields": {
+        "name": "Manuel Tames",
+        "short_name": "Manuel Tames",
+        "code": "02",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 160,
+      "fields": {
+        "name": "Yateras ",
+        "short_name": "Yateras ",
+        "code": "03",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 161,
+      "fields": {
+        "name": "Baracoa",
+        "short_name": "Baracoa",
+        "code": "04",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 162,
+      "fields": {
+        "name": "Maisí",
+        "short_name": "Maisí",
+        "code": "05",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 163,
+      "fields": {
+        "name": "Imías",
+        "short_name": "Imías",
+        "code": "06",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 164,
+      "fields": {
+        "name": "San Antonio del Sur",
+        "short_name": "San Antonio del Sur",
+        "code": "07",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 165,
+      "fields": {
+        "name": "Caimanera",
+        "short_name": "Caimanera",
+        "code": "08",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 166,
+      "fields": {
+        "name": "Guantánamo",
+        "short_name": "Guantánamo",
+        "code": "09",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 167,
+      "fields": {
+        "name": "Niceto Pérez",
+        "short_name": "Niceto Pérez",
+        "code": "10",
+        "province": 15,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    },
+    {
+      "model": "core.municipality",
+      "pk": 168,
+      "fields": {
+        "name": "Isla de la Juventud",
+        "short_name": "Isla de la Juventud",
+        "code": "01",
+        "province": 16,
+        "create_date": "2023-03-10 00:00:00"
+      }
+    }
+
+]

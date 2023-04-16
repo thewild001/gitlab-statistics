@@ -1,0 +1,54 @@
+<br/><br/><br/>
+        <div class="container-fluid">
+            <!--Section: Projects list-->
+              <section class="mb-4">
+                <div class="card">
+                    <div class="card-header text-center py-3">
+                        <h5 class="mb-0 text-center">
+                        <strong>Miembros</strong>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        {% include "gitlab/_members.html" with project_members=project_members %}
+
+                    </div>
+                </div>
+
+                <br/>
+                <br/>
+
+                <div class="card">
+                    <div class="card-header text-center py-3">
+                        <h5 class="mb-0 text-center">
+                        <strong>Ramas</strong>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        {% include "gitlab/_branches.html" with project_branches=project_branches %}
+
+                    </div>
+                </div>
+
+                <br/>
+                <br/>
+
+                <div class="card">
+                    <div class="card-header text-center py-3">
+                        <h5 class="mb-0 text-center">
+                        <strong>Productividad</strong>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        {% include "gitlab/_productivity.html" with productivity=productivity %}
+
+                    </div>
+                </div>
+
+              </section>
+        <!--Section: Projects list-->
+        </div>
+
+    <br/><br/>

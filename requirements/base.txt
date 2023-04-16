@@ -1,0 +1,88 @@
+# django
+django==4.1.6
+
+# django libs
+django-utils-six
+django-polymorphic==3.1.0
+django-treenode==0.18.2
+django-dbbackup
+django-storages
+django-minio-storage
+django-auto-prefetching
+django-cacheops
+django-celery-beat
+django-minio-storage
+django-admin-autocomplete-filter==0.6.1
+django-cors-headers==3.13.0
+django-filter==22.1
+django-url-filter-fix==0.3.15
+django-guardian==2.4.0
+django-redis==5.2.0
+django-auditlog
+django-cockroachdb==4.1.1
+django-location-field
+django-debug-toolbar
+django-extensions==3.2.1
+django-soft-delete==0.9.21
+#django-mail-admin==0.3.1
+django_mail_admin==0.3.1
+django-admin-object-actions==0.1.1
+
+# djangorestframework libs
+djangorestframework==3.13.1
+djangorestframework-simplejwt==5.2.2
+djangorestframework-datatables==0.7.0
+djangorestframework-word-filter==0.2.0
+django-rest-polymorphic==0.1.10
+drf-yasg2
+drf-yasg2[validation]
+
+# user agent
+pyyaml
+ua-parser==0.16.1
+user-agents==2.2.0
+django-user-agents==0.4.0
+
+# web server
+gunicorn
+boto3
+gevent
+psycogreen
+uvicorn
+uvicorn[standard]
+channels
+channels_redis
+daphne
+channels[daphne]
+Twisted[tls,http2]
+
+# db
+databases==0.6.1
+asyncpg
+psycopg2-binary==2.9.5
+
+
+# auth
+PyJWT
+python-jose
+python-multipart
+pycparser
+bcrypt
+passlib==1.7.4
+
+# others
+Pillow==9.3.0
+pygments==2.13.0
+six
+greenlet==2.0.1
+celery==5.2.7  
+redis==4.4.2
+
+python-gitlab==3.13.0
+xlwt==1.3.0
+django-import-export==3.1.0
+weasyprint
+
+
+
+

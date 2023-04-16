@@ -1,0 +1,34 @@
+<table class="table caption-top table-hover" id="table-branch">
+    <!-- <caption>Branches <span class="badge bg-success">{{ project_branches|length }}</span></caption> -->
+        <thead class="table-light">
+            <tr>
+                <th scope="col">#</th>
+                <th>Branch</th>
+                <th>Protected</th>
+                <th>Merged</th>
+                <th>Can push</th>
+                <th>Developers can push</th>
+                <th>Developers can merge</th>
+                <th>Committer email</th>
+                <th>Committed date</th>
+                <th>Commit short id</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in project_branches %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td><a target="_blank" href="{{ b.web_url }}">{{b.name}}</a></td>
+                    <td>{{ b.protected }}</td>
+                    <td>{{ b.merged }}</td>
+                    <td>{{ b.can_push }}</td>
+                    <td>{{ b.developers_can_push }}</td>
+                    <td>{{ b.developers_can_merge }}</td>
+                    <td title="{{ b.committer_name }}">{{ b.committer_email }}</td>
+                    <td>{{ b.committed_date }}</td>
+                    <td title="{{ b.message }}">{{ b.commit_short_id }}</td>
+
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>

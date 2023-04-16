@@ -1,0 +1,289 @@
+{% extends "base/layout_base_mdb.html" %}
+
+{% block sidebar %} {% endblock sidebar %}
+
+{% block select_projects %}
+    {% for p in projects %}
+
+        <option value="{{ p.id }}">{{ p.name}}</option>
+
+    {% endfor %}
+{% endblock select_projects %}
+
+{% block extra_css %} 
+
+<style>
+
+    div.drp-buttons span.drp-selected {
+        font-size: large;
+        vertical-align: super;
+        color: cornflowerblue;
+    }
+
+
+</style>
+
+
+{% endblock extra_css %}
+
+{% block main-layout %}
+
+
+<div class="container-fluid" id="container-data">
+
+    <br/><br/><br/>
+        <div class="container-fluid">
+            <!--Section: Projects list-->
+              <section class="mb-4">
+
+                <div class="card">
+                    <div class="card-header text-center py-3">
+                        <h5 class="mb-0 text-center">
+                        <strong>Miembros</strong>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        {% include "gitlab/_members.html" with project_members=project_members %}
+
+                    </div>
+                </div>
+
+                <br/>
+                <br/>
+
+                <div class="card">
+                    <div class="card-header text-center py-3">
+                        <h5 class="mb-0 text-center">
+                        <strong>Ramas</strong>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        {% include "gitlab/_branches.html" with project_branches=project_branches %}
+
+                    </div>
+                </div>
+
+                <br/>
+                <br/>
+
+                <div class="card">
+                    <div class="card-header text-center py-3">
+                        <h5 class="mb-0 text-center">
+                        <strong>Productividad</strong>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        {% include "gitlab/_productivity.html" with productivity=productivity %}
+
+                    </div>
+                </div>
+
+                
+              </section>
+        <!--Section: Projects list-->
+        </div>
+
+    <br/><br/>
+
+</div>
+
+
+  
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script type="text/javascript">
+
+function show_msg(msg){
+
+        Swal.fire({
+            title: msg,
+            showClass: {
+                popup: 'animate__animated animate__fadeInDown'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+            }
+        })
+
+}    
+
+function init_tables(){
+
+    // Inicializar la members DataTables
+    $('#table-members').DataTable({
+        //"scrollY": "400px", // Altura de la tabla
+        //"scrollX": true, // Desplazamiento horizontal habilitado
+        //"scrollCollapse": true, // Expandir el ancho de las columnas
+        //"scrollXInner": "100%", // Establecer el ancho interno al 100%, necesario para fijar las columnas
+        //"fixedHeader": true, // Fijar el encabezado de la tabla
+        //"fixedColumns": {
+        //    leftColumns: 2 // Fijar las primeras 3 columnas
+        //}
+    });
+    
+
+    // Inicializar la branch DataTables
+    $('#table-branch').DataTable({
+        //"scrollY": "400px", // Altura de la tabla
+        //"scrollX": true, // Desplazamiento horizontal habilitado
+        //"scrollCollapse": true, // Expandir el ancho de las columnas
+        //"scrollXInner": "100%", // Establecer el ancho interno al 100%, necesario para fijar las columnas
+        //"fixedHeader": true, // Fijar el encabezado de la tabla
+    });
+
+    // Inicializar la productivity DataTables
+    $('#table-productivity').DataTable({
+        "scrollY": "400px", // Altura de la tabla
+        "scrollX": true, // Desplazamiento horizontal habilitado
+        "scrollCollapse": true, // Expandir el ancho de las columnas
+        "scrollXInner": "100%", // Establecer el ancho interno al 100%, necesario para fijar las columnas
+        "fixedHeader": true, // Fijar el encabezado de la tabla
+        "fixedColumns": {
+            leftColumns: 4 // Fijar las primeras 3 columnas
+        }
+    });
+
+}    
+
+
+function init_daterange(){
+
+    $('input[name="daterange"]').daterangepicker({
+      autoUpdateInput: false,
+      autoApply: true,
+      //endDate: new Date(),
+      showDropdowns: true,
+      alwaysShowCalendars: true,
+      opens: "left",
+      locale: {
+        "format": "DD/MM/YYYY",
+        "separator": " - ",
+        "applyLabel": "Aceptar",
+        "cancelLabel": "Cancelar",
+        "fromLabel": "From",
+        "toLabel": "To",
+        "customRangeLabel": "Custom",
+        "weekLabel": "W",
+        "daysOfWeek": [
+            "Dom",
+            "Lun",
+            "Mar",
+            "Mie",
+            "Jue",
+            "Vie",
+            "Sab"
+        ],
+        "monthNames": [
+            "Enero",
+            "Febrero",
+            "Marzo",
+            "Abril",
+            "Mayo",
+            "Junio",
+            "Julio",
+            "Agosto",
+            "Septiembre",
+            "Octubre",
+            "Noviembre",
+            "Deciembre"
+        ],
+        "firstDay": 1
+    },
+  },  function(start, end, label) {
+  console.log('New date range selected: ' + start.format('DD/MM/YYYY') + ' to ' + end.format('DD/MM/YYYY') + ' (predefined range: ' + label + ')');
+});
+
+$('input[name="daterange"]').on('apply.daterangepicker', function(ev, picker) {
+      $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+      var drp = $('#daterange').data('daterangepicker');
+      console.log($(this).val())
+      //alert(drp)
+  });
+
+  $('input[name="daterange"]').on('cancel.daterangepicker', function(ev, picker) {
+      $(this).val('');
+  });
+
+
+}
+
+function on_filter(){
+
+    $('#form-filter-id').on('submit', function(e){
+
+    e.preventDefault();
+
+    let daterange = $('input[name="daterange"]').val()
+    let project_id = $('#sel-project option:selected').attr('value')
+    console.log('daterange: '+ daterange)
+    console.log('project_id: '+ project_id)
+
+    let _data = {'daterange': daterange, 'project': project_id}
+
+    console.log(_data)
+
+    if (daterange == '' ){
+        show_msg('Seleccione un rango de fechas para filtrar.')
+        //alert('Seleccione un rango de fechas para filtrar.')
+    return false;
+    }
+
+    if (project_id == '0'){
+        show_msg('Selecciona un proyecto.')
+        //alert('Selecciona un proyecto.')
+        
+    return false;
+    }
+
+    $.ajax({
+    type: "POST",
+    url: "{% url 'gitlab:project_details_by_filter' %}",
+    headers: {'X-CSRFToken': '{{ csrf_token }}'},    
+    data: JSON.stringify(_data),
+    beforeSend: function(){
+        $.blockUI({ message: 'Cargando...' })
+    },
+    success: function(result){
+    
+
+        $('#container-data').html(result)
+
+        init_tables()
+        
+    
+    }});
+
+    })
+
+}
+
+
+$(function() {
+
+    $('select#sel-project').select2();
+    
+    init_tables()
+
+    init_daterange()
+
+    on_filter()
+
+});
+
+
+
+</script>
+
+{% endblock extra_js %}
+
+
+
+

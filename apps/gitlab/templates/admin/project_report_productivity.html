@@ -1,0 +1,167 @@
+{% extends "admin/base_site.html" %}
+{% load static i18n settings_value %}
+
+
+{#{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}#}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('GITLAB PROJECT INFORMATION') }}</a></h1>
+{% endblock %}
+
+{% block nav-global %} {{ project.name }} {% endblock %}
+
+
+{% block title %}Django with Bootstrap | Admin site{% endblock %}
+
+
+{% block breadcrumbs %}
+
+    <div class="breadcrumbs">
+      <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+      &rsaquo;
+      <a href="/admin/gitlab">Gitlab</a>
+      &rsaquo;
+      <a href="/admin/gitlab/productivitymodel">Productivities</a>
+      &rsaquo;
+      <label>{{ project.name }}</label>
+    </div>
+
+ {% endblock %}
+
+{% block bodyclass %}bg-light{% endblock %}
+
+{% block extrastyle %}
+
+     <link href="{% static '/core/bootstrap/css/bootstrap-v5.1.3.min.css' %}" rel="stylesheet" type="text/css"/>
+
+{#    <!-- Font Awesome Icons -->#}
+{#<link rel="stylesheet" href="{% static 'core/plugins/fontawesome-free/css/all.min.css' %}"/>#}
+{#<link href="{% static '/assets/global/plugins/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css"/>#}
+{##}
+{#<link href="{% static '/assets/global/plugins/simple-line-icons/simple-line-icons.min.css' %}" rel="stylesheet" type="text/css"/>#}
+{#    <!-- Bootstrap 4 CSS -->#}
+{#<link href="{% static '/assets/global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>#}
+
+    <!-- Compiled and minified CSS -->
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">#}
+
+
+
+
+
+{% endblock %}
+
+{% block bodyheader %}
+    <div class="bg-white container">
+
+      <div class="jumbotron">
+        <h1 class="display-4">Hacking the Django Admin with Bootstrap</h1>
+        <p class="lead">
+          The <a ref="https://docs.djangoproject.com/en/dev/ref/contrib/admin/">Django administration site</a>
+            is great—full-featured, easy to use, secure by design, rock solid… and somewhat ugly, which can be something of a downside when you want to integrate it with the look-and-feel of the rest of the website. Let’s sort that out.
+        </p>
+      </div>
+{% endblock %}
+
+{% block bodyfooter %}
+
+
+
+{#    <script src="{% static 'core/js/jquery-3.6.0.slim.min.js' %}"></script>#}
+{#    <script src="{% static 'core/bootstrap/js/popper-v2.10.2.min.js' %}"></script>#}
+{#    <script src="{% static 'core/bootstrap/js/bootstrap-v5.1.3.min.js' %}"></script>#}
+
+{#    <!-- Bootstrap 4 -->#}
+{#	<script src="{% static 'core/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>#}
+
+    <script src="{% static 'core/bootstrap/js/bootstrap-v5.1.3.bundle.min.js' %}"></script>
+
+     <!-- Compiled and minified JavaScript -->
+{#    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>#}
+
+
+
+
+{% endblock %}
+
+
+
+{% block content %}
+<br/>
+
+
+<style>
+
+    div#djDebugToolbarHandle {
+        display: none;
+        visibility: hidden;
+    }
+
+
+</style>
+
+
+<div class="alert alert-secondary text-center text-black" role="alert">
+  Monitoreo del aprovechamiento de la jornada laboral del proyecto: <label>{{ project.name }}</label>
+</div>
+
+<ul class="list-group">
+  <li class="list-group-item">An item</li>
+  <li class="list-group-item">A second item</li>
+  <li class="list-group-item">A third item</li>
+  <li class="list-group-item">A fourth item</li>
+  <li class="list-group-item">And a fifth one</li>
+</ul>
+
+<br/>
+
+    <table class="table caption-top table-hover">
+    <caption>Productivity of {{ project.name }} <span class="badge bg-success"> from {{ start_date | date }} to {{ end_date | date }}</span></caption>
+        <thead class="table-light">
+        <tr>
+            <th scope="col">#</th>
+            <th>Avatar</th>
+            <th>Member</th>
+            <th>Commits</th>
+
+
+                {% for d in dates %}
+                    <th> {{ d }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, user in productivity.items %}
+
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td><img width="80" height="80" src="{{ user.avatar_url }}" alt="{{ obj.name }}" title="{{ user.name }}" ></td>
+                        <td><a target="_blank" href="{{ user.web_url }}">{{ user.name}}</a></td>
+                        <td>{{ user.total }}</td>
+                        {% for d in dates %}
+
+                            {% if user.dates and d in user.dates %}
+
+                                    <td>
+                                        <span class="badge bg-success">
+
+                                            {{ user.dates.d | default:'WORK' }}
+
+
+                                        </span>
+                                    </td>
+
+                            {% else %}
+                                <td><span class="badge bg-black"> NOT WORK </span> </td>
+                            {% endif %}
+
+                        {% endfor %}
+                    </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+{% endblock %}
+

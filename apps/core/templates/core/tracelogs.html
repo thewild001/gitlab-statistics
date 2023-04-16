@@ -1,0 +1,408 @@
+
+{% extends 'base/layout_base.html' %}
+{% load static i18n settings_value %}
+
+{% block stylesheet %}
+
+<style>
+    
+    div.bubble-chart-container text {
+        text-anchor: middle;
+        font: 10px sans-serif;
+        pointer-events: none;
+        opacity: 0;
+    }
+    
+    div.bubble-chart-container circle {
+        cursor: pointer;
+    }
+    
+    div.bubble-chart-container img {
+        width: 200px;
+    }
+    
+    div.bubble-chart-container a {
+        color: #FFF;
+        font-weight: bold;
+        display: block;
+    }
+    
+    div.bubble-chart-container span {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 2px 10px;
+        border-radius: 2px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    
+    
+    div.bubble-chart-container .tooltip {
+        position: absolute;
+        visibility: hidden;
+        background-color: #111;
+        display: flex;
+        font-family: sans-serif;
+        max-width: 500px;
+        z-index:9999999;
+    }
+    
+    div.bubble-chart-container .tooltip div {
+        padding: 10px;
+    }
+
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+
+
+
+    <h1 class="text-center"> WELCOME {{ user.get_username }} !!!! </h1>
+    <br/><br/>
+
+    <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'core:home_page' %}">{% trans 'Dashboard' %}</a></li>
+                  <li class="breadcrumb-item" aria-current="page">Trace</li>
+                  
+                </ol>
+              </nav>
+          </div>
+        </div>
+      </section>
+      <section class="content">
+          <div class="container-fluid">
+               
+            
+
+            
+
+              <div class="row">
+
+                <div class="row">
+                  <div class="col-md-12">
+                      <div class="portlet light">
+                          <div class="portlet-title">
+                              <div class="caption">
+                                  <i class="icon-bar-chart font-green-haze"></i>
+                                  <span class="caption-subject bold uppercase font-green-haze"> Usuarios</span>
+                                  <span class="caption-helper">Acceso al sistema</span>
+                              </div>
+                              <div class="tools">
+                                  <a href="javascript:;" class="expand" data-original-title="" title="">
+                                  </a>
+
+                                  <a href="javascript:;" class="reload" data-original-title="" title="">
+                                  </a>
+                                  <a href="javascript:;" class="fullscreen" data-original-title="" title="">
+                                  </a>
+
+                              </div>
+                          </div>
+                          <div id="user-container-id" class="portlet-body bubble-chart-container" style="display: none; height: auto;">
+                              <svg id="svg-users-id" width="300" height="400"></svg>
+                              <div class="tooltip">
+                                <img alt="" />
+                                <div>
+                                    <a></a>
+                                    <span></span>
+                                </div>
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">
+
+                <div class="row">
+                  <div class="col-md-12">
+                      <div class="portlet light">
+                          <div class="portlet-title">
+                              <div class="caption">
+                                  <i class="icon-bar-chart font-green-haze"></i>
+                                  <span class="caption-subject bold uppercase font-green-haze"> Navegadores</span>
+                                  <span class="caption-helper">Acceso al sistema</span>
+                              </div>
+                              <div class="tools">
+                                  <a href="javascript:;" class="expand" data-original-title="" title="">
+                                  </a>
+
+                                  <a href="javascript:;" class="reload" data-original-title="" title="">
+                                  </a>
+                                  <a href="javascript:;" class="fullscreen" data-original-title="" title="">
+                                  </a>
+
+                              </div>
+                          </div>
+                          <div class="portlet-body" style="display: none; height: auto;">
+                            <canvas id="canvas-browsers-id" height="300" style="height: 500px; display: block; width: 901px;" width="901" class="chartjs-render-monitor"></canvas>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">
+
+                <div class="row">
+                  <div class="col-md-12">
+                      <div class="portlet light">
+                          <div class="portlet-title">
+                              <div class="caption">
+                                  <i class="icon-bar-chart font-green-haze"></i>
+                                  <span class="caption-subject bold uppercase font-green-haze"> Dispositivos</span>
+                                  <span class="caption-helper">Acceso al sistema</span>
+                              </div>
+                              <div class="tools">
+                                  <a href="javascript:;" class="expand" data-original-title="" title="">
+                                  </a>
+
+                                  <a href="javascript:;" class="reload" data-original-title="" title="">
+                                  </a>
+                                  <a href="javascript:;" class="fullscreen" data-original-title="" title="">
+                                  </a>
+
+                              </div>
+                          </div>
+                          <div class="portlet-body" style="display: none; height: auto;">
+                            <canvas id="canvas-devices-id" height="300" style="height: 500px; display: block; width: 901px;" width="901" class="chartjs-render-monitor"></canvas>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">
+
+                <div class="row">
+                  <div class="col-md-12">
+                      <div class="portlet light">
+                          <div class="portlet-title">
+                              <div class="caption">
+                                  <i class="icon-bar-chart font-green-haze"></i>
+                                  <span class="caption-subject bold uppercase font-green-haze"> Sistemas Operativos</span>
+                                  <span class="caption-helper">Acceso al sistema</span>
+                              </div>
+                              <div class="tools">
+                                  <a href="javascript:;" class="expand" data-original-title="" title="">
+                                  </a>
+
+                                  <a href="javascript:;" class="reload" data-original-title="" title="">
+                                  </a>
+                                  <a href="javascript:;" class="fullscreen" data-original-title="" title="">
+                                  </a>
+
+                              </div>
+                          </div>
+                          <div class="portlet-body" style="display: none; height: auto;">
+                            <canvas id="canvas-os-id" height="300" style="height: 500px; display: block; width: 901px;" width="901" class="chartjs-render-monitor"></canvas>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+
+              </div>
+
+              
+
+              
+
+
+          </div>
+      </section>
+    
+
+
+
+{% endblock %}
+
+
+
+{% block javascript %}
+
+
+    
+    <script type="text/javascript" src="{% static 'core/js/chartjs-v4.2.1.js' %}"></script>
+    <script type="text/javascript" src="{% static 'core/js/d3.v7.min.js' %}"></script> 
+
+
+    <script type="text/javascript">
+
+        //var tracelog_data = JSON.parse('{{tracelog_data|safe|escapejs}}');
+
+        var ctx = document.getElementById('canvas-devices-id').getContext('2d');
+        var device_labels = JSON.parse('{{device_labels|safe|escapejs}}');
+        var device_values = JSON.parse('{{device_values|safe|escapejs}}');
+        var myChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: device_labels, 
+                datasets: [{
+                    label: 'Visitas',
+                    data: device_values,
+                    borderWidth: 1
+                }]
+            }
+
+            
+        });
+
+
+        var ctx2 = document.getElementById('canvas-browsers-id').getContext('2d');
+        var browser_labels = JSON.parse('{{browser_labels|safe|escapejs}}');
+        var browser_values = JSON.parse('{{browser_values|safe|escapejs}}');
+        var myChart2 = new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: browser_labels, 
+                datasets: [{
+                    label: 'Visitas',
+                    data: browser_values,
+                    borderWidth: 1
+                }]
+            }
+
+            
+        });
+
+        var ctx3 = document.getElementById('canvas-os-id').getContext('2d');
+        var os_labels = JSON.parse('{{os_labels|safe|escapejs}}');
+        var os_values = JSON.parse('{{os_values|safe|escapejs}}');
+        var myChart2 = new Chart(ctx3, {
+            type: 'doughnut',
+            data: {
+                labels: os_labels, 
+                datasets: [{
+                    label: 'Visitas',
+                    data: os_values,
+                    borderWidth: 1
+                }]
+            }
+
+            
+        });
+
+
+    </script>
+
+
+    
+    <script type="text/javascript">
+      var tracelog_data = JSON.parse('{{tracelog_data|safe|escapejs}}');
+
+      var user_data = tracelog_data.users_access
+
+      console.log(user_data)
+
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const colors = {
+          true: '#F16529',
+          false: '#1C88C7'
+          
+      };
+
+
+
+      const generateChart = data => {
+
+          // Get max value
+          const maxValue = d3.max(data, d => d.cant);
+
+
+          // define scale to ration of burble
+          const radiusScale = d3.scaleSqrt()
+                            .domain([0, maxValue])
+                            .range([0, 50]);
+
+
+          const bubble = data => d3.pack()
+              .size([width, height])
+              .padding(2)(d3.hierarchy({ children: data }).sum(d => d.cant));
+
+          const svg = d3.select('#svg-users-id')
+              .style('width', width)
+              .style('height', height);
+          
+          const root = bubble(data);
+          const tooltip = d3.select('div#user-container-id div.tooltip');
+
+          const node = svg.selectAll()
+              .data(root.children)
+              .enter().append('g')
+              .attr('transform', `translate(${width / 2}, ${height / 2})`);
+          
+          const circle = node.append('circle')
+              .style('fill', d => colors[d.data.is_staff])
+              .on('mouseover', function (e, d) {
+                  tooltip.select('img').attr('src', 'http://127.0.0.1:8000/static/base/images/default-user.jpeg').attr('onerror', "this.src='../../static/base/images/default-user.jpeg'");
+                  tooltip.select('a').attr('href', '#').text(d.data.email);
+                  tooltip.select('span').attr('class', d.data.username).text(d.data.email);
+                  tooltip.style('visibility', 'visible');
+
+
+                  d3.select(this).style('stroke', '#222');
+              })
+              .on('mousemove', e => tooltip.style('top', `${e.pageY}px`)
+                                          .style('left', `${e.pageX + 10}px`))
+              .on('mouseout', function () {
+                  d3.select(this).style('stroke', 'none');
+                  return tooltip.style('visibility', 'hidden');
+              })
+              .on('click', (e, d) => window.open('#'))
+              ;
+          
+          const label = node.append('text')
+              .attr('dy', 2)
+              .text(d => ` ${d.data.username.substring(0, d.r / 3)}: ${d.data.cant}` );
+              //.text(d => d.data.username.substring(0, d.r / 3) + ': '+ d.data.cant);
+
+          node.transition()
+              .ease(d3.easeExpInOut)
+              .duration(1000)
+              .attr('transform', d => `translate(${d.x}, ${d.y})`);
+          
+          circle.transition()
+              .ease(d3.easeExpInOut)
+              .duration(1000)
+              .attr('r', d => radiusScale(d.r));
+          
+          label.transition()
+              .delay(700)
+              .ease(d3.easeExpInOut)
+              .duration(1000)
+              .style('opacity', 1)
+      };
+
+
+      //generateChart(user_data);
+
+      (() => {
+
+        generateChart(user_data);
+
+      })();
+
+  
+    </script>
+    
+
+    
+
+     
+
+{% endblock %}

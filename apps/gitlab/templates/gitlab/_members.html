@@ -1,0 +1,27 @@
+<table class="table caption-top table-hover" id="table-members">
+    <!-- <caption>Members <span class="badge bg-success">{{ project_members|length }}</span></caption> -->
+        <thead class="table-light">
+        <tr>
+            <th scope="col">#</th>
+            <th>Avatar</th>
+            <th>Member</th>
+            <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in project_members %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td><img width="80" height="80" src="{{ m.avatar_url }}" alt="{{ m.name }}" title="{{ m.name }}" ></td>
+                    <td><a target="_blank" href="{{ m.web_url }}">{{m.name}}</a></td>
+                    <td>{{ m.role }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+</table>
+
+
+
+
+
+

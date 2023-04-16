@@ -1,0 +1,11 @@
+-r base.txt
+django-debug-toolbar
+pylint==2.12.2
+pycodestyle==2.8.0
+pydocstyle==6.1.1
+coverage
+pandas
+sphinx==4.4.0
+recommonmark==0.7.1
+drf-yasg2
+drf-yasg2[validation]

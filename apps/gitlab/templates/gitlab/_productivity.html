@@ -1,0 +1,44 @@
+<table class="table caption-top table-hover" id="table-productivity">
+    <!-- <caption>Productivity <span class="badge bg-success"> last 30th days</span></caption> -->
+        <thead class="table-light">
+        <tr>
+            <th scope="col">#</th>
+            <th>Avatar</th>
+            <th>Member</th>
+            <th>Commits</th>
+
+
+                {% for d in dates %}
+                    <th> {{ d }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, user in productivity.items %}
+
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td><img width="80" height="80" src="{{ user.avatar_url }}" alt="{{ obj.name }}" title="{{ user.name }}" ></td>
+                        <td><a target="_blank" href="{{ user.web_url }}">{{ user.name}}</a></td>
+                        <td>{{ user.total }}</td>
+                        {% for d in dates %}
+
+                            {% if user.dates and d in user.dates %}
+
+                                    <td>
+                                        <span class="badge bg-success">
+
+                                            {{ user.dates.d | default:'WORK'  }}
+
+                                        </span>
+                                    </td>
+
+                            {% else %}
+                                <td><span class="badge bg-black"> NOT WORK </span> </td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
