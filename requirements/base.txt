@@ -24,9 +24,8 @@ django-location-field
 django-debug-toolbar
 django-extensions==3.2.1
 django-soft-delete==0.9.21
-#django-mail-admin==0.3.1
-django_mail_admin==0.3.1
-django-admin-object-actions==0.1.1
+django_mail_admin
+django-admin-object-actions
 
 # djangorestframework libs
 djangorestframework==3.13.1
