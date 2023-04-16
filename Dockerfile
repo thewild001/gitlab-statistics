@@ -1,7 +1,23 @@
 # pull official base image
-FROM uciwild/m-django-base:latest
+FROM python:3.11-rc-slim-buster
 
-USER root
+LABEL django.author="Miguel" django.email="miguelmedinaramirez.87@gmail.com"
+
+#USER root
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Define la variable de ambiente para el proyecto Django
+ENV DJANGO_SETTINGS_MODULE=project.settings_dev
+
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --allow-remove-essential libpq-dev openssh-client curl ca-certificates gnupg gettext libncurses5 libtinfo5 nano \
+    && rm -rf /var/lib/apt/lists/*
+
 
 # Create the appropriate directories
 ENV APP_PATH=/usr/src/app
@@ -15,10 +31,6 @@ COPY . .
 RUN pip install --upgrade pip &&  \
     pip install --no-cache-dir -r requirements/dev.txt
 
-
-# Define la variable de ambiente para el proyecto Django
-ENV DJANGO_SETTINGS_MODULE=project.settings_dev
-
 # Expone el puerto de la aplicación
 EXPOSE 8000
 
@@ -27,6 +39,5 @@ RUN chmod +x scripts/entrypoint.sh
 ENTRYPOINT ["scripts/entrypoint.sh"]
 
 
-VOLUME [ APP_PATH ]
 
 
