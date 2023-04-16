@@ -33,8 +33,8 @@ djangorestframework-simplejwt==5.2.2
 djangorestframework-datatables==0.7.0
 djangorestframework-word-filter==0.2.0
 django-rest-polymorphic==0.1.10
-drf-yasg2
-drf-yasg2[validation]
+# drf-yasg2
+# drf-yasg2[validation]
 
 # user agent
 pyyaml

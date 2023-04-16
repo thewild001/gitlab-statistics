@@ -75,7 +75,7 @@ INSTALLED_APPS = [
     
 
     # swagger doc api
-    'drf_yasg2',
+    # 'drf_yasg2',
 
     # local apps
     'apps.auditlog_manager.apps.AuditLogConfig',
@@ -298,11 +298,11 @@ SIMPLE_JWT = {
 
 EMAIL_BACKEND = 'django_mail_admin.backends.CustomEmailBackend'
 # EMAIL SETTINGS
-EMAIL_FROM = os.getenv('EMAIL_FROM', 'mmramirez@uci.cu')
-EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.uci.cu')
-EMAIL_PORT = os.getenv('EMAIL_PORT', '25')
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'mmramirez@uci.cu')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'm1gu3l-2023*++')
+EMAIL_FROM = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = os.getenv('EMAIL_PORT', '587')
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'miguelmedinaramirez.87@gmail.com')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'uciwildadmin*++')
 EMAIL_USE_TLS = True
 
 
