@@ -2,9 +2,10 @@
 
 python manage.py makemigrations 
 python manage.py migrate 
-python manage.py compilemessages 
-python manage.py collectstatic --noinput 
-python manage.py loaddata provinces 
+python manage.py compilemessages
+sleep 30
+python manage.py collectstatic --noinput
+sleep 30
                     
 
 # Iniciar Gunicorn
