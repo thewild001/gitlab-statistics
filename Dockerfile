@@ -1,5 +1,5 @@
 # pull official base image
-FROM django-backend-base:0.0.1
+FROM uciwild/m-django-base:latest
 
 USER root
 
