@@ -28,16 +28,13 @@ WORKDIR ${APP_PATH}
 COPY . .
 
 # Instala las dependencias de la aplicación
-RUN pip install --upgrade pip &&  \
-    pip install --no-cache-dir -r requirements/dev.txt
-
-# Expone el puerto de la aplicación
-EXPOSE 8000
+RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements/dev.txt
 
 # Establece el script como ejecutable y luego lo corre
 RUN chmod +x scripts/entrypoint.sh
 ENTRYPOINT ["scripts/entrypoint.sh"]
 
-
+# Expone el puerto de la aplicación
+EXPOSE 8000
 
 
