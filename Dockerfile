@@ -28,7 +28,7 @@ COPY . .
 RUN python -m pip install --upgrade pip && python -m pip install --no-cache-dir -r requirements/dev.txt
 
 # Define la variable de ambiente para el proyecto Django
-ENV DJANGO_SETTINGS_MODULE=project.settings_dev
+ENV DJANGO_SETTINGS_MODULE=project.settings_prod
 
 # Establece el script como ejecutable y luego lo corre
 RUN chmod +x scripts/entrypoint.sh
