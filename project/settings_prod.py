@@ -34,7 +34,7 @@ DATABASES = {
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://127.0.0.1:6379/1",
+        "LOCATION": "redis://red-cgubtvl269vbmeq9ctfg:6379",
         #"LOCATION": 'unix://var/run/redis/redis.sock',
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
