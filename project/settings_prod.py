@@ -23,7 +23,7 @@ MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 DATABASES = {
      'default': dj_database_url.config(
         # Feel free to alter this value to suit your needs.
-        default='postgres://pguser:lX2itoqiCBQpvUXws8lRBz12NHRnOLKu@dpg-cgubptaut4mcfrhnvce0-a.oregon-postgres.render.com/db_j7hq',
+        default='postgres://pguser:lX2itoqiCBQpvUXws8lRBz12NHRnOLKu@dpg-cgubptaut4mcfrhnvce0-a/db_j7hq',
         conn_max_age=600
     )
 }
