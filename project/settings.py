@@ -27,7 +27,8 @@ SECRET_KEY = 'p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+
+ALLOWED_HOSTS = []
 INTERNAL_IPS = ['127.0.0.1', ]
 
 AUTH_USER_MODEL = "user.User"
@@ -93,9 +94,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware', # i18n
     'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.cache.UpdateCacheMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.cache.FetchFromCacheMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -143,16 +142,11 @@ WSGI_APPLICATION = 'project.wsgi.application'
 # https://docs.djangoproject.com/en/3.0/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-        # 'ENGINE': 'django.db.backends.postgresql',
-        # 'NAME': 'django-base-db',
-        # 'USER': 'postgres',
-        # 'PASSWORD': 'postgres',
-        # 'HOST': 'localhost',
-        # 'PORT': '5432',
-    }
+     'default': dj_database_url.config(
+        # Feel free to alter this value to suit your needs.
+        default='postgres://pguser:lX2itoqiCBQpvUXws8lRBz12NHRnOLKu@dpg-cgubptaut4mcfrhnvce0-a.oregon-postgres.render.com/db_j7hq',
+        conn_max_age=600
+    )
 }
 
 
@@ -274,27 +268,7 @@ SIMPLE_JWT = {
 }
 
 
-# Celery Config
-# CELERY_BROKER_URL = 'redis://redis:6379/0'
-# CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
-# CELERY_ACCEPT_CONTENT = ['application/json']
-# CELERY_TASK_TRACK_STARTED = True
-# CELERY_TASK_SERIALIZER = 'json'
-# CELERY_RESULT_SERIALIZER = 'json'
-# CELERY_TIMEZONE = 'America/Havana'
 
-# CELERY_AMQP_TASK_RESULT_EXPIRED = '1000'
-# CELERY_RABBITMQ_USER = 'mqadmin'
-# CELERY_RABBITMQ_PASSWORD = 'mqadminpassword'
-# CELERY_BROKER_URL = 'amqp://%s:%s@localhost:5672//' % (CELERY_RABBITMQ_USER, CELERY_RABBITMQ_PASSWORD)
-# CELERY_RESULT_BACKEND = 'rpc'
-
-
-# MINIO SETTINGS
-# MINIO_STORAGE_ENDPOINT = '172.17.0.2:9000'
-# MINIO_STORAGE_ACCESS_KEY = 'minioadmin'
-# MINIO_STORAGE_SECRET_KEY = 'minioadmin'
-# MINIO_STORAGE_USE_HTTPS = False
 
 EMAIL_BACKEND = 'django_mail_admin.backends.CustomEmailBackend'
 # EMAIL SETTINGS

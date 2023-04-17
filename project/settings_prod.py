@@ -1,41 +1,33 @@
 from .settings import *
 
+import dj_database_url
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'v(2$_h=#t2i8mwnrvdu94_f4w4)+5$h&2-3*&)f#es#o(8*kbh'
-
-SENTRY_ENVIRONMENT = 'production'
-
-import sentry_sdk
-from sentry_sdk.integrations.django import DjangoIntegration
-
-sentry_sdk.init(
-    dsn="http://9db10caefa88471a80a32fb06ccd98c1@localhost:9000/2",
-    integrations=[DjangoIntegration()],
-    environment=SENTRY_ENVIRONMENT
-)
-
+SECRET_KEY = os.environ.get('SECRET_KEY', default='p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = 'RENDER' not in os.environ
+
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 
 MIDDLEWARE = ['django.middleware.cache.UpdateCacheMiddleware'] + MIDDLEWARE + ['django.middleware.cache.FetchFromCacheMiddleware']
 
-CONN_MAX_AGE = 10
+
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'arch_test',
-        'USER': 'postgres',
-        'PASSWORD': 'postgres',
-        'HOST': 'localhost',
-        'PORT': '',
-    },
-    'kinder': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'studentsDB.sqlite3'),
-    }
+     'default': dj_database_url.config(
+        # Feel free to alter this value to suit your needs.
+        default='postgres://pguser:lX2itoqiCBQpvUXws8lRBz12NHRnOLKu@dpg-cgubptaut4mcfrhnvce0-a.oregon-postgres.render.com/db_j7hq',
+        conn_max_age=600
+    )
 }
+
 
 
 # Django-Redis CACHE
@@ -63,3 +55,18 @@ USER_AGENTS_CACHE = 'default'
 
 SIMPLE_JWT['ACCESS_TOKEN_LIFETIME'] = timedelta(days=2)
 SIMPLE_JWT['REFRESH_TOKEN_LIFETIME'] = timedelta(days=5)
+
+
+# This setting tells Django at which URL static files are going to be served to the user.
+# Here, they well be accessible at your-domain.onrender.com/static/...
+STATIC_URL = '/static/'
+
+# Following settings only make sense on production and may break development environments.
+if not DEBUG:
+    # Tell Django to copy statics to the `staticfiles` directory
+    # in your application directory on Render.
+    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+    # Turn on WhiteNoise storage backend that takes care of compressing static files
+    # and creating unique names for each version so they can safely be cached forever.
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
