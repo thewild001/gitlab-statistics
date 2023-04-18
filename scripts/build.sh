@@ -4,12 +4,10 @@ set -o errexit
 
 export DJANGO_SETTINGS_MODULE=project.settings_prod
 
-
-
 pip install --no-cache-dir -r requirements/dev.txt
 
 python manage.py clear_cache
 
-#python manage.py collectstatic --no-input
+python manage.py collectstatic --no-input
 
 python manage.py migrate
