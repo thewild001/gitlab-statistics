@@ -9,6 +9,7 @@ LABEL django.author="Miguel" django.email="miguelmedinaramirez.87@gmail.com"
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 ENV DEBIAN_FRONTEND=noninteractive
+ENV DOCKER_BUILDKIT=1
 
 
 RUN apt-get update \
