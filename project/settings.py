@@ -272,14 +272,17 @@ SIMPLE_JWT = {
 
 
 
-EMAIL_BACKEND = 'django_mail_admin.backends.CustomEmailBackend'
+
 # EMAIL SETTINGS
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
 EMAIL_FROM = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
 EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = os.getenv('EMAIL_PORT', '587')
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'miguelmedinaramirez.87@gmail.com')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'uciwildadmin*++')
 EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
 
 
 GITLAB_TOKEN='glpat-WMf3x1Q_azKJu9f5hxg9'
