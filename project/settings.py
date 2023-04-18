@@ -71,7 +71,6 @@ INSTALLED_APPS = [
     'treenode',
     'auditlog',
     'admin_auto_filters',
-    'django_mail_admin',
     'django_user_agents',
     'import_export',
 
