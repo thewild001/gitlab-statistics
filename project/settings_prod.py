@@ -74,3 +74,4 @@ if not DEBUG:
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
     WHITENOISE_JS_COMPRESSOR = None
     COMPRESS_ENABLED=False
+    STATICFILES_EXCLUDED_DIRS=['assets/']
