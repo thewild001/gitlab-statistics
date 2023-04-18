@@ -64,7 +64,7 @@ STATIC_URL = '/static/'
 if not DEBUG:
     # Tell Django to copy statics to the `staticfiles` directory
     # in your application directory on Render.
-    STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
     if not os.path.isdir(STATIC_ROOT):
         os.makedirs(STATIC_ROOT, mode=0o755)
