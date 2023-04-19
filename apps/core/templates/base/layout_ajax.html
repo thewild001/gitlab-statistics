@@ -104,7 +104,7 @@ License: You must have a valid license purchased only from themeforest(the above
 			<ul class="nav navbar-nav">
 				<!-- DOC: Add data-hover="dropdown", data-close-others="true" and data-toggle="dropdown" attributes for the below "dropdown-toggle" links to enable hover dropdowns -->
 				<li class="classic-menu-dropdown active222">
-					<a href="{% url 'home_page' %}">
+					<a href="{% url 'gitlab:gitlab_index' %}">
 					{% trans "Home" %} <span class="selected"></span>
 					</a>
 				</li>
@@ -695,19 +695,19 @@ License: You must have a valid license purchased only from themeforest(the above
 						<li class="divider"></li>
 						
 						<li>
-							<a href="{% url 'password_reset' %}">
+							<a href="{% url 'user:password_reset' %}">
 							<i class="icon-action-redo"></i> Reset password</a>
 						</li>
                          <li>
-						 	<a href="{% url 'password_change' %}">
+						 	<a href="{% url 'user:password_change' %}">
 							 <i class="icon-action-undo"></i>Change password</a>
 						 </li>
 						<li>
-							<a href="{% url 'lock_screen' %}">
+							<a href="{% url 'user:lock_screen' %}">
 							<i class="icon-lock"></i> Lock Screen </a>
 						</li>
 						<li>
-							<a href="{% url 'logout' %}">
+							<a href="{% url 'user:logout' %}">
 							<i class="icon-key"></i> Log Out </a>
 						</li>
 						{% endif %}
@@ -802,14 +802,7 @@ License: You must have a valid license purchased only from themeforest(the above
 					</span>
 					</a>
 				</li>
-				<li class="start">
-					<a class="ajaxify222 api-docs" href="{% url 'schema-swagger-ui' %}">
-					<i class="fa fa-book"></i>
-					<span class="title"> {% trans 'API docs' %} </span>
-					<span class="selected">
-					</span>
-					</a>
-				</li>
+
 				<li>
 					<a href="javascript:;">
 					<i class="fa fa-cogs"></i>
