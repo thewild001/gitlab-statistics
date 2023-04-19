@@ -65,7 +65,6 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
     'django_filters',
     'corsheaders',
-    'location_field.apps.DefaultConfig',
     'django_celery_beat',
     'guardian',
     'treenode',
