@@ -5,7 +5,7 @@ from auditlog.registry import auditlog
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from apps.core.base.models import BaseModel
+from apps.core.base.models import PolymorphicSaveMixin, BaseModel
 from apps.gitlab.apps import APP_LABEL
 
 

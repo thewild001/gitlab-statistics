@@ -3,8 +3,16 @@ from polymorphic.models import PolymorphicModel
 from django_softdelete.models import SoftDeleteModel
 
 from django.db import models
+from django.contrib.contenttypes.models import ContentType
 from apps.core.middleware import CoreRequestMiddleware
 from apps.core.base.managers import CommonManager
+
+
+class PolymorphicSaveMixin:
+    def save(self, *args, **kwargs):
+        if not self.polymorphic_ctype_id:
+            self.polymorphic_ctype = ContentType.objects.get_for_model(type(self))
+        super().save(*args, **kwargs)
 
 class BaseModel(PolymorphicModel, SoftDeleteModel):
     """
@@ -41,7 +49,12 @@ class BaseModel(PolymorphicModel, SoftDeleteModel):
         if core_request and core_request.user and not self.owner_id:
             self.owner_id = core_request.user.id
 
+        if not self.polymorphic_ctype_id:
+            self.polymorphic_ctype = ContentType.objects.get_for_model(type(self)) 
+
         super().save(*args, **kwargs)
+
+   
 
     @staticmethod
     def has_read_permission(request):
