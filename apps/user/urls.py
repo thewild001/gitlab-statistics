@@ -35,7 +35,7 @@ urlpatterns = [
     path('accounts/register/', TemplateView.as_view(template_name='registration/register_user.html'), name="register"),
     path('accounts/register_user/', user_views.register_user, name="register_user"),
 
-    path('accounts/', include('django.contrib.auth.urls')),
+    #path('accounts/', include('django.contrib.auth.urls')),
 
     # path('user-list/', user_views.UserListView.as_view()), 
     

@@ -74,6 +74,9 @@ urlpatterns = [
     path('', include('apps.core.urls', namespace='core')),
     path('', include('apps.user.urls', namespace='user')),
 
+    # user account management
+    path('accounts/', include('django.contrib.auth.urls')),
+
 
     # API Documentation
     
