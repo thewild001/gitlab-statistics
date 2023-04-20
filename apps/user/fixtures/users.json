@@ -1,0 +1,25 @@
+[
+
+{
+    "model": "user.user",
+    "fields": {
+        "password": "pbkdf2_sha256$320000$TvJh6dxAj6Wkqxi4sQrnNM$ya1pvgHuSIUQLHyEJCJoSnWhEZor4Fa+pq0QGGmktKE=",
+        "last_login": "2023-03-28T15:37:16.591",
+        "is_superuser": true,
+        "username": "sysadmin",
+        "first_name": "sysadmin",
+        "last_name": "sysadmin",
+        "email": "miguelmedinaramirez.87@gmail.com",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2023-03-24T16:41:20.296",
+        "owner_id": null,
+        "is_enabled": false,
+        "create_date": "2023-03-24T16:41:20.492",
+        "update_date": "2023-03-24T16:41:20.492",
+        "groups": [],
+        "user_permissions": []
+    }
+}
+
+]

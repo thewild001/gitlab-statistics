@@ -1,0 +1,65 @@
+[
+{
+    "model": "user.user",
+    "fields": {
+        "password": "!O4lTwDHda7x2GStXVEyJhNA3OSVix5HbgpiBEFy3",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "AnonymousUser",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2023-03-24T16:40:22.003",
+        "owner_id": null,
+        "is_enabled": false,
+        "create_date": "2023-03-24T16:40:22.003",
+        "update_date": "2023-03-24T16:40:22.003",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "user.user",
+    "fields": {
+        "password": "pbkdf2_sha256$390000$RrDkmhdPCPv5PJ6FfnOfyP$j2zm9bRDqc3VhwVhV+yVULM9bg5ATRycA1NdQ4FctAY=",
+        "last_login": "2023-03-28T15:37:16.591",
+        "is_superuser": true,
+        "username": "admin",
+        "first_name": "",
+        "last_name": "",
+        "email": "admin@uci.cu",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2023-03-24T16:41:20.296",
+        "owner_id": null,
+        "is_enabled": false,
+        "create_date": "2023-03-24T16:41:20.492",
+        "update_date": "2023-03-24T16:41:20.492",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "user.user",
+    "fields": {
+        "password": "pbkdf2_sha256$320000$TvJh6dxAj6Wkqxi4sQrnNM$ya1pvgHuSIUQLHyEJCJoSnWhEZor4Fa+pq0QGGmktKE=",
+        "last_login": "2023-04-19T03:38:13.490",
+        "is_superuser": true,
+        "username": "miguel",
+        "first_name": "Miguel",
+        "last_name": "Medina",
+        "email": "miguel@uci.cu",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2023-04-07T17:32:36.389",
+        "owner_id": null,
+        "is_enabled": false,
+        "create_date": "2023-04-07T17:32:36.391",
+        "update_date": "2023-04-07T17:32:36.803",
+        "groups": [],
+        "user_permissions": []
+    }
+}
+]
