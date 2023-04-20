@@ -10,6 +10,8 @@ pip install --no-cache-dir -r requirements/dev.txt
 
 python manage.py collectstatic --no-input
 
+python manage.py flush --noinput
+
 python manage.py migrate
 
 python manage.py loaddata users
