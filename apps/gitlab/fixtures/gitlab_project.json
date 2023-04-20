@@ -3,7 +3,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "0adae065-96ec-4daf-8bd4-719712402fb5",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "akademos-itm",
@@ -18,7 +18,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "2baa9604-1856-4b5f-a40b-f9cb89f8e2db",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "Sigies New Front",
@@ -33,7 +33,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "2e693964-1b7a-46d8-9d06-cc7ef54f55e6",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "akademos-mes",
@@ -48,7 +48,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "429b1406-340e-4531-881b-b3107d9c6483",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "akademos-enfa",
@@ -63,7 +63,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "89c6033d-8598-4c40-9f93-682591bce744",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "Akademos-Apk",
@@ -78,7 +78,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "a2955286-8c43-4c24-a1dc-f5aac38efdea",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "akademos-ucimed",
@@ -93,7 +93,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "be8a5b3c-68e1-4007-acc3-0070d83b698e",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "ak-release-notify",
@@ -108,7 +108,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "c0063eaf-843b-4696-9e86-658ec91de1f9",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "akademos-minsap",
@@ -123,7 +123,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "d075c0dd-aafb-4ae3-b46f-b46a8ac4fdca",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "SIGIES-DESKTOP",
@@ -138,7 +138,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "d3451302-36a1-44c7-ac28-0bd6f382f623",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "APK-SIGIES",
@@ -153,7 +153,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "d67f75fc-45e9-4dd9-8cb2-f957371460fd",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "ak-mined-arch-test",
@@ -168,7 +168,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "d9759dab-9405-40b8-bc4c-9740ad1ba965",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "ak-apk-backend",
@@ -183,7 +183,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "da002bbf-452c-44aa-8771-fc27d8b78c67",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "Sigies New API",
@@ -198,7 +198,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "eaa21cb7-386c-43e8-8bbb-1431be0bc76d",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "cooperacion2",
@@ -213,7 +213,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "fab76c93-1001-4d14-89e0-ac011cc22273",
   "fields": {
-    "polymorphic_ctype_id": "0adae065-96ec-4daf-8bd4-719712402fb5",
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "SIGIES",
