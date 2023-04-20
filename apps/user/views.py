@@ -68,7 +68,7 @@ def register_user(request):
         auth.login(request, user)
         # Redirect to a success page.
         messages.success(request, 'Your has been registered successfull!!!.')
-        return redirect('core:home_page')
+        return redirect('gitlab:gitlab_index')
     else:
         # Show an error page
       
