@@ -30,7 +30,7 @@ SECRET_KEY = 'p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6'
 DEBUG = True
 
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 INTERNAL_IPS = ['127.0.0.1', ]
 
 AUTH_USER_MODEL = "user.User"
@@ -144,7 +144,7 @@ WSGI_APPLICATION = 'project.wsgi.application'
 DATABASES = {
      'default': dj_database_url.config(
         # Feel free to alter this value to suit your needs.
-        default='postgres://pguser:lX2itoqiCBQpvUXws8lRBz12NHRnOLKu@dpg-cgubptaut4mcfrhnvce0-a.oregon-postgres.render.com/db_j7hq',
+        default='postgresql://postgres:ffKIEEYqk7tqbfdWTWtr@containers-us-west-17.railway.app:6424/railway',
         conn_max_age=600
     )
 }
