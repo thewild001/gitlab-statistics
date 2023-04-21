@@ -3,7 +3,7 @@
   "model": "gitlab.gitlabprojectmodel",
   "pk": "0adae065-96ec-4daf-8bd4-719712402fb5",
   "fields": {
-    "polymorphic_ctype_id": 1,
+    "polymorphic_ctype_id": 35,
     "is_deleted": false,
     "deleted_at": null,
     "name": "akademos-itm",
