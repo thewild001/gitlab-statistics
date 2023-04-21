@@ -24,7 +24,10 @@ class BaseModel(PolymorphicModel, SoftDeleteModel):
     is_enabled = models.BooleanField(default=False, null=False, )
     create_date = models.DateTimeField(auto_now_add=True)
     update_date = models.DateTimeField(null=True, auto_now=True)
-    #polymorphic_ctype_id = models.UUIDField(null=True, default=None, blank=True)
+    
+    # Establece un valor predeterminado para polymorphic_ctype_id,
+    # como el id de la subclase más común
+    polymorphic_ctype_id = models.PositiveIntegerField(default=1)
 
     # Following fields will be added automatically
     # is_deleted
