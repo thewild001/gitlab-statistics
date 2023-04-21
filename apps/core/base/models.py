@@ -27,7 +27,7 @@ class BaseModel(PolymorphicModel, SoftDeleteModel):
     
     # Establece un valor predeterminado para polymorphic_ctype_id,
     # como el id de la subclase más común
-    polymorphic_ctype_id = models.PositiveIntegerField(default=1)
+    polymorphic_ctype_id = models.PositiveIntegerField(default=None, null=True, blank=True)
 
     # Following fields will be added automatically
     # is_deleted
