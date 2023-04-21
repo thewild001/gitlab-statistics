@@ -1,6 +1,6 @@
-import environ
 import os
 import uuid
+from dotenv import dotenv_values
 from treenode.models import TreeNodeModel
 from auditlog.models import AuditlogHistoryField
 from auditlog.registry import auditlog
@@ -41,8 +41,8 @@ class ConfigParameter(SoftDeleteModel, models.Model):
         return self.key
 
     class Meta:
-        verbose_name = 'Parámetro de configuración'
-        verbose_name_plural = 'Parámetros de configuración'
+        verbose_name = 'Variable de entorno'
+        verbose_name_plural = 'Variables de entorno'
         indexes = [
             models.Index(fields=['key']),
         ]
@@ -77,15 +77,16 @@ class ConfigParameter(SoftDeleteModel, models.Model):
 
         try:
 
-            if cls.objects.count() == 0:
+            if self.model.objects.count() == 0:
 
                 # Carga las variables de entorno en un diccionario
-                env_variables = environ.Env()
-                env_variables.read_env(os.path.join(settings.BASE_DIR, '.env'))
-                parameters = {k: v for k, v in env_variables.dict().items() }
+                env_variables = dotenv_values(os.path.join(settings.BASE_DIR, 'variables.env'))
+
+                parameters = {k: v for k, v in env_variables.items() }
 
                 for key, value in parameters.items():
-                    cls.objects.create(key=key, value=value)
+                    #self.model.objects.create(key=key, value=value)
+                    obj, created = self.model.objects.get_or_create(key=key, defaults={'value': value,})
 
         except(Exception):
             pass

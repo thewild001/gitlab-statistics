@@ -51,6 +51,7 @@ django-cors-headers==3.13.0
 django-crum==0.7.9
 django-dbbackup==4.0.2
 django-debug-toolbar==3.8.1
+django-environ==0.10.0
 django-extensions==3.2.1
 django-filter==22.1
 django-guardian==2.4.0
@@ -131,6 +132,7 @@ pyOpenSSL==23.0.0
 pyphen==0.14.0
 python-crontab==2.7.1
 python-dateutil==2.8.2
+python-dotenv==1.0.0
 python-gitlab==3.13.0
 python-jose==3.3.0
 python-multipart==0.0.6
