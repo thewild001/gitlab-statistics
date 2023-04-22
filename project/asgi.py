@@ -11,6 +11,14 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings_dev')
+os.environ["DJANGO_SETTINGS_MODULE"] = "project.settings_railway"
 
 application = get_asgi_application()
+
+
+# import os
+# import django
+
+# os.environ["DJANGO_SETTINGS_MODULE"] = "project.settings_dev"
+# django.setup()
+# application = get_asgi_application()
