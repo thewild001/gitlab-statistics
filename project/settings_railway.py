@@ -7,6 +7,8 @@ SECRET_KEY = os.environ.get('SECRET_KEY', default='p)nuo5jcpu@e+!zvexzg9#dji5*4m
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+CSRF_TRUSTED_ORIGINS = ['https://gitlab-tools.up.railway.app']
+
 
 MIDDLEWARE = ['django.middleware.cache.UpdateCacheMiddleware'] + MIDDLEWARE + ['django.middleware.cache.FetchFromCacheMiddleware']
 
