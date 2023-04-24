@@ -1,1 +1,1 @@
-web: python manage.py migrate && python -m gunicorn project.asgi:application  -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --preload
+web: python manage.py collectstatic --no-input && python manage.py migrate && daphne -b 0.0.0.0 project.asgi:application
