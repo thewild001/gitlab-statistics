@@ -146,7 +146,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 GUARDIAN_RAISE_403 = True
 GUARDIAN_AUTO_PREFETCH = False
-GUARDIAN_MONKEY_PATCH = False
+GUARDIAN_MONKEY_PATCH_USER = False  # renombrado en django-guardian >= 2.4
 
 ROOT_URLCONF = 'project.urls'
 
@@ -212,7 +212,7 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'es'
 TIME_ZONE = 'America/Havana'
 USE_I18N = True
-USE_L10N = True
+# USE_L10N eliminado: en Django >= 4.0 la localizacion esta siempre activada.
 USE_TZ = True
 
 
@@ -349,7 +349,7 @@ else:
 LOG_DIR = os.path.join(BASE_DIR, 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)
 
-LOGGING_CONFIG = {
+LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'formatters': {
@@ -398,7 +398,7 @@ LOGGING_CONFIG = {
     },
 }
 
-logging.config.dictConfig(LOGGING_CONFIG)
+
 logger = logging.getLogger(__name__)
 
 if not DEBUG and not os.environ.get('DJANGO_SECRET_KEY'):

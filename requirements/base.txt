@@ -1,8 +1,7 @@
-# django
-django==4.0
+# django (LTS 5.2, soporte extendido hasta abril 2028)
+Django==5.2.*
 
 # django libs
-django-utils-six
 django-polymorphic==3.1.0
 django-treenode==0.18.2
 django-dbbackup
@@ -13,13 +12,12 @@ django-cacheops
 django-celery-beat
 django-minio-storage
 django-admin-autocomplete-filter==0.6.1
-django-cors-headers==3.13.0
-django-filter==22.1
+django-cors-headers==4.4.0  # >=4.x compatible Django 5
+django-filter==24.3  # >=24 compatible Django 5
 django-url-filter-fix==0.3.15
 django-guardian==2.4.0
 django-redis==5.2.0
 django-auditlog
-django-cockroachdb==4.1.1
 django-location-field
 django-extensions==3.2.1
 django-soft-delete==0.9.21
@@ -27,7 +25,7 @@ django-soft-delete==0.9.21
 django-admin-object-actions
 
 # djangorestframework libs
-djangorestframework==3.13.1
+djangorestframework==3.15.2  # >=3.15 requerido por Django 5
 djangorestframework-simplejwt==5.2.2
 djangorestframework-datatables==0.7.0
 djangorestframework-word-filter==0.2.0
@@ -72,7 +70,7 @@ passlib==1.7.4
 # others
 Pillow==9.3.0
 pygments==2.13.0
-six
+# six (transitivo; ya no se usa directamente)
 greenlet==2.0.1
 celery==5.2.7  
 redis==4.4.2

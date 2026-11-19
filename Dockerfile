@@ -1,5 +1,5 @@
 # pull official base image
-FROM python:3.11-rc-slim-buster
+FROM python:3.12-slim-bookworm
 
 LABEL django.author="Miguel" django.email="miguelmedinaramirez.87@gmail.com"
 
