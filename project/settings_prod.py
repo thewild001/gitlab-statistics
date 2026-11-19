@@ -2,7 +2,7 @@ from .settings import *
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY', default='p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6')
+# SECRET_KEY se hereda de project.settings (variable DJANGO_SECRET_KEY).
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -21,7 +21,7 @@ if 'RENDER' in os.environ:
 DATABASES = {
      'default': dj_database_url.config(
         # Feel free to alter this value to suit your needs.
-        default='postgres://pguser:lX2itoqiCBQpvUXws8lRBz12NHRnOLKu@dpg-cgubptaut4mcfrhnvce0-a/db_j7hq',
+        default=os.getenv('DATABASE_URL'),
         conn_max_age=600
     )
 }

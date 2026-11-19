@@ -1,6 +1,7 @@
 
 import datetime
 import gitlab
+from django.conf import settings
 
 from admin_object_actions.admin import ModelAdminObjectActionsMixin
 from django.contrib import admin, messages
@@ -10,6 +11,9 @@ from django import forms
 from apps.core.base.admin import BaseAdmin
 from apps.gitlab.models import GitlabProjectModel, ProductivityModel
 from import_export.admin import ExportActionMixin
+import logging
+
+logger = logging.getLogger(__name__)
 
 @admin.register(ProductivityModel)
 class ProductivityModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, BaseAdmin):
@@ -61,9 +65,9 @@ class ProductivityModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, Ba
         gitlab_project_obj = productivity_obj.gitlab_project
 
         # Configurar el cliente de la API de GitLab
-        TOKEN_DE_ACCESO = 'glpat-WMf3x1Q_azKJu9f5hxg9'
+        TOKEN_DE_ACCESO = settings.GITLAB_TOKEN  # desde variable de entorno GITLAB_TOKEN
 
-        gl = gitlab.Gitlab('https://gitlab.prod.uci.cu/', private_token=TOKEN_DE_ACCESO, ssl_verify=False)
+        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=TOKEN_DE_ACCESO)
 
         # Configurar el proyecto y el rango de fechas para el reporte de productividad
         project_id = gitlab_project_obj.gitlab_project_id
@@ -155,9 +159,9 @@ class ProductivityModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, Ba
 
                 productivity[_username]['total'] = user_commits
 
-        print('********* productivity 2 ************')
-        print(_dates)
-        print(productivity)
+        logger.info('********* productivity 2 ************')
+        logger.info(_dates)
+        logger.info(productivity)
 
         context = {'dates': _dates, 'productivity': productivity, 'project': gitlab_project_obj, 'start_date': start_date,
                    'end_date': end_date}

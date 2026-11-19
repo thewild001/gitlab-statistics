@@ -37,6 +37,6 @@ services:
     networks:
         - django_backend_network
     env_file:
-      - variables.env
+      - .env
     volumes:
       - .:/usr/src/app

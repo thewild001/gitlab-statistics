@@ -14,7 +14,8 @@ SENTRY_ENVIRONMENT = 'development'
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'v(2$_h=#t2i8mwnrvdu94_f4w4)+5$h&2-3*&)f#es#o(8*kbh'
+# SECRET_KEY se hereda de project.settings (variable DJANGO_SECRET_KEY).
+DEBUG = _env_bool('DJANGO_DEBUG', 'True')  # en dev, debug activo por defecto
 
 
 # Application definition

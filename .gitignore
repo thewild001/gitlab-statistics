@@ -129,3 +129,13 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# --- Proyecto: archivos sensibles y artefactos locales ---
+variables.env
+*.sqlite3
+myDB.sqlite3
+logs/*
+!logs/.gitkeep
+django_cache/
+tmp_cache/
+.static_cache/

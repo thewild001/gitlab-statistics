@@ -9,8 +9,12 @@ from apps.gitlab.models import GitlabProjectModel
 
 import datetime
 import gitlab
+from django.conf import settings
 
 from import_export.admin import ExportActionMixin
+import logging
+
+logger = logging.getLogger(__name__)
 
 @admin.register(GitlabProjectModel)
 class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, BaseAdmin):
@@ -80,9 +84,9 @@ class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, B
         obj = GitlabProjectModel.objects.get(id=object_id)
 
         # Configurar el cliente de la API de GitLab
-        TOKEN_DE_ACCESO = 'glpat-WMf3x1Q_azKJu9f5hxg9'
+        TOKEN_DE_ACCESO = settings.GITLAB_TOKEN  # desde variable de entorno GITLAB_TOKEN
 
-        gl = gitlab.Gitlab('https://gitlab.prod.uci.cu/', private_token=TOKEN_DE_ACCESO, ssl_verify=False)
+        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=TOKEN_DE_ACCESO)
 
         # Configurar el proyecto y el rango de fechas para el reporte de productividad
         project_id = obj.gitlab_project_id
@@ -92,8 +96,8 @@ class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, B
         users = project.members.list(get_all=True, all=True)
         branches = project.branches.list(get_all=True, all=True)
 
-        print('*********** users **************')
-        print(users)
+        logger.info('*********** users **************')
+        logger.info(users)
 
         project_branches = []
         for branch in branches:
@@ -200,9 +204,9 @@ class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, B
 
                 productivity[_username]['total'] = user_commits
 
-        print('********* productivity 2 ************')
-        print(_dates)
-        print(productivity)
+        logger.info('********* productivity 2 ************')
+        logger.info(_dates)
+        logger.info(productivity)
 
         context = {'dates': _dates,'productivity': productivity, 'project': obj, 'project_members': project_members, 'project_branches': project_branches}
 
