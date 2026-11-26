@@ -106,6 +106,14 @@ def _sync_project_commits(client, project_id, *, backfill_days):
         raise
 
 
+
+def sync_project_contributions(project_id):
+    """Refresh one project after a Push Hook without scanning the whole group."""
+    client = _client()
+    backfill_days = max(1, int(getattr(settings, "GITLAB_CONTRIBUTION_BACKFILL_DAYS", 90)))
+    return _sync_project_commits(client, int(project_id), backfill_days=backfill_days)
+
+
 def sync_group_contributions(group_id=None):
     root_id = group_id or getattr(settings, "GITLAB_GROUP_ID", None)
     if not root_id:
