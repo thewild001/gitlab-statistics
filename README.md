@@ -162,10 +162,10 @@ El workspace expone estas consultas en la vista Informes con un período selecci
 
 Los commits se solicitan a GitLab con estadísticas (`with_stats=True`) y se almacenan additions, deletions y total_changes cuando la API los devuelve. La ausencia de estadísticas se conserva como valor nulo; no se interpreta como cero.
 
-La resolución de identidad es explícita: el correo del autor se normaliza y se transforma en HMAC usando `SECRET_KEY`; nunca se almacena el correo original. Un usuario con permisos de administración puede consultar la huella en el registro de commit (solo lectura) y crear una entrada en **GitLab author identity mappings**, asociándola a una identidad GitLab. La asignación registra al administrador que la verificó. Después se ejecuta:
+La resolución de identidad es explícita: el correo del autor se normaliza y se transforma en HMAC usando `GITLAB_AUTHOR_HASH_KEY` (recomendado) o, si no se configura, `SECRET_KEY`; nunca se almacena el correo original. Un usuario con permisos de administración puede consultar la huella en el registro de commit (solo lectura) y crear una entrada en **GitLab author identity mappings**, asociándola a una identidad GitLab. La asignación registra al administrador que la verificó. Después se ejecuta:
 
 `python manage.py resolve_gitlab_authors`
 
 Esto aplica las asignaciones verificadas a commits ya ingeridos. Los nombres iguales, el usuario que hizo push y otros indicios no verificables nunca se usan para inferir autoría.
 
-**Operación y seguridad:** las huellas dependen de `SECRET_KEY`. Si se rota esa clave, las huellas nuevas no coincidirán con las antiguas; antes de rotarla se debe planificar la migración de las asignaciones verificadas o mantener una clave HMAC dedicada y estable. La pantalla Informes ofrece evolución semanal/mensual además de las comparativas existentes. Las estadísticas de cambios miden volumen de diff, no calidad, complejidad ni productividad.
+**Operación y seguridad:** configura `GITLAB_AUTHOR_HASH_KEY` con un secreto aleatorio independiente y mantenlo estable entre despliegues. Si se cambia, las huellas nuevas no coincidirán con las antiguas; antes de rotarlo se debe planificar la migración de asignaciones verificadas. Si no se configura, se utiliza `SECRET_KEY` como fallback. La pantalla Informes ofrece evolución semanal/mensual además de las comparativas existentes. Las estadísticas de cambios miden volumen de diff, no calidad, complejidad ni productividad.
