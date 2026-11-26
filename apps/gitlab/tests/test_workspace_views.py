@@ -130,3 +130,46 @@ class ProjectTeamAssignmentFormTests(TestCase):
         form = ProjectTeamAssignmentForm()
         self.assertIn("project", form.fields)
         self.assertIn("team", form.fields)
+
+
+class ProjectTeamAssignmentMutationTests(TestCase):
+    def setUp(self):
+        self.staff = get_user_model().objects.create_user(
+            username="project-admin", password="test-password", is_staff=True
+        )
+        self.client.force_login(self.staff)
+        self.department = Department.objects.create(name="Platform", slug="platform")
+        self.team = Team.objects.create(
+            department=self.department, name="Core", slug="core"
+        )
+        from apps.gitlab.models import GitlabProjectModel
+        self.project = GitlabProjectModel.objects.create(
+            name="API", gitlab_project_id="98765"
+        )
+
+    def test_project_assignment_is_created_and_audited(self):
+        from apps.gitlab.models import ProjectTeamAssignment
+        response = self.client.post(
+            reverse("gitlab:workspace_assign_project"),
+            {"project": str(self.project.pk), "team": str(self.team.pk)},
+        )
+        self.assertRedirects(response, reverse("gitlab:workspace_assignments"))
+        assignment = ProjectTeamAssignment.objects.get(project=self.project, team=self.team)
+        self.assertTrue(assignment.is_active)
+        self.assertEqual(assignment.assigned_by, self.staff)
+        self.assertTrue(OrganizationAuditLog.objects.filter(
+            entity_id=assignment.pk, entity_type="project_team",
+            action=OrganizationAuditLog.ACTION_ASSIGN,
+        ).exists())
+
+    def test_project_assignment_can_be_removed_without_deleting_history(self):
+        from apps.gitlab.models import ProjectTeamAssignment
+        assignment = ProjectTeamAssignment.objects.create(
+            project=self.project, team=self.team, assigned_by=self.staff
+        )
+        response = self.client.post(
+            reverse("gitlab:workspace_remove_project_assignment", kwargs={"assignment_id": assignment.pk})
+        )
+        self.assertRedirects(response, reverse("gitlab:workspace_assignments"))
+        assignment.refresh_from_db()
+        self.assertFalse(assignment.is_active)
