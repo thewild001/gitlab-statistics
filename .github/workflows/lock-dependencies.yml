@@ -53,12 +53,12 @@ jobs:
 
       - name: Commit generated lock files
         run: |
-          if git diff --quiet -- requirements/base.lock requirements/dev.lock; then
+          if [ -z "$(git status --porcelain -- requirements/base.lock requirements/dev.lock)" ]; then
             echo "Lock files are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add requirements/base.lock requirements/dev.lock
-          git commit -m "build(deps): generate reproducible Python lockfiles [skip ci]"
+          git commit -m "build(deps): generate reproducible Python lockfiles"
           git push origin "HEAD:${GITHUB_REF_NAME}"
