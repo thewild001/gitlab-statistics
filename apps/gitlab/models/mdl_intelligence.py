@@ -22,7 +22,7 @@ class GitLabGroupRecord(models.Model):
 
     class Meta:
         ordering = ("full_path",)
-        indexes = [models.Index(fields=("parent", "name"))]
+        indexes = [models.Index(fields=("parent", "name"), name="gitlab_group_parent_name_idx")]
 
     def __str__(self):
         return self.full_path
@@ -80,8 +80,8 @@ class GitLabMembershipRecord(models.Model):
             )
         ]
         indexes = [
-            models.Index(fields=("scope", "access_level")),
-            models.Index(fields=("gitlab_project_id",)),
+            models.Index(fields=("scope", "access_level"), name="gitlab_member_scope_access_idx"),
+            models.Index(fields=("gitlab_project_id",), name="gitlab_member_project_idx"),
         ]
 
 
