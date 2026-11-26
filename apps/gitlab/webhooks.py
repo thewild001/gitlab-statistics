@@ -1,4 +1,3 @@
-import hashlib
 import hmac
 import json
 import logging
@@ -52,11 +51,16 @@ def gitlab_webhook(request):
         True,
     )
 
-    if created:
+    if created or (event.processed_at is None and event.processing_error):
         try:
             process_gitlab_webhook_event.delay(str(event.pk))
-        except Exception:
+            if event.processing_error:
+                event.processing_error = ""
+                event.save(update_fields=("processing_error",))
+        except Exception as exc:
             logger.exception("Could not enqueue GitLab webhook event %s", event.pk)
+            event.processing_error = f"Queueing failed: {exc}"[:4000]
+            event.save(update_fields=("processing_error",))
             return JsonResponse(
                 {"detail": "Event stored but could not be queued", "event_id": str(event.pk)},
                 status=202,
