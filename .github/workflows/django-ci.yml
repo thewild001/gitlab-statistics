@@ -44,3 +44,11 @@ jobs:
         env:
           DJANGO_SETTINGS_MODULE: project.settings_dev
         run: python manage.py test --verbosity 2
+
+      - name: Validate Docker Compose configuration
+        run: |
+          cp variables.env.example variables.env
+          docker compose config --quiet
+
+      - name: Build production container
+        run: docker build --tag gitlab-statistics:ci .
