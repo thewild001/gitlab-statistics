@@ -116,7 +116,7 @@ El menú principal del workspace enlaza a vistas protegidas por autenticación p
 - **Actividad:** presenta los eventos webhook persistidos; no representa todavía un historial completo de commits/MR/issues.
 - **Asignaciones:** permite consultar y gestionar departamentos, equipos y miembros desde el workspace. Las escrituras requieren permisos `is_staff`.
 - **Alertas:** expone errores reales de procesamiento de webhooks y sincronización, sin fabricar alertas por inactividad.
-- **Informes:** presenta conteos de los registros disponibles. Los informes históricos y exportaciones agregadas requieren completar la ingestión de eventos.
+- **Informes:** ofrece comparativas de commits por equipo y contribuidor con filtro de fechas. Las identidades no resueltas se contabilizan por separado; los informes no se presentan como una evaluación de productividad.
 - **Configuración:** indica si las variables de integración están configuradas sin exponer tokens ni secretos.
 
 Las vistas no rellenan con datos de demostración las métricas que aún no están implementadas (por ejemplo, tasa de éxito de pipelines o tendencias históricas). Los estados vacíos explican qué integración o datos faltan.
@@ -156,4 +156,4 @@ La primera ejecución consulta los últimos `GITLAB_CONTRIBUTION_BACKFILL_DAYS` 
 
 El módulo `apps.gitlab.services.contribution_analytics` incorpora `compare_contributors(since, until, project_id=None)` y `compare_teams(since, until, department_id=None, project_id=None)`. Ambos usan intervalos temporales semiabiertos (`since <= authored_at < until`), permiten limitar por proyecto y devuelven conteos de commits/proyectos, además del total de commits cuya identidad no está resuelta. La comparación por equipos atribuye actividad únicamente mediante asignaciones activas y explícitas de identidades GitLab a equipos; asignar un proyecto a un equipo no convierte automáticamente a sus autores en miembros de ese equipo.
 
-Esta capa es un servicio de consulta, no una pantalla ni una API pública todavía. Los autores sin identidad resuelta se contabilizan por separado y no se mezclan con contribuidores identificados. Como additions/deletions no se ingieren aún, esos campos pueden permanecer vacíos; no deben interpretarse como cero. Las métricas describen actividad observada, no productividad individual.
+El workspace expone estas consultas en la vista Informes con un período seleccionable (últimos 30 días por defecto). Esta capa no constituye todavía una API pública ni ofrece exportación. Los autores sin identidad resuelta se contabilizan por separado y no se mezclan con contribuidores identificados. Como additions/deletions no se ingieren aún, esos campos pueden permanecer vacíos; no deben interpretarse como cero. Las métricas describen actividad observada, no productividad individual.
