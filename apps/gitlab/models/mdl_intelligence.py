@@ -2,6 +2,7 @@ import uuid
 
 from django.conf import settings
 from django.db import models
+from django.db.models import Q
 
 
 class GitLabGroupRecord(models.Model):
@@ -75,9 +76,22 @@ class GitLabMembershipRecord(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=("user", "group", "scope", "gitlab_project_id"),
-                name="uniq_gitlab_membership_scope",
-            )
+                fields=("user", "group"),
+                condition=Q(scope="group"),
+                name="uniq_gitlab_group_membership",
+            ),
+            models.UniqueConstraint(
+                fields=("user", "gitlab_project_id"),
+                condition=Q(scope="project"),
+                name="uniq_gitlab_project_membership",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(scope="group", group__isnull=False, gitlab_project_id__isnull=True)
+                    | Q(scope="project", group__isnull=False, gitlab_project_id__isnull=False)
+                ),
+                name="valid_gitlab_membership_scope",
+            ),
         ]
         indexes = [
             models.Index(fields=("scope", "access_level"), name="gitlab_member_scope_access_idx"),
