@@ -9,15 +9,15 @@
   <aside class="gs-sidebar" aria-label="Navegación principal">
     <div class="gs-sidebar-label">Workspace</div>
     <nav class="gs-nav">
-      <a class="is-active" href="#main-content" aria-current="page"><i class="fas fa-th-large" aria-hidden="true"></i>Dashboard</a>
-      <a href="#projects"><i class="fas fa-folder-open" aria-hidden="true"></i>Proyectos</a>
-      <a href="#modules"><i class="fas fa-users" aria-hidden="true"></i>Usuarios y equipos</a>
-      <a href="#modules"><i class="fas fa-chart-line" aria-hidden="true"></i>Actividad</a>
-      <a href="#modules"><i class="fas fa-tasks" aria-hidden="true"></i>Asignaciones</a>
-      <a href="#modules"><i class="fas fa-bell" aria-hidden="true"></i>Alertas</a>
-      {% if user.is_superuser %}
-      <a href="{% url 'admin:index' %}"><i class="fas fa-cog" aria-hidden="true"></i>Administración</a>
-      {% endif %}
+      <a class="is-active" href="{% url 'gitlab:gitlab_index' %}" aria-current="page"><i class="fas fa-th-large" aria-hidden="true"></i>Dashboard</a>
+      <a href="{% url 'gitlab:workspace_users' %}"><i class="fas fa-users" aria-hidden="true"></i>Usuarios</a>
+      <a href="{% url 'gitlab:workspace_projects' %}"><i class="fas fa-folder-open" aria-hidden="true"></i>Proyectos</a>
+      <a href="{% url 'gitlab:workspace_activity' %}"><i class="fas fa-chart-line" aria-hidden="true"></i>Actividad</a>
+      <a href="{% url 'gitlab:workspace_assignments' %}"><i class="fas fa-tasks" aria-hidden="true"></i>Asignaciones</a>
+      <a href="{% url 'gitlab:workspace_alerts' %}"><i class="fas fa-bell" aria-hidden="true"></i>Alertas</a>
+      <a href="{% url 'gitlab:workspace_reports' %}"><i class="fas fa-chart-bar" aria-hidden="true"></i>Informes</a>
+      <a href="{% url 'gitlab:workspace_settings' %}"><i class="fas fa-cog" aria-hidden="true"></i>Configuración</a>
+      {% if user.is_superuser %}<a href="{% url 'admin:index' %}"><i class="fas fa-shield-alt" aria-hidden="true"></i>Administración</a>{% endif %}
     </nav>
     <div class="gs-sidebar-note">
       <strong>Seguimiento del grupo</strong><br>
