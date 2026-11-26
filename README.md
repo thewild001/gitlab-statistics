@@ -72,6 +72,7 @@ Para desarrollo local se mantiene `project.settings_dev`; su clave por defecto e
 
 - Runtime: Python 3.12 sobre Debian Bookworm.
 - Django: 5.2.19 (rama LTS).
+- `django-soft-delete`: fijado en 1.0.17 para preservar el esquema histórico `is_deleted`/`deleted_at`; actualizarlo requiere revisar y versionar explícitamente su migración de datos.
 - Fuentes de dependencias: `requirements/base.txt` (runtime) y `requirements/dev.txt` (herramientas de desarrollo).
 - Lockfiles reproducibles: `requirements/base.lock` y `requirements/dev.lock`, generados con pip-tools e incluyendo hashes SHA-256.
 - `requirements.txt` instala el lockfile de runtime; Docker y CI instalan con `--require-hashes`.
