@@ -169,7 +169,7 @@ def workspace_create_team(request):
         team = form.save(commit=False)
         team.slug = f"{slugify(team.name)[:130]}-{uuid4().hex[:6]}"
         team.save()
-        _record_organization_action(request, OrganizationAuditLog.ACTION_CREATE, "team", team, {"department_id": str(team.department_id), "name": team.name, "slug": team.slug})
+        _record_organization_action(request, OrganizationAuditLog.ACTION_CREATE, "team", team, {"department_id": str(team.department_id), "name": team.name, "slug": team.slug, "lead_id": str(team.lead_id) if team.lead_id else None})
         messages.success(request, "Equipo creado correctamente.")
     else:
         messages.error(request, "No se pudo crear el equipo. Revisa los campos.")
