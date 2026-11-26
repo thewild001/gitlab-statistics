@@ -74,7 +74,7 @@ Para desarrollo instala `python -m pip install --require-hashes -r requirements/
 
 ### Servicios Docker
 
-Compose levanta PostgreSQL, Redis, la aplicación ASGI y un worker Celery. La aplicación espera a que PostgreSQL y Redis estén saludables; las migraciones y `collectstatic` se ejecutan solo en el servicio web. El worker reutiliza la imagen, omite esas operaciones y arranca Celery. Celery Beat ejecuta una reconciliación del grupo configurado cada 300 segundos por defecto (ajustable con `GITLAB_SYNC_INTERVAL_SECONDS`); solo se activa si existe `GITLAB_GROUP_ID`.
+Compose levanta PostgreSQL, Redis, la aplicación ASGI y un worker Celery. Compose espera los healthchecks de PostgreSQL y Redis y ejecuta un servicio único `migrate` para migraciones y `collectstatic` antes de arrancar web, worker y Beat. Así se evita que varios procesos compitan por aplicar migraciones. Celery Beat ejecuta una reconciliación del grupo configurado cada 300 segundos por defecto (ajustable con `GITLAB_SYNC_INTERVAL_SECONDS`); solo se activa si existe `GITLAB_GROUP_ID`.
 
 La configuración Compose requiere `variables.env` con `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `DATABASE_URL`, `SECRET_KEY` y `REDIS_URL`. Para despliegues detrás de un proxy, configura también `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` y `CORS_ALLOWED_ORIGINS`.
 
