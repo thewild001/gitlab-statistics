@@ -13,7 +13,7 @@ from django.utils import timezone
 from apps.gitlab.models import (
     Department, GitLabGroupRecord, GitLabMembershipRecord,
     GitLabSyncState, GitLabUserRecord, GitLabWebhookEvent,
-    GitlabProjectModel, Team,
+    GitlabProjectModel, Team, TeamMember,
 )
 
 
