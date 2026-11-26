@@ -15,8 +15,13 @@ def sync_gitlab_group(self, group_id=None):
     return sync_group_tree(group_id=group_id)
 
 
-@shared_task
-def process_gitlab_webhook_event(event_id):
+@shared_task(
+    bind=True,
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 5},
+)
+def process_gitlab_webhook_event(self, event_id):
     event = GitLabWebhookEvent.objects.get(pk=event_id)
     try:
         # Webhooks trigger a bounded group reconciliation. The durable event
