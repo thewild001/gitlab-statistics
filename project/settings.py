@@ -26,7 +26,7 @@ ENV_FILE_PATH = os.path.join(BASE_DIR, 'variables.env')
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'development-only-insecure-key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -147,7 +147,7 @@ ASGI_APPLICATION = 'project.wsgi.application'
 DATABASES = {
      'default': dj_database_url.config(
         # Feel free to alter this value to suit your needs.
-        default='postgresql://postgres:ffKIEEYqk7tqbfdWTWtr@containers-us-west-17.railway.app:6424/railway',
+        default=os.environ.get('DATABASE_URL', 'sqlite:///' + os.path.join(BASE_DIR, 'myDB.sqlite3')),
         conn_max_age=600
     )
 }
@@ -281,10 +281,10 @@ EMAIL_FROM = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
 EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = os.getenv('EMAIL_PORT', '587')
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'miguelmedinaramirez.87@gmail.com')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'uciwildadmin*++')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
 
 
-GITLAB_TOKEN='glpat-WMf3x1Q_azKJu9f5hxg9'
-GITLAB_URL='https://gitlab.prod.uci.cu/'
+GITLAB_TOKEN=os.getenv('GITLAB_TOKEN', '')
+GITLAB_URL=os.getenv('GITLAB_URL', '')
