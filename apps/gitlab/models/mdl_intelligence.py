@@ -258,3 +258,29 @@ class OrganizationAuditLog(models.Model):
 
     def __str__(self):
         return f"{self.action} {self.entity_type}: {self.entity_label}"
+
+
+class ProjectTeamAssignment(models.Model):
+    """Application-owned mapping between a GitLab project and an organizational team."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    project = models.ForeignKey(
+        "gitlab.GitlabProjectModel", on_delete=models.CASCADE,
+        related_name="team_assignments",
+    )
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="project_assignments")
+    assigned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="gitlab_project_team_assignments",
+    )
+    is_active = models.BooleanField(default=True)
+    assigned_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("project", "team"), name="uniq_project_team_assignment")
+        ]
+        ordering = ("project__name", "team__name")
+
+    def __str__(self):
+        return f"{self.project.name} / {self.team.name}"
