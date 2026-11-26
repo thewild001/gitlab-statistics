@@ -9,7 +9,7 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
-from apps.gitlab.models import GitLabCommitRecord, GitLabSyncState, GitlabProjectModel
+from apps.gitlab.models import GitLabAuthorIdentityMapping, GitLabCommitRecord, GitLabSyncState, GitlabProjectModel
 
 logger = logging.getLogger(__name__)
 OVERLAP = timedelta(days=3)
@@ -73,19 +73,33 @@ def _sync_project_commits(client, project_id, *, backfill_days):
     try:
         remote_project = client.projects.get(project_id)
         for item in remote_project.commits.list(
-            iterator=True, since=since.isoformat(), with_stats=False
+            iterator=True, since=since.isoformat(), with_stats=True
         ):
             authored_at = _datetime(getattr(item, "authored_date", None))
             committed_at = _datetime(getattr(item, "committed_date", None))
             author_email = getattr(item, "author_email", "") or ""
+            fingerprint = _email_fingerprint(author_email)
+            mapping = (
+                GitLabAuthorIdentityMapping.objects.filter(
+                    email_fingerprint=fingerprint, is_active=True
+                ).select_related("gitlab_user").first()
+                if fingerprint else None
+            )
+            stats = getattr(item, "stats", None) or {}
+            if not stats and hasattr(item, "attributes"):
+                stats = item.attributes.get("stats") or {}
             GitLabCommitRecord.objects.update_or_create(
                 project=project_record,
                 sha=str(item.id),
                 defaults={
+                    "gitlab_user": mapping.gitlab_user if mapping else None,
                     "author_name": (getattr(item, "author_name", "") or "")[:255],
-                    "author_email_hash": _email_fingerprint(author_email),
+                    "author_email_hash": fingerprint,
                     "authored_at": authored_at,
                     "committed_at": committed_at,
+                    "additions": stats.get("additions"),
+                    "deletions": stats.get("deletions"),
+                    "total_changes": stats.get("total"),
                     "web_url": (getattr(item, "web_url", "") or "")[:1024],
                 },
             )
