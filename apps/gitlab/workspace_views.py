@@ -15,6 +15,7 @@ from apps.gitlab.models import (
     GitLabSyncState, GitLabUserRecord, GitLabWebhookEvent,
     GitlabProjectModel, Team, TeamMember,
 )
+from apps.gitlab.workspace_forms import DepartmentWorkspaceForm, TeamWorkspaceForm, TeamMemberWorkspaceForm
 
 
 def _workspace_context(active, title, description, request, **extra):
