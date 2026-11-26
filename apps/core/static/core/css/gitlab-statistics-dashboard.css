@@ -192,3 +192,39 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Project detail views */
+.gs-detail-shell { padding-top: 92px; }
+.gs-detail-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gs-detail-card { margin-bottom: 18px; }
+.gs-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 27px; height: 25px; padding: 0 8px; border-radius: 8px;
+  background: #fff3df; color: #a85e00; font-size: 10px; font-weight: 800;
+}
+.gs-table-wrap { width: 100%; overflow-x: auto; }
+.gs-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; color: #526074; font-size: 11px; white-space: nowrap; }
+.gs-table thead th {
+  padding: 12px 13px; border-bottom: 1px solid #e9ecf1; background: #f8f9fb;
+  color: #788397; font-size: 9px; font-weight: 800; letter-spacing: .55px;
+  text-transform: uppercase; vertical-align: middle;
+}
+.gs-table tbody td, .gs-table tbody th { padding: 11px 13px; border-bottom: 1px solid #f0f2f5; vertical-align: middle; }
+.gs-table tbody tr:hover { background: #fffaf2; }
+.gs-table tbody tr:last-child td, .gs-table tbody tr:last-child th { border-bottom: 0; }
+.gs-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px #e7e9ef; }
+.gs-table-link { color: #34435a; font-weight: 750; text-decoration: none; }
+.gs-table-link:hover { color: #b66b0c; text-decoration: underline; }
+.gs-table-subtext { margin-top: 3px; color: #9aa3b1; font-size: 9px; }
+.gs-role { display: inline-block; padding: 5px 8px; border-radius: 6px; background: #fff3df; color: #9c5b0a; font-size: 9px; font-weight: 800; }
+.gs-state { color: #8a929f; font-size: 10px; font-weight: 650; }
+.gs-state.is-positive { color: #16845d; }
+.gs-table code { color: #a85e00; background: #fff7eb; padding: 4px 6px; border-radius: 5px; }
+.gs-data-note { margin: 0 0 14px; padding: 10px 12px; border-left: 3px solid #e49828; background: #fff9f0; color: #7d684b; font-size: 10px; line-height: 1.55; }
+.gs-activity-cell { display: inline-grid; place-items: center; min-width: 23px; min-height: 23px; border-radius: 6px; color: #a4acb8; background: #f5f6f8; font-size: 10px; }
+.gs-activity-cell.is-active { background: #fff0d7; color: #a85e00; font-weight: 800; }
+@media (max-width: 760px) {
+  .gs-detail-kpis { grid-template-columns: 1fr; }
+  .gs-detail-shell { padding-top: 82px; }
+  .gs-table { min-width: 650px; }
+}
