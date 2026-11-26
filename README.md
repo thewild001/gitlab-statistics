@@ -142,3 +142,12 @@ La organización es propiedad de la aplicación y no modifica membresías ni per
 #### Responsables y asignación de proyectos
 
 Los equipos pueden tener un responsable asociado a una cuenta local de Django. La vista de Asignaciones permite asignar proyectos sincronizados a equipos, consultar esas relaciones y retirarlas sin alterar la membresía ni los permisos en GitLab. Las asignaciones se conservan como registros desactivados para mantener trazabilidad y se registran en la auditoría organizativa.
+
+
+## Ingesta de contribuciones GitLab
+
+La ingesta de commits normaliza SHA, proyecto, nombre de autor, fechas de autoría/commit y URL. El correo del autor nunca se almacena en claro: se conserva una huella HMAC dependiente de `SECRET_KEY`. La relación con una identidad GitLab queda opcional hasta disponer de una correspondencia inequívoca; no se vinculan personas por coincidencia de nombre.
+
+La primera ejecución consulta los últimos `GITLAB_CONTRIBUTION_BACKFILL_DAYS` días (90 por defecto). Las siguientes usan un cursor por proyecto y una ventana de solapamiento de tres días para tolerar commits tardíos y mantener idempotencia por proyecto + SHA. Beat ejecuta la ingesta cada `GITLAB_CONTRIBUTION_SYNC_INTERVAL_SECONDS` segundos (900 por defecto); los Push Hooks refrescan solo el proyecto afectado. También puede ejecutarse `python manage.py sync_gitlab_contributions`.
+
+**Límites actuales:** el backfill es acotado, no reconstruye toda la historia del grupo; additions/deletions todavía no se consultan; autores no vinculados se conservan como registros sin identidad GitLab. Por ello, todavía no deben publicarse comparativas por contribuidor ni métricas de cambios hasta completar la resolución de identidad y las estadísticas de commits. Consulta [docs/contribution-ingestion.md](docs/contribution-ingestion.md).
