@@ -1,91 +1,140 @@
 {% extends "base/layout_base_mdb.html" %}
 
-
-{% block filters %} {% endblock filters %}
-
-{% block sidebar %} {% endblock sidebar %}
+{% block filters %}{% endblock filters %}
+{% block sidebar %}{% endblock sidebar %}
 
 {% block main-layout %}
+<a class="gs-skip-link" href="#main-content">Saltar al contenido principal</a>
+<div class="gs-shell">
+  <aside class="gs-sidebar" aria-label="Navegación principal">
+    <div class="gs-sidebar-label">Workspace</div>
+    <nav class="gs-nav">
+      <a class="is-active" href="#main-content" aria-current="page"><i class="fas fa-th-large" aria-hidden="true"></i>Dashboard</a>
+      <a href="#projects"><i class="fas fa-folder-open" aria-hidden="true"></i>Proyectos</a>
+      <a href="#modules"><i class="fas fa-users" aria-hidden="true"></i>Usuarios y equipos</a>
+      <a href="#modules"><i class="fas fa-chart-line" aria-hidden="true"></i>Actividad</a>
+      <a href="#modules"><i class="fas fa-tasks" aria-hidden="true"></i>Asignaciones</a>
+      <a href="#modules"><i class="fas fa-bell" aria-hidden="true"></i>Alertas</a>
+      {% if user.is_superuser %}
+      <a href="{% url 'admin:index' %}"><i class="fas fa-cog" aria-hidden="true"></i>Administración</a>
+      {% endif %}
+    </nav>
+    <div class="gs-sidebar-note">
+      <strong>Seguimiento del grupo</strong><br>
+      Vista inicial del espacio de trabajo. Los indicadores se habilitarán a medida que se instrumente la sincronización con GitLab.
+    </div>
+  </aside>
 
-
-    <div class="container-fluid">
-
-    <br/><br/><br/>
-        <div class="container-fluid">
-            <!--Section: Projects list-->
-      <section class="mb-4">
-        <div class="card">
-          <div class="card-header text-center py-3">
-            <h5 class="mb-0 text-center">
-              <strong>Proyectos del Centro de Tecnologias para la Formación</strong>
-            </h5>
-          </div>
-          <div class="card-body">
-            <div class="table-responsive">
-              <table class="table table-hover text-nowrap" id="table-projects">
-                <thead>
-                  <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Proyecto</th>
-                    <th scope="col">Acciones</th>
-
-                  </tr>
-                </thead>
-                <tbody>
-                {% for p in projects %}
-                  <tr>
-                    <th scope="row">{{ forloop.counter }}</th>
-                    <td>{{ p.name}}</td>
-                    <td> <a href="{% url 'gitlab:project_details' id=p.id %}">Detalles</a></td>
-                  </tr>
-                {% endfor %}
-
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!--Section: Projects list-->
-        </div>
-
-
-    <br/><br/>
-
-
-
-
+  <main class="gs-main" id="main-content">
+    <div class="gs-page-heading">
+      <div>
+        <div class="gs-eyebrow">Centro de control · GitLab</div>
+        <h1>Resumen general</h1>
+        <p>Hola, {{ user.get_full_name|default:user.get_username }}. Aquí tienes el estado de tus proyectos.</p>
+      </div>
+      <div class="gs-period"><i class="far fa-calendar-alt" aria-hidden="true"></i> Vista actual</div>
     </div>
 
+    <section class="gs-grid gs-kpis" aria-label="Indicadores principales">
+      <article class="gs-card gs-kpi">
+        <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span></div>
+        <div class="gs-kpi-value">{{ projects|length }}</div>
+        <div class="gs-kpi-label">Proyectos registrados</div>
+        <div class="gs-kpi-foot"><i class="fas fa-database" aria-hidden="true"></i>Datos locales disponibles</div>
+      </article>
+      <article class="gs-card gs-kpi">
+        <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-users" aria-hidden="true"></i></span></div>
+        <div class="gs-kpi-value">—</div>
+        <div class="gs-kpi-label">Usuarios monitoreados</div>
+        <div class="gs-kpi-foot">Pendiente de sincronización de miembros</div>
+      </article>
+      <article class="gs-card gs-kpi">
+        <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span></div>
+        <div class="gs-kpi-value">—</div>
+        <div class="gs-kpi-label">Eventos de actividad</div>
+        <div class="gs-kpi-foot">Pendiente de ingestión de eventos</div>
+      </article>
+      <article class="gs-card gs-kpi">
+        <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></span></div>
+        <div class="gs-kpi-value">—</div>
+        <div class="gs-kpi-label">Pipelines exitosos</div>
+        <div class="gs-kpi-foot">Pendiente de integración CI/CD</div>
+      </article>
+    </section>
 
+    <section class="gs-grid gs-content-grid" id="projects" aria-labelledby="projects-heading">
+      <article class="gs-card">
+        <div class="gs-card-heading">
+          <h2 id="projects-heading"><i class="fas fa-layer-group" aria-hidden="true"></i>Proyectos registrados</h2>
+          <span class="gs-link">{{ projects|length }} en total</span>
+        </div>
+        <div class="gs-card-body">
+          {% if projects %}
+          <div class="gs-project-list">
+            {% for project in projects %}
+            <div class="gs-project">
+              <div class="gs-project-main">
+                <span class="gs-project-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+                <div>
+                  <div class="gs-project-name">{{ project.name }}</div>
+                  <div class="gs-project-meta">ID GitLab: {{ project.gitlab_project_id }}</div>
+                </div>
+              </div>
+              <a class="gs-project-action" href="{% url 'gitlab:project_details' id=project.id %}" aria-label="Ver detalles de {{ project.name }}">Ver detalles <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="gs-empty">
+            <i class="far fa-folder-open" aria-hidden="true"></i>
+            <strong>Aún no hay proyectos registrados</strong><br>
+            Cuando se incorporen proyectos, aparecerán en esta sección.
+          </div>
+          {% endif %}
+        </div>
+      </article>
 
+      <article class="gs-card">
+        <div class="gs-card-heading">
+          <h2><i class="fas fa-satellite-dish" aria-hidden="true"></i>Estado de la integración</h2>
+        </div>
+        <div class="gs-card-body">
+          <div class="gs-empty">
+            <i class="fas fa-plug" aria-hidden="true"></i>
+            <strong>Sincronización por instrumentar</strong><br>
+            Esta vista todavía no consulta el estado en tiempo real de GitLab. No se muestran estados simulados.
+          </div>
+        </div>
+      </article>
+    </section>
 
-{% endblock %}
-
-
-{% block extra_js %}
-
-<script type="text/javascript">
-
-$(function() {
-    
-    // Inicializar la members DataTables
-    $('#table-projects').DataTable({
-        "scrollY": "400px", // Altura de la tabla
-        "scrollX": true, // Desplazamiento horizontal habilitado
-        "scrollCollapse": true, // Expandir el ancho de las columnas
-        "scrollXInner": "100%", // Establecer el ancho interno al 100%, necesario para fijar las columnas
-        //"fixedHeader": true, // Fijar el encabezado de la tabla
-
-    });
-
-
-});
-
-</script>
-
-{% endblock extra_js %}
-
-
-
-
+    <section id="modules" aria-labelledby="modules-heading">
+      <div class="gs-card-heading" style="padding-left:0;padding-right:0;border:0;">
+        <h2 id="modules-heading">Áreas de seguimiento</h2>
+        <span class="gs-link">Hoja de ruta del producto</span>
+      </div>
+      <div class="gs-grid gs-module-grid">
+        <article class="gs-card gs-module">
+          <span class="gs-module-icon"><i class="fas fa-user-friends" aria-hidden="true"></i></span>
+          <h3>Usuarios y equipos</h3>
+          <p>Miembros, roles, responsables, equipos e inactividad.</p>
+          <span class="gs-status">En preparación</span>
+        </article>
+        <article class="gs-card gs-module">
+          <span class="gs-module-icon"><i class="fas fa-chart-area" aria-hidden="true"></i></span>
+          <h3>Actividad y flujo de trabajo</h3>
+          <p>Commits, merge requests, revisiones, issues y tendencias.</p>
+          <span class="gs-status">En preparación</span>
+        </article>
+        <article class="gs-card gs-module">
+          <span class="gs-module-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+          <h3>Monitoreo y alertas</h3>
+          <p>Bloqueos, tareas estancadas, pipelines y proyectos sin actividad.</p>
+          <span class="gs-status">En preparación</span>
+        </article>
+      </div>
+    </section>
+    <div class="gs-footer">GitLab Statistics · Vista ejecutiva</div>
+  </main>
+</div>
+{% endblock main-layout %}
