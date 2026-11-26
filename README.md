@@ -5,7 +5,7 @@
 
 # Desarrollo local
 - Crear y activar un entorno virtual con Python 3.12.
-- Instalar dependencias: `python -m pip install -r requirements/dev.txt`.
+- Instalar dependencias reproducibles: `python -m pip install --require-hashes -r requirements/dev.lock` (una vez generado el lockfile).
 - Ejecutar `DJANGO_SETTINGS_MODULE=project.settings_dev python manage.py check`.
 - Aplicar migraciones: `python manage.py migrate`.
 - Crear usuario administrador: `python manage.py createsuperuser`.
