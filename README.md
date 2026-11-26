@@ -43,3 +43,8 @@ Las vistas de detalle mantienen el mismo lenguaje visual del dashboard y present
 - Resultados del filtro de fechas con la misma presentación que la vista inicial.
 
 Las métricas de commits se describen como actividad observada y no como una medida aislada de productividad individual.
+
+
+### Gestión de usuarios e informes
+
+Las pantallas de administración de usuarios y los informes de proyectos comparten los estilos Akademos definidos en `apps/core/static/core/css/gitlab-statistics-admin.css`. Se conserva la lógica existente de DataTables, permisos y consultas; esta fase modifica la presentación, no introduce métricas ni datos simulados. Los informes distinguen explícitamente la actividad de commits de una evaluación de productividad individual.
