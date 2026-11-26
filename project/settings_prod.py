@@ -108,3 +108,21 @@ CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", os.environ["REDIS_URL"])
 CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", os.environ["REDIS_URL"])
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TASK_TIME_LIMIT = 30 * 60
+
+
+# Production browser security. Enable secure cookies when serving the app over HTTPS.
+SECURE_COOKIES = os.environ.get("SECURE_COOKIES", "False").lower() in ("1", "true", "yes")
+SESSION_COOKIE_SECURE = SECURE_COOKIES
+CSRF_COOKIE_SECURE = SECURE_COOKIES
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+X_FRAME_OPTIONS = "DENY"
+SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "False").lower() in ("1", "true", "yes")
+SECURE_HSTS_SECONDS = max(0, int(os.environ.get("SECURE_HSTS_SECONDS", "0")))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = (
+    os.environ.get("SECURE_HSTS_INCLUDE_SUBDOMAINS", "False").lower()
+    in ("1", "true", "yes")
+)
+SECURE_HSTS_PRELOAD = (
+    os.environ.get("SECURE_HSTS_PRELOAD", "False").lower() in ("1", "true", "yes")
+)
