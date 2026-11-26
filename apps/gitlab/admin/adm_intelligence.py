@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from apps.gitlab.models import (
     Department, GitLabGroupRecord, GitLabMembershipRecord, GitLabSyncState, OrganizationAuditLog,
-    GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember, ProjectTeamAssignment,
+    GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember, ProjectTeamAssignment, GitLabCommitRecord,
 )
 
 
@@ -87,3 +87,20 @@ class ProjectTeamAssignmentAdmin(admin.ModelAdmin):
     list_display = ("project", "team", "assigned_by", "is_active", "assigned_at")
     list_filter = ("is_active", "team__department")
     search_fields = ("project__name", "team__name")
+
+
+@admin.register(GitLabCommitRecord)
+class GitLabCommitRecordAdmin(admin.ModelAdmin):
+    list_display = ("sha", "project", "gitlab_user", "author_name", "authored_at", "fetched_at")
+    list_filter = ("project",)
+    search_fields = ("sha", "author_name", "gitlab_user__username")
+    readonly_fields = tuple(field.name for field in GitLabCommitRecord._meta.fields)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
