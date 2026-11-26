@@ -284,3 +284,40 @@ class ProjectTeamAssignment(models.Model):
 
     def __str__(self):
         return f"{self.project.name} / {self.team.name}"
+
+
+class GitLabCommitRecord(models.Model):
+    """Normalized GitLab commit metadata; raw author email is deliberately not retained."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    project = models.ForeignKey(
+        "gitlab.GitlabProjectModel", on_delete=models.CASCADE,
+        related_name="contribution_commits",
+    )
+    gitlab_user = models.ForeignKey(
+        GitLabUserRecord, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="contribution_commits",
+    )
+    sha = models.CharField(max_length=40)
+    author_name = models.CharField(max_length=255, blank=True)
+    author_email_hash = models.CharField(max_length=64, blank=True)
+    authored_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    committed_at = models.DateTimeField(null=True, blank=True)
+    additions = models.PositiveIntegerField(null=True, blank=True)
+    deletions = models.PositiveIntegerField(null=True, blank=True)
+    total_changes = models.PositiveIntegerField(null=True, blank=True)
+    web_url = models.URLField(max_length=1024, blank=True)
+    fetched_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("project", "sha"), name="uniq_gitlab_commit_per_project")
+        ]
+        indexes = [
+            models.Index(fields=("gitlab_user", "authored_at"), name="gl_commit_user_date_idx"),
+            models.Index(fields=("project", "authored_at"), name="gl_commit_project_date_idx"),
+        ]
+        ordering = ("-authored_at",)
+
+    def __str__(self):
+        return f"{self.project} / {self.sha[:10]}"
