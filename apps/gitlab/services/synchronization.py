@@ -103,13 +103,19 @@ def _sync_group(client, external_group_id, parent_record, summary):
 
         for remote_project in remote.projects.list(iterator=True, include_subgroups=False):
             project_id = str(remote_project.id)
-            GitlabProjectModel.objects.update_or_create(
-                gitlab_project_id=project_id,
-                defaults={
-                    "name": getattr(remote_project, "name", project_id)[:100],
-                    "is_enabled": True,
-                },
-            )
+            project_record = GitlabProjectModel.objects.filter(
+                gitlab_project_id=project_id
+            ).first()
+            if project_record is None:
+                GitlabProjectModel.objects.create(
+                    gitlab_project_id=project_id,
+                    name=getattr(remote_project, "name", project_id)[:100],
+                    is_enabled=True,
+                )
+            else:
+                project_record.name = getattr(remote_project, "name", project_id)[:100]
+                project_record.is_enabled = True
+                project_record.save(update_fields=("name", "is_enabled", "update_date"))
             summary["projects"] += 1
 
         state.status = GitLabSyncState.STATUS_SUCCESS
