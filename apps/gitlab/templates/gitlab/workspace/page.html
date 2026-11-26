@@ -60,7 +60,7 @@
             <div class="gs-org-department"><strong>{{ department.name }}</strong><span class="gs-count">{{ department.teams.count }} equipos</span></div>
             {% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_deactivate_department' department.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Desactivar departamento</button></form>{% endif %}
             {% for team in department.teams.all %}
-              <div class="gs-org-team"><strong>{{ team.name }}</strong><span>{{ team.members.filter.count }} miembros activos</span></div>
+              <div class="gs-org-team"><strong>{{ team.name }}</strong><span>{{ team.members.count }} miembros</span></div>
               {% for member in team.members.all %}{% if member.is_active %}
                 <div class="gs-compact-row"><strong>{{ member.gitlab_user.name|default:member.gitlab_user.username }}</strong><span>@{{ member.gitlab_user.username }} · {{ member.role|default:"Sin rol definido" }}{% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_remove_member' member.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Quitar</button></form>{% endif %}</span></div>
               {% endif %}{% empty %}<p class="gs-muted">Sin miembros asignados.</p>{% endfor %}
