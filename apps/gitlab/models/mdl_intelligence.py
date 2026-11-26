@@ -321,3 +321,28 @@ class GitLabCommitRecord(models.Model):
 
     def __str__(self):
         return f"{self.project} / {self.sha[:10]}"
+
+
+
+class GitLabAuthorIdentityMapping(models.Model):
+    """Staff-verified mapping from a commit author email fingerprint to a GitLab identity."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    email_fingerprint = models.CharField(max_length=64, unique=True, db_index=True)
+    gitlab_user = models.ForeignKey(
+        GitLabUserRecord, on_delete=models.CASCADE, related_name="author_identity_mappings"
+    )
+    verified_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="verified_gitlab_author_mappings",
+    )
+    is_active = models.BooleanField(default=True)
+    notes = models.CharField(max_length=500, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("gitlab_user__username",)
+
+    def __str__(self):
+        return f"{self.gitlab_user.username} · {self.email_fingerprint[:10]}"
