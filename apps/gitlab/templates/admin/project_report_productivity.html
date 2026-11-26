@@ -11,7 +11,7 @@
 {% block nav-global %} {{ project.name }} {% endblock %}
 
 
-{% block title %}Django with Bootstrap | Admin site{% endblock %}
+{% block title %}{{ project.name }} · Activity report | GitLab Statistics{% endblock %}
 
 
 {% block breadcrumbs %}
@@ -96,9 +96,7 @@
 </style>
 
 
-<div class="alert alert-secondary text-center text-black" role="alert">
-  Monitoreo del aprovechamiento de la jornada laboral del proyecto: <label>{{ project.name }}</label>
-</div>
+<div class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · {% trans "Activity report" %}</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">{% trans "Observed commit activity during the selected reporting period." %}</p></div>
 
 <div class="gitlab-report__notice" role="note">{% trans "Commit activity is an observable signal, not a standalone measure of individual productivity." %}</div>
 
