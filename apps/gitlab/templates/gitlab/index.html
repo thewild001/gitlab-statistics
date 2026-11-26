@@ -44,21 +44,21 @@
       </article>
       <article class="gs-card gs-kpi">
         <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-users" aria-hidden="true"></i></span></div>
-        <div class="gs-kpi-value">—</div>
+        <div class="gs-kpi-value">{{ total_users }}</div>
         <div class="gs-kpi-label">Usuarios monitoreados</div>
-        <div class="gs-kpi-foot">Pendiente de sincronización de miembros</div>
+        <div class="gs-kpi-foot">Identidades GitLab sincronizadas</div>
       </article>
       <article class="gs-card gs-kpi">
         <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span></div>
-        <div class="gs-kpi-value">—</div>
-        <div class="gs-kpi-label">Eventos de actividad</div>
-        <div class="gs-kpi-foot">Pendiente de ingestión de eventos</div>
+        <div class="gs-kpi-value">{{ total_events }}</div>
+        <div class="gs-kpi-label">Eventos recibidos</div>
+        <div class="gs-kpi-foot">Webhooks persistidos</div>
       </article>
       <article class="gs-card gs-kpi">
         <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></span></div>
         <div class="gs-kpi-value">—</div>
         <div class="gs-kpi-label">Pipelines exitosos</div>
-        <div class="gs-kpi-foot">Pendiente de integración CI/CD</div>
+        <div class="gs-kpi-foot">Métrica aún no disponible</div>
       </article>
     </section>
 
@@ -99,10 +99,11 @@
           <h2><i class="fas fa-satellite-dish" aria-hidden="true"></i>Estado de la integración</h2>
         </div>
         <div class="gs-card-body">
-          <div class="gs-empty">
-            <i class="fas fa-plug" aria-hidden="true"></i>
-            <strong>Sincronización por instrumentar</strong><br>
-            Esta vista todavía no consulta el estado en tiempo real de GitLab. No se muestran estados simulados.
+          <div class="gs-integration-state">
+            <div class="gs-setting-row"><span>Grupo principal</span><strong>{% if gitlab_group %}{{ gitlab_group.full_path }}{% else %}Pendiente{% endif %}</strong></div>
+            <div class="gs-setting-row"><span>Última sincronización</span><strong>{% if latest_sync.last_synced_at %}{{ latest_sync.last_synced_at|date:'Y-m-d H:i' }}{% else %}Sin ejecuciones{% endif %}</strong></div>
+            <div class="gs-setting-row"><span>Estado</span><strong>{{ latest_sync.get_status_display|default:'Sin datos' }}</strong></div>
+            <div class="gs-setting-row"><span>Errores de webhook</span><strong>{{ failed_events }}</strong></div>
           </div>
         </div>
       </article>
