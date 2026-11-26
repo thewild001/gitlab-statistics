@@ -20,7 +20,8 @@ django-redis>=6,<7
 django-auditlog>=3,<4
 django-location-field
 django-extensions
-django-soft-delete
+# Keep the historical soft-delete schema (is_deleted/deleted_at) stable.
+django-soft-delete==1.0.17
 django-admin-object-actions
 django-import-export
 django-crum
