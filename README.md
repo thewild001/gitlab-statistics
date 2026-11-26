@@ -66,7 +66,8 @@ Para desarrollo local se mantiene `project.settings_dev`; su clave por defecto e
 
 - Runtime: Python 3.12 sobre Debian Bookworm.
 - Django: 5.2.19 (rama LTS).
-- Dependencias de ejecución: `requirements/base.txt`; `requirements.txt` es el punto de entrada para instalaciones de runtime.
-- Herramientas de desarrollo y CI: `requirements/dev.txt`.
+- Fuentes de dependencias: `requirements/base.txt` (runtime) y `requirements/dev.txt` (herramientas de desarrollo).
+- Lockfiles reproducibles: `requirements/base.lock` y `requirements/dev.lock`, generados con pip-tools e incluyendo hashes SHA-256.
+- `requirements.txt` instala el lockfile de runtime; Docker y CI instalan con `--require-hashes`.
 
-Para desarrollo instala `python -m pip install -r requirements/dev.txt`. Para la imagen de producción se instalan solo las dependencias de runtime. Las versiones de las bibliotecas auxiliares se mantienen dentro de rangos compatibles y el pipeline valida la resolución efectiva; cualquier incompatibilidad deberá corregirse antes del despliegue.
+Para desarrollo instala `python -m pip install --require-hashes -r requirements/dev.lock`. Para runtime utiliza `python -m pip install --require-hashes -r requirements/base.lock`. No edites los archivos `.lock` manualmente: modifica los archivos fuente y el workflow **Lock Python dependencies** los recompilará, verificará la instalación y publicará los lockfiles en la misma rama. El workflow requiere que GitHub Actions tenga permiso de escritura sobre contenidos del repositorio.
