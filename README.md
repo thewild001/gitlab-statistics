@@ -114,7 +114,7 @@ El menú principal del workspace enlaza a vistas protegidas por autenticación p
 - **Usuarios:** consulta identidades sincronizadas, estado, última actividad, membresías y asignaciones.
 - **Proyectos:** lista los proyectos registrados y enlaza a sus detalles actuales.
 - **Actividad:** presenta los eventos webhook persistidos; no representa todavía un historial completo de commits/MR/issues.
-- **Asignaciones:** muestra departamentos, equipos y miembros asignados; la edición se realiza mediante Django Admin en esta fase.
+- **Asignaciones:** permite consultar y gestionar departamentos, equipos y miembros desde el workspace. Las escrituras requieren permisos `is_staff`.
 - **Alertas:** expone errores reales de procesamiento de webhooks y sincronización, sin fabricar alertas por inactividad.
 - **Informes:** presenta conteos de los registros disponibles. Los informes históricos y exportaciones agregadas requieren completar la ingestión de eventos.
 - **Configuración:** indica si las variables de integración están configuradas sin exponer tokens ni secretos.
@@ -136,4 +136,4 @@ La vista de Asignaciones permite a usuarios autenticados consultar la estructura
 - Reactivar o actualizar una asignación previa sin duplicar la relación única.
 - Desactivar asignaciones, equipos o departamentos. La desactivación de un equipo/departamento desactiva también sus asignaciones; no elimina el histórico ni las identidades sincronizadas.
 
-La organización es propiedad de la aplicación y no modifica membresías ni permisos en GitLab. Las acciones administrativas se registran en la base de datos local; la auditoría detallada de quién realizó cada cambio queda como mejora pendiente.
+La organización es propiedad de la aplicación y no modifica membresías ni permisos en GitLab. Cada creación, asignación, actualización, retirada o desactivación realizada desde el workspace genera un registro de auditoría inmutable con actor, acción, entidad, fecha y cambios relevantes. El historial reciente se muestra en la vista de Asignaciones y el registro completo está disponible en Django Admin en modo de solo lectura. Las operaciones y su auditoría se ejecutan dentro de la misma transacción.
