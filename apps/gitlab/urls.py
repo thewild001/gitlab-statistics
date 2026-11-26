@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from apps.gitlab import views
+from apps.gitlab import workspace_views
 from apps.gitlab.webhooks import gitlab_webhook
 from django.contrib.staticfiles.urls import static, staticfiles_urlpatterns
 from django.views.generic import TemplateView
@@ -29,6 +30,13 @@ urlpatterns = [
     
     # path('reports/', views.productivity_report, name="reports"),
     path('index/', views.index, name="gitlab_index"),
+    path('workspace/users/', workspace_views.workspace_users, name='workspace_users'),
+    path('workspace/projects/', workspace_views.workspace_projects, name='workspace_projects'),
+    path('workspace/activity/', workspace_views.workspace_activity, name='workspace_activity'),
+    path('workspace/assignments/', workspace_views.workspace_assignments, name='workspace_assignments'),
+    path('workspace/alerts/', workspace_views.workspace_alerts, name='workspace_alerts'),
+    path('workspace/reports/', workspace_views.workspace_reports, name='workspace_reports'),
+    path('workspace/settings/', workspace_views.workspace_settings, name='workspace_settings'),
     path('project_details/<uuid:id>/', views.project_details, name="project_details"),
     path('project_details_by_filter/', views.project_details_by_filter, name="project_details_by_filter"),
 
