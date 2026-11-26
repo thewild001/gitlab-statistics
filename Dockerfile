@@ -15,7 +15,11 @@ RUN apt-get update \
        libpq-dev \
        libcairo2 \
        libpango-1.0-0 \
+       libpangoft2-1.0-0 \
        libpangocairo-1.0-0 \
+       libharfbuzz0b \
+       libfontconfig1 \
+       libfreetype6 \
        libgdk-pixbuf-2.0-0 \
        shared-mime-info \
        gettext \
