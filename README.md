@@ -100,3 +100,7 @@ Configura `GITLAB_URL`, `GITLAB_TOKEN`, `GITLAB_GROUP_ID` y `GITLAB_WEBHOOK_TOKE
 
 La sincronización recorre el grupo configurado, sus subgrupos, proyectos, miembros directos de grupo y miembros directos de cada proyecto. Los webhooks se almacenan antes de encolarse en Celery y disparan una reconciliación completa; Beat ejecuta la misma reconciliación como respaldo periódico. La ingestión incremental granular por tipo de evento y el uso de cursores de API quedan para una siguiente iteración. Los departamentos y equipos no se infieren de los grupos GitLab: son datos organizativos explícitos de la aplicación.
 
+
+## Sistema visual de la aplicación
+
+Las vistas del workspace comparten la identidad visual Akademos definida en `gitlab-statistics-dashboard.css`: fondo gris azulado `#F1F2F6`, superficies blancas, tipografía grafito y acento dorado `#E49828`. Las pantallas heredadas de administración y reportes reutilizan `gitlab-statistics-admin.css`, que adapta navegación, formularios, tablas, paginación, filtros y estados al mismo sistema visual. Al añadir una opción al menú, utiliza estas hojas compartidas y los componentes `gs-*` existentes; evita introducir paletas o estilos locales divergentes.
