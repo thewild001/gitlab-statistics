@@ -74,7 +74,7 @@ Para desarrollo instala `python -m pip install --require-hashes -r requirements/
 
 ### Servicios Docker
 
-Compose levanta PostgreSQL, Redis, la aplicación ASGI y un worker Celery. La aplicación espera a que PostgreSQL y Redis estén saludables; las migraciones y `collectstatic` se ejecutan solo en el servicio web. El worker reutiliza la imagen, omite esas operaciones y arranca Celery. No se incluye Celery Beat hasta que las tareas programadas heredadas hayan sido revisadas y sustituidas por tareas válidas.
+Compose levanta PostgreSQL, Redis, la aplicación ASGI y un worker Celery. La aplicación espera a que PostgreSQL y Redis estén saludables; las migraciones y `collectstatic` se ejecutan solo en el servicio web. El worker reutiliza la imagen, omite esas operaciones y arranca Celery. Celery Beat ejecuta una reconciliación del grupo configurado cada 300 segundos por defecto (ajustable con `GITLAB_SYNC_INTERVAL_SECONDS`); solo se activa si existe `GITLAB_GROUP_ID`.
 
 La configuración Compose requiere `variables.env` con `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `DATABASE_URL`, `SECRET_KEY` y `REDIS_URL`. Para despliegues detrás de un proxy, configura también `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` y `CORS_ALLOWED_ORIGINS`.
 
@@ -90,5 +90,5 @@ La nueva capa separa la identidad GitLab de la cuenta local de Django y agrega:
 
 Configura `GITLAB_URL`, `GITLAB_TOKEN`, `GITLAB_GROUP_ID` y `GITLAB_WEBHOOK_TOKEN`. Ejecuta una sincronización inicial con `python manage.py sync_gitlab_group` (o `--group-id ID`). El endpoint de webhook es `/webhooks/gitlab/`; configura en GitLab el mismo token secreto y limita el endpoint a HTTPS.
 
-Los webhooks se almacenan antes de encolarse en Celery. La primera implementación usa el webhook como disparador de reconciliación del grupo configurado; el procesamiento granular por tipo de evento y los cursores incrementales de eventos quedan para la siguiente iteración. Los departamentos y equipos no se infieren de los grupos GitLab: son datos organizativos explícitos de la aplicación.
+Los webhooks se almacenan antes de encolarse en Celery. La primera implementación usa el webhook como disparador de una reconciliación completa del grupo configurado; el procesamiento granular por tipo de evento y la sincronización incremental real mediante cursores de API quedan para la siguiente iteración. Los departamentos y equipos no se infieren de los grupos GitLab: son datos organizativos explícitos de la aplicación.
 
