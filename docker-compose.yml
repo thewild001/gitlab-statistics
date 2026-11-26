@@ -98,7 +98,7 @@ services:
       DJANGO_SETTINGS_MODULE: project.settings_prod
       RUN_MIGRATIONS: "0"
       RUN_COLLECTSTATIC: "0"
-    command: ["celery", "-A", "project.celery:app", "beat", "--loglevel=INFO", "--scheduler", "django_celery_beat.schedulers:DatabaseScheduler"]
+    command: ["celery", "-A", "project.celery:app", "beat", "--loglevel=INFO"]
     depends_on:
       migrate:
         condition: service_completed_successfully
