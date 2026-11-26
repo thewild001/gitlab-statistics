@@ -122,6 +122,7 @@ def workspace_assignments(request):
         request, departments=departments, unassigned_users=unassigned_users,
         total_departments=departments.count(),
         total_teams=Team.objects.filter(is_active=True).count(),
+        audit_entries=OrganizationAuditLog.objects.select_related("actor")[:30],
         department_form=DepartmentWorkspaceForm(),
         team_form=TeamWorkspaceForm(),
         member_form=TeamMemberWorkspaceForm(),
