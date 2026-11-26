@@ -104,3 +104,19 @@ La sincronización recorre el grupo configurado, sus subgrupos, proyectos, miemb
 ## Sistema visual de la aplicación
 
 Las vistas del workspace comparten la identidad visual Akademos definida en `gitlab-statistics-dashboard.css`: fondo gris azulado `#F1F2F6`, superficies blancas, tipografía grafito y acento dorado `#E49828`. Las pantallas heredadas de administración y reportes reutilizan `gitlab-statistics-admin.css`, que adapta navegación, formularios, tablas, paginación, filtros y estados al mismo sistema visual. Al añadir una opción al menú, utiliza estas hojas compartidas y los componentes `gs-*` existentes; evita introducir paletas o estilos locales divergentes.
+
+
+### Workspace y vistas funcionales
+
+El menú principal del workspace enlaza a vistas protegidas por autenticación para Dashboard, Usuarios, Proyectos, Actividad, Asignaciones, Alertas, Informes y Configuración. Estas pantallas reutilizan el shell y los componentes visuales compartidos de la página de inicio.
+
+- **Dashboard:** muestra el inventario de proyectos, identidades GitLab, webhooks persistidos y el estado de la última sincronización cuando existen datos.
+- **Usuarios:** consulta identidades sincronizadas, estado, última actividad, membresías y asignaciones.
+- **Proyectos:** lista los proyectos registrados y enlaza a sus detalles actuales.
+- **Actividad:** presenta los eventos webhook persistidos; no representa todavía un historial completo de commits/MR/issues.
+- **Asignaciones:** muestra departamentos, equipos y miembros asignados; la edición se realiza mediante Django Admin en esta fase.
+- **Alertas:** expone errores reales de procesamiento de webhooks y sincronización, sin fabricar alertas por inactividad.
+- **Informes:** presenta conteos de los registros disponibles. Los informes históricos y exportaciones agregadas requieren completar la ingestión de eventos.
+- **Configuración:** indica si las variables de integración están configuradas sin exponer tokens ni secretos.
+
+Las vistas no rellenan con datos de demostración las métricas que aún no están implementadas (por ejemplo, tasa de éxito de pipelines o tendencias históricas). Los estados vacíos explican qué integración o datos faltan.
