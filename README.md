@@ -19,7 +19,7 @@
 # With docker
 - Pre-requirements:
 - Install docker, docker-compose
-- docker-compose up -d
+- Copiar `variables.env.example` a `variables.env` y establecer contraseñas/secretos reales.\n- `docker compose up --build -d`\n- `docker compose logs -f web worker`\n- `docker compose exec web python manage.py createsuperuser`\n- Los datos de PostgreSQL, Redis, estáticos y media se conservan en volúmenes nombrados.\n- `docker compose down` detiene servicios sin borrar volúmenes; `docker compose down -v` elimina también los datos persistidos.
 
 ## Interfaz y sistema visual
 
@@ -71,3 +71,10 @@ Para desarrollo local se mantiene `project.settings_dev`; su clave por defecto e
 - `requirements.txt` instala el lockfile de runtime; Docker y CI instalan con `--require-hashes`.
 
 Para desarrollo instala `python -m pip install --require-hashes -r requirements/dev.lock`. Para runtime utiliza `python -m pip install --require-hashes -r requirements/base.lock`. No edites los archivos `.lock` manualmente: modifica los archivos fuente y el workflow **Lock Python dependencies** los recompilará, verificará la instalación y publicará los lockfiles en la misma rama. El workflow requiere que GitHub Actions tenga permiso de escritura sobre contenidos del repositorio.
+
+
+### Servicios Docker
+
+Compose levanta PostgreSQL, Redis, la aplicación ASGI y un worker Celery. La aplicación espera a que PostgreSQL y Redis estén saludables; las migraciones y `collectstatic` se ejecutan solo en el servicio web. El worker reutiliza la imagen, omite esas operaciones y arranca Celery. No se incluye Celery Beat hasta que las tareas programadas heredadas hayan sido revisadas y sustituidas por tareas válidas.
+
+La configuración Compose requiere `variables.env` con `POSTGRES_PASSWORD`, `DATABASE_URL`, `SECRET_KEY` y `REDIS_URL`. Para despliegues detrás de un proxy, configura también `ALLOWED_HOSTS` y los orígenes CSRF permitidos.
