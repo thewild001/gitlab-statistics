@@ -115,24 +115,24 @@
         <span class="gs-link">Hoja de ruta del producto</span>
       </div>
       <div class="gs-grid gs-module-grid">
-        <article class="gs-card gs-module">
+        <a class="gs-card gs-module gs-module-link" href="{% url 'gitlab:workspace_users' %}">
           <span class="gs-module-icon"><i class="fas fa-user-friends" aria-hidden="true"></i></span>
           <h3>Usuarios y equipos</h3>
-          <p>Miembros, roles, responsables, equipos e inactividad.</p>
-          <span class="gs-status">En preparación</span>
-        </article>
-        <article class="gs-card gs-module">
+          <p>Miembros, roles, responsables y asignaciones organizativas.</p>
+          <span class="gs-status">Directorio disponible</span>
+        </a>
+        <a class="gs-card gs-module gs-module-link" href="{% url 'gitlab:workspace_activity' %}">
           <span class="gs-module-icon"><i class="fas fa-chart-area" aria-hidden="true"></i></span>
           <h3>Actividad y flujo de trabajo</h3>
-          <p>Commits, merge requests, revisiones, issues y tendencias.</p>
-          <span class="gs-status">En preparación</span>
-        </article>
-        <article class="gs-card gs-module">
+          <p>Eventos webhook recibidos y trazabilidad de procesamiento.</p>
+          <span class="gs-status">Bandeja de eventos disponible</span>
+        </a>
+        <a class="gs-card gs-module gs-module-link" href="{% url 'gitlab:workspace_alerts' %}">
           <span class="gs-module-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
           <h3>Monitoreo y alertas</h3>
-          <p>Bloqueos, tareas estancadas, pipelines y proyectos sin actividad.</p>
-          <span class="gs-status">En preparación</span>
-        </article>
+          <p>Errores de webhooks y sincronizaciones fallidas.</p>
+          <span class="gs-status">Monitoreo de integración disponible</span>
+        </a>
       </div>
     </section>
     <div class="gs-footer">GitLab Statistics · Vista ejecutiva</div>
