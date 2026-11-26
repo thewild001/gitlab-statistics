@@ -154,6 +154,18 @@ La primera ejecución consulta los últimos `GITLAB_CONTRIBUTION_BACKFILL_DAYS` 
 
 ### Comparativas de contribuciones (capa de consulta)
 
-El módulo `apps.gitlab.services.contribution_analytics` incorpora `compare_contributors(since, until, project_id=None)` y `compare_teams(since, until, department_id=None, project_id=None)`. Ambos usan intervalos temporales semiabiertos (`since <= authored_at < until`), permiten limitar por proyecto y devuelven conteos de commits/proyectos, además del total de commits cuya identidad no está resuelta. La comparación por equipos atribuye actividad únicamente mediante asignaciones activas y explícitas de identidades GitLab a equipos; asignar un proyecto a un equipo no convierte automáticamente a sus autores en miembros de ese equipo.
+El módulo `apps.gitlab.services.contribution_analytics` incorpora `compare_contributors(since, until, project_id=None)`, `compare_teams(since, until, department_id=None, project_id=None)` y `contribution_timeline(since, until, interval='week'|'month')`. La evolución temporal agrupa commits, contribuidores identificados, proyectos, adiciones, eliminaciones y commits sin identidad por semana o mes. Todos usan intervalos temporales semiabiertos (`since <= authored_at < until`), permiten limitar por proyecto y devuelven conteos de commits/proyectos, además del total de commits cuya identidad no está resuelta. La comparación por equipos atribuye actividad únicamente mediante asignaciones activas y explícitas de identidades GitLab a equipos; asignar un proyecto a un equipo no convierte automáticamente a sus autores en miembros de ese equipo.
 
 El workspace expone estas consultas en la vista Informes con un período seleccionable (últimos 30 días por defecto). Esta capa no constituye todavía una API pública ni ofrece exportación. Los autores sin identidad resuelta se contabilizan por separado y no se mezclan con contribuidores identificados. Como additions/deletions no se ingieren aún, esos campos pueden permanecer vacíos; no deben interpretarse como cero. Las métricas describen actividad observada, no productividad individual.
+
+### Resolución verificada de autores y estadísticas de cambios
+
+Los commits se solicitan a GitLab con estadísticas (`with_stats=True`) y se almacenan additions, deletions y total_changes cuando la API los devuelve. La ausencia de estadísticas se conserva como valor nulo; no se interpreta como cero.
+
+La resolución de identidad es explícita: el correo del autor se normaliza y se transforma en HMAC usando `SECRET_KEY`; nunca se almacena el correo original. Un usuario con permisos de administración puede consultar la huella en el registro de commit (solo lectura) y crear una entrada en **GitLab author identity mappings**, asociándola a una identidad GitLab. La asignación registra al administrador que la verificó. Después se ejecuta:
+
+`python manage.py resolve_gitlab_authors`
+
+Esto aplica las asignaciones verificadas a commits ya ingeridos. Los nombres iguales, el usuario que hizo push y otros indicios no verificables nunca se usan para inferir autoría.
+
+**Operación y seguridad:** las huellas dependen de `SECRET_KEY`. Si se rota esa clave, las huellas nuevas no coincidirán con las antiguas; antes de rotarla se debe planificar la migración de las asignaciones verificadas o mantener una clave HMAC dedicada y estable. La pantalla Informes ofrece evolución semanal/mensual además de las comparativas existentes. Las estadísticas de cambios miden volumen de diff, no calidad, complejidad ni productividad.
