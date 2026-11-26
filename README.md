@@ -136,4 +136,9 @@ La vista de Asignaciones permite a usuarios autenticados consultar la estructura
 - Reactivar o actualizar una asignación previa sin duplicar la relación única.
 - Desactivar asignaciones, equipos o departamentos. La desactivación de un equipo/departamento desactiva también sus asignaciones; no elimina el histórico ni las identidades sincronizadas.
 
-La organización es propiedad de la aplicación y no modifica membresías ni permisos en GitLab. Cada creación, asignación, actualización, retirada o desactivación realizada desde el workspace genera un registro de auditoría inmutable con actor, acción, entidad, fecha y cambios relevantes. El historial reciente se muestra en la vista de Asignaciones y el registro completo está disponible en Django Admin en modo de solo lectura. Las operaciones y su auditoría se ejecutan dentro de la misma transacción.
+La organización es propiedad de la aplicación y no modifica membresías ni permisos en GitLab. Cada creación, asignación, actualización, retirada o desactivación realizada desde el workspace genera un registro de auditoría con actor, acción, entidad, fecha y cambios relevantes. El modelo no implementa todavía inmutabilidad a nivel de base de datos. El historial reciente se muestra en la vista de Asignaciones y el registro completo está disponible en Django Admin en modo de solo lectura. Las operaciones y su auditoría se ejecutan dentro de la misma transacción.
+
+
+#### Responsables y asignación de proyectos
+
+Los equipos pueden tener un responsable asociado a una cuenta local de Django. La vista de Asignaciones permite asignar proyectos sincronizados a equipos, consultar esas relaciones y retirarlas sin alterar la membresía ni los permisos en GitLab. Las asignaciones se conservan como registros desactivados para mantener trazabilidad y se registran en la auditoría organizativa.
