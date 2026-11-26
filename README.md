@@ -125,3 +125,15 @@ Las vistas no rellenan con datos de demostración las métricas que aún no est�
 ### Filtros y navegación de datos
 
 Las vistas de Usuarios, Proyectos y Actividad admiten búsqueda del lado del servidor y paginación para evitar cargar listados completos en una sola respuesta. Usuarios permite filtrar por estado y buscar por nombre/username; Proyectos busca por nombre o identificador GitLab; Actividad filtra por tipo de evento y por identificadores numéricos de proyecto/autor. Los filtros se conservan al navegar entre páginas.
+
+
+### Gestión de departamentos, equipos y asignaciones
+
+La vista de Asignaciones permite a usuarios autenticados consultar la estructura organizativa. Las operaciones de escritura están limitadas a usuarios `is_staff` y usan formularios POST protegidos por CSRF:
+
+- Crear departamentos y equipos.
+- Asignar identidades GitLab a equipos y definir su rol.
+- Reactivar o actualizar una asignación previa sin duplicar la relación única.
+- Desactivar asignaciones, equipos o departamentos. La desactivación de un equipo/departamento desactiva también sus asignaciones; no elimina el histórico ni las identidades sincronizadas.
+
+La organización es propiedad de la aplicación y no modifica membresías ni permisos en GitLab. Las acciones administrativas se registran en la base de datos local; la auditoría detallada de quién realizó cada cambio queda como mejora pendiente.
