@@ -81,9 +81,7 @@ class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, B
         obj = GitlabProjectModel.objects.get(id=object_id)
 
         # Configurar el cliente de la API de GitLab
-        TOKEN_DE_ACCESO = 'glpat-WMf3x1Q_azKJu9f5hxg9'
-
-        gl = gitlab.Gitlab('https://gitlab.prod.uci.cu/', private_token=TOKEN_DE_ACCESO, ssl_verify=True)
+        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN)
 
         # Configurar el proyecto y el rango de fechas para el reporte de productividad
         project_id = obj.gitlab_project_id
