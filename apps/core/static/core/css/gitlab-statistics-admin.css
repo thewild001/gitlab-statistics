@@ -1,0 +1,137 @@
+/* Akademos-inspired presentation for administrative and reporting screens. */
+:root {
+  --gs-amber: #E49828;
+  --gs-amber-dark: #9A5A08;
+  --gs-amber-soft: #FFF4E3;
+  --gs-ink: #263247;
+  --gs-muted: #718096;
+  --gs-border: #E6E9EF;
+  --gs-surface: #FFFFFF;
+  --gs-canvas: #F1F2F6;
+}
+.gitlab-admin-page,
+.gitlab-report {
+  color: var(--gs-ink);
+  background: var(--gs-canvas);
+}
+.gitlab-admin-page .content-header,
+.gitlab-report__header {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  border-radius: 12px;
+}
+.gitlab-admin-page h1,
+.gitlab-report__title {
+  margin: 0;
+  color: var(--gs-ink);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.gitlab-admin-page .panel,
+.gitlab-report__panel {
+  overflow: hidden;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(38, 50, 71, .04);
+}
+.gitlab-admin-page .panel-heading,
+.gitlab-report__panel-heading {
+  padding: 1rem 1.25rem;
+  color: var(--gs-ink);
+  font-weight: 650;
+  background: #fff;
+  border-bottom: 1px solid var(--gs-border);
+}
+.gitlab-admin-page .panel-body { padding: 1.25rem; }
+.gitlab-admin-page .btn-primary,
+.gitlab-report .btn-primary {
+  color: #30200B;
+  background: var(--gs-amber);
+  border-color: var(--gs-amber);
+  font-weight: 650;
+}
+.gitlab-admin-page .btn-primary:hover,
+.gitlab-report .btn-primary:hover {
+  color: #211605;
+  background: #D8891D;
+  border-color: #D8891D;
+}
+.gitlab-admin-page .table,
+.gitlab-report .table {
+  color: var(--gs-ink);
+  background: var(--gs-surface);
+}
+.gitlab-admin-page .table thead th,
+.gitlab-report .table thead th {
+  color: #586477;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  background: #F8F9FB;
+  border-bottom: 1px solid var(--gs-border);
+  white-space: nowrap;
+}
+.gitlab-admin-page .table td,
+.gitlab-admin-page .table th,
+.gitlab-report .table td,
+.gitlab-report .table th { vertical-align: middle; border-color: var(--gs-border); }
+.gitlab-admin-page .table tbody tr:hover,
+.gitlab-report .table tbody tr:hover { background: #FFFAF2; }
+.gitlab-report { padding: 1.5rem; }
+.gitlab-report__header { margin-bottom: 1.5rem; }
+.gitlab-report__eyebrow {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--gs-amber-dark);
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.gitlab-report__title { margin-bottom: .35rem; }
+.gitlab-report__description { margin: 0; color: var(--gs-muted); }
+.gitlab-report__section { margin: 0 0 1.5rem; }
+.gitlab-report__section-title {
+  margin: 0 0 .75rem;
+  color: var(--gs-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.gitlab-report__table-wrap {
+  overflow-x: auto;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  border-radius: 10px;
+}
+.gitlab-report__table-wrap .table { margin: 0; }
+.gitlab-report__table-wrap caption {
+  padding: 1rem 1.1rem;
+  color: var(--gs-ink);
+  font-weight: 700;
+  caption-side: top;
+}
+.gitlab-report img { max-width: 48px; height: auto; border-radius: 50%; }
+.gitlab-report .badge { font-weight: 650; }
+.gitlab-report .badge.bg-success { color: #17633D !important; background: #E5F5EC !important; }
+.gitlab-report .badge.bg-black { color: #566174 !important; background: #EDF0F4 !important; }
+.gitlab-report__notice {
+  padding: .9rem 1rem;
+  color: #765016;
+  background: var(--gs-amber-soft);
+  border: 1px solid #F2D8AC;
+  border-radius: 10px;
+}
+@media (max-width: 767.98px) {
+  .gitlab-report { padding: .75rem; }
+  .gitlab-admin-page .panel-body { padding: .75rem; }
+  .gitlab-admin-page .content-header,
+  .gitlab-report__header { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gitlab-admin-page *, .gitlab-report * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
