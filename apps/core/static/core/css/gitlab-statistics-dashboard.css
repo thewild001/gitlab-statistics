@@ -366,3 +366,6 @@ body {
 .gs-muted{color:var(--gs-muted);font-size:11px}
 .gs-detail-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.gs-detail-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gs-setting-row{align-items:flex-start;flex-direction:column;gap:5px}.gs-setting-row strong{text-align:left}.gs-alert-row{flex-direction:column}}
+
+.gs-module-link{display:block;color:inherit;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.gs-module-link:hover{color:inherit;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 24px rgba(31,45,61,.09)}
