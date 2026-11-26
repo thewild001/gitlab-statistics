@@ -46,6 +46,7 @@ class WorkspaceRouteTests(SimpleTestCase):
             ("gitlab:workspace_create_department", {}),
             ("gitlab:workspace_create_team", {}),
             ("gitlab:workspace_assign_member", {}),
+            ("gitlab:workspace_assign_project", {}),
         )
         for route_name, kwargs in routes:
             with self.subTest(route=route_name):
@@ -121,3 +122,11 @@ class OrganizationWorkspaceMutationTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertFalse(Department.objects.filter(name="Forbidden").exists())
         self.assertFalse(OrganizationAuditLog.objects.exists())
+
+
+class ProjectTeamAssignmentFormTests(TestCase):
+    def test_assignment_form_exposes_project_and_team_fields(self):
+        from apps.gitlab.workspace_forms import ProjectTeamAssignmentForm
+        form = ProjectTeamAssignmentForm()
+        self.assertIn("project", form.fields)
+        self.assertIn("team", form.fields)
