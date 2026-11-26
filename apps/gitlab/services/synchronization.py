@@ -159,9 +159,8 @@ def _sync_group(client, external_group_id, parent_record, summary):
 
         state.status = GitLabSyncState.STATUS_SUCCESS
         state.last_synced_at = timezone.now()
-        state.cursor = str(state.last_synced_at.isoformat())
         state.save(
-            update_fields=("status", "last_synced_at", "cursor", "updated_at")
+            update_fields=("status", "last_synced_at", "updated_at")
         )
 
         for child in remote.subgroups.list(iterator=True):
