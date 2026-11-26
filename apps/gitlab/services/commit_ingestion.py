@@ -37,7 +37,7 @@ def _email_fingerprint(value):
     if not normalized:
         return ""
     return hmac.new(
-        str(settings.SECRET_KEY).encode(), normalized.encode(), hashlib.sha256
+        str(getattr(settings, "GITLAB_AUTHOR_HASH_KEY", "") or settings.SECRET_KEY).encode(), normalized.encode(), hashlib.sha256
     ).hexdigest()
 
 
