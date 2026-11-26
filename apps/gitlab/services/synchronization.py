@@ -74,7 +74,7 @@ def _sync_group(client, external_group_id, parent_record, summary):
         )
         summary["groups"] += 1
 
-        for member in remote.members_all.list(iterator=True):
+        for member in remote.members.list(iterator=True):
             user, _ = GitLabUserRecord.objects.update_or_create(
                 external_id=int(member.id),
                 defaults={
