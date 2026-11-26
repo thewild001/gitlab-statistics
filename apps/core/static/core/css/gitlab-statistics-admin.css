@@ -168,3 +168,102 @@
 }
 .gitlab-report > .table td,
 .gitlab-report > .table th { padding: .75rem; }
+
+
+/* Legacy Metronic screens (user management and related menu destinations). */
+body.page-md {
+  color: var(--gs-ink);
+  background: var(--gs-canvas);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.page-header.navbar {
+  background: #fff;
+  border-bottom: 1px solid var(--gs-border);
+  box-shadow: 0 2px 12px rgba(31,45,61,.045);
+}
+.page-header.navbar .top-menu .navbar-nav > li.dropdown .dropdown-toggle,
+.page-header.navbar .top-menu .navbar-nav > li.dropdown .dropdown-toggle:hover {
+  color: var(--gs-ink);
+}
+.page-sidebar {
+  background: #fff;
+  border-right: 1px solid var(--gs-border);
+}
+.page-sidebar .page-sidebar-menu > li > a {
+  color: #586579;
+  border-radius: 8px;
+  margin: 3px 8px;
+  padding-left: 12px;
+}
+.page-sidebar .page-sidebar-menu > li > a > i { color: #8993a3; }
+.page-sidebar .page-sidebar-menu > li:hover > a,
+.page-sidebar .page-sidebar-menu > li.open > a,
+.page-sidebar .page-sidebar-menu > li.active > a {
+  color: #a85e00;
+  background: var(--gs-amber-soft);
+}
+.page-sidebar .page-sidebar-menu > li:hover > a > i,
+.page-sidebar .page-sidebar-menu > li.active > a > i { color: var(--gs-amber-dark); }
+.page-content-wrapper .page-content {
+  background: var(--gs-canvas);
+}
+.page-content .content-header:not(.gitlab-admin-page) {
+  padding: 0 0 12px;
+  border: 0;
+  background: transparent;
+}
+.page-content .breadcrumb {
+  padding: 10px 13px;
+  border: 1px solid var(--gs-border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gs-muted);
+}
+.page-content .breadcrumb a { color: var(--gs-amber-dark); font-weight: 650; }
+.gitlab-admin-page .form-control,
+.gitlab-admin-page select,
+.gitlab-admin-page input[type="text"],
+.gitlab-admin-page input[type="search"] {
+  min-height: 38px;
+  border: 1px solid var(--gs-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.gitlab-admin-page .form-control:focus,
+.gitlab-admin-page input:focus,
+.gitlab-admin-page select:focus {
+  border-color: #e7b66f;
+  box-shadow: 0 0 0 3px rgba(228,152,40,.12);
+}
+.gitlab-admin-page .btn-primary,
+.gitlab-admin-page input[type="submit"],
+.gitlab-admin-page button[type="submit"] {
+  color: #30200b;
+  background: var(--gs-amber);
+  border-color: var(--gs-amber);
+  border-radius: 8px;
+  font-weight: 700;
+}
+.gitlab-admin-page .btn-primary:hover,
+.gitlab-admin-page input[type="submit"]:hover,
+.gitlab-admin-page button[type="submit"]:hover {
+  background: #d8891d;
+  border-color: #d8891d;
+}
+.gitlab-admin-page .pagination > li > a,
+.gitlab-admin-page .pagination > li > span {
+  color: var(--gs-amber-dark);
+  border-color: var(--gs-border);
+}
+.gitlab-admin-page .pagination > .active > a,
+.gitlab-admin-page .pagination > .active > span {
+  color: #30200b;
+  background: var(--gs-amber);
+  border-color: var(--gs-amber);
+}
+.page-sidebar .page-sidebar-menu > li > a,
+.page-sidebar .page-sidebar-menu > li > a > i { transition: color .15s ease, background .15s ease; }
+@media (max-width: 767.98px) {
+  .page-content-wrapper .page-content { padding: 15px; }
+  .content-header.gitlab-admin-page { padding: 1rem; }
+}
