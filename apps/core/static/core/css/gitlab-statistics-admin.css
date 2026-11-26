@@ -135,3 +135,18 @@
 @media (prefers-reduced-motion: reduce) {
   .gitlab-admin-page *, .gitlab-report * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* The legacy user-list template keeps its header outside the content section. */
+.content-header.gitlab-admin-page {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  border-radius: 12px;
+}
+.content-header.gitlab-admin-page h1 {
+  margin: 0;
+  color: var(--gs-ink);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 700;
+}
