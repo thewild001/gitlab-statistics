@@ -38,3 +38,39 @@ class ContributionAnalyticsTests(TestCase):
         self.assertEqual(result["teams"][0]["contributor_count"], 0)
         self.assertEqual(result["teams"][0]["project_count"], 0)
         self.assertEqual(result["unresolved_commit_count"], 0)
+
+
+from django.contrib.auth import get_user_model
+from django.urls import reverse
+
+
+class ContributionReportsViewTests(TestCase):
+    def test_reports_page_renders_default_period_and_comparison_sections(self):
+        user = get_user_model().objects.create_user(
+            username="report-reader",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("gitlab:workspace_reports"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Comparativa entre equipos")
+        self.assertContains(response, "Comparativa entre contribuidores")
+        self.assertContains(response, 'name="since"')
+        self.assertContains(response, 'name="until"')
+
+    def test_reports_page_falls_back_when_date_range_is_invalid(self):
+        user = get_user_model().objects.create_user(
+            username="report-reader-invalid",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(
+            reverse("gitlab:workspace_reports"),
+            {"since": "not-a-date", "until": "2026-11-01"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Comparativa entre contribuidores")
