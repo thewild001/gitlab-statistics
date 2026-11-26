@@ -164,10 +164,14 @@ def workspace_create_team(request):
 def workspace_assign_member(request):
     form = TeamMemberWorkspaceForm(request.POST)
     if form.is_valid():
-        assignment = form.save(commit=False)
-        assignment.is_active = True
-        assignment.save()
-        messages.success(request, "Usuario asignado al equipo.")
+        team = form.cleaned_data["team"]
+        gitlab_user = form.cleaned_data["gitlab_user"]
+        assignment, created = TeamMember.objects.update_or_create(
+            team=team,
+            gitlab_user=gitlab_user,
+            defaults={"role": form.cleaned_data["role"], "is_active": True},
+        )
+        messages.success(request, "Usuario asignado al equipo." if created else "Asignación reactivada o actualizada.")
     else:
         messages.error(request, "No se pudo asignar el usuario. Puede que ya pertenezca al equipo.")
     return redirect("gitlab:workspace_assignments")
