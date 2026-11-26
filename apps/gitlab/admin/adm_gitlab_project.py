@@ -9,6 +9,7 @@ from apps.gitlab.models import GitlabProjectModel
 
 import datetime
 import gitlab
+from django.conf import settings
 
 from import_export.admin import ExportActionMixin
 
@@ -82,7 +83,7 @@ class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, B
         # Configurar el cliente de la API de GitLab
         TOKEN_DE_ACCESO = 'glpat-WMf3x1Q_azKJu9f5hxg9'
 
-        gl = gitlab.Gitlab('https://gitlab.prod.uci.cu/', private_token=TOKEN_DE_ACCESO, ssl_verify=False)
+        gl = gitlab.Gitlab('https://gitlab.prod.uci.cu/', private_token=TOKEN_DE_ACCESO, ssl_verify=True)
 
         # Configurar el proyecto y el rango de fechas para el reporte de productividad
         project_id = obj.gitlab_project_id
