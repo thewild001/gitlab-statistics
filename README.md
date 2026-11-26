@@ -1,25 +1,26 @@
-# Pre-requirements:
-- Install Ubuntu 20.04 64bit
-- Posgresql 15, python 3.11, virtualenv, docker, docker-compose
+# Requisitos
+- Python 3.12 para desarrollo local.
+- Docker Engine y Docker Compose v2 para el despliegue contenerizado.
+- PostgreSQL 16 y Redis 7 se proporcionan mediante Docker Compose.
 
-# Install (developers)
-- sudo apt install redis-server
-- cd backend
-- virtualenv venv -p python3
-- source ./venv/bin/activate
-- pip install -r requirements/dev.txt
-- python manage.py makemigrations
-- python manage.py migrate
-- python manage.py compilemessages
-- python manage.py collectstatic --noinput
-- python manage.py createsuperuser
-- python manage.py runserver
+# Desarrollo local
+- Crear y activar un entorno virtual con Python 3.12.
+- Instalar dependencias: `python -m pip install -r requirements/dev.txt`.
+- Ejecutar `DJANGO_SETTINGS_MODULE=project.settings_dev python manage.py check`.
+- Aplicar migraciones: `python manage.py migrate`.
+- Crear usuario administrador: `python manage.py createsuperuser`.
+- Iniciar: `python manage.py runserver`.
 
 
 # With docker
 - Pre-requirements:
 - Install docker, docker-compose
-- Copiar `variables.env.example` a `variables.env` y establecer contraseñas/secretos reales.\n- `docker compose up --build -d`\n- `docker compose logs -f web worker`\n- `docker compose exec web python manage.py createsuperuser`\n- Los datos de PostgreSQL, Redis, estáticos y media se conservan en volúmenes nombrados.\n- `docker compose down` detiene servicios sin borrar volúmenes; `docker compose down -v` elimina también los datos persistidos.
+- Copiar `variables.env.example` a `variables.env` y establecer contraseñas/secretos reales.
+- `docker compose up --build -d`
+- `docker compose logs -f web worker`
+- `docker compose exec web python manage.py createsuperuser`
+- Los datos de PostgreSQL, Redis, estáticos y media se conservan en volúmenes nombrados.
+- `docker compose down` detiene servicios sin borrar volúmenes; `docker compose down -v` elimina también los datos persistidos.
 
 ## Interfaz y sistema visual
 
@@ -70,7 +71,7 @@ Para desarrollo local se mantiene `project.settings_dev`; su clave por defecto e
 - Lockfiles reproducibles: `requirements/base.lock` y `requirements/dev.lock`, generados con pip-tools e incluyendo hashes SHA-256.
 - `requirements.txt` instala el lockfile de runtime; Docker y CI instalan con `--require-hashes`.
 
-Para desarrollo instala `python -m pip install --require-hashes -r requirements/dev.lock`. Para runtime utiliza `python -m pip install --require-hashes -r requirements/base.lock`. No edites los archivos `.lock` manualmente: modifica los archivos fuente y el workflow **Lock Python dependencies** los recompilará, verificará la instalación y publicará los lockfiles en la misma rama. El workflow requiere que GitHub Actions tenga permiso de escritura sobre contenidos del repositorio.
+Para desarrollo instala `python -m pip install --require-hashes -r requirements/dev.lock` una vez que el workflow haya publicado el lockfile. Para runtime utiliza `python -m pip install --require-hashes -r requirements/base.lock`. No edites los archivos `.lock` manualmente: modifica los archivos fuente y el workflow **Lock Python dependencies** los recompilará, verificará la instalación y publicará los lockfiles en la misma rama. El workflow requiere que GitHub Actions tenga permiso de escritura sobre contenidos del repositorio.
 
 
 ### Servicios Docker
