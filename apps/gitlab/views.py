@@ -8,7 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.urls import path, include, reverse
 
-from apps.gitlab.models import (\n    GitLabGroupRecord, GitLabSyncState, GitLabUserRecord, GitLabWebhookEvent,\n    GitlabProjectModel,\n)
+from apps.gitlab.models import GitLabGroupRecord, GitLabSyncState, GitLabUserRecord, GitLabWebhookEvent, GitlabProjectModel
 
 
 @login_required
