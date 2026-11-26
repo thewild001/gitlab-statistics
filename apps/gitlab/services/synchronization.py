@@ -1,0 +1,128 @@
+from datetime import date
+import logging
+
+import gitlab
+from django.conf import settings
+from django.utils import timezone
+
+from apps.gitlab.models import (
+    GitLabGroupRecord,
+    GitLabMembershipRecord,
+    GitLabSyncState,
+    GitLabUserRecord,
+    GitlabProjectModel,
+)
+
+logger = logging.getLogger(__name__)
+
+
+def _as_date(value):
+    if not value:
+        return None
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def _client():
+    if not settings.GITLAB_URL or not settings.GITLAB_TOKEN:
+        raise RuntimeError("GITLAB_URL and GITLAB_TOKEN must be configured")
+    client = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN)
+    client.auth()
+    return client
+
+
+def sync_group_tree(group_id=None):
+    """Synchronize the configured GitLab group and all descendant groups.
+
+    GitLab remains the source of truth for external identities and access levels.
+    Organizational departments and teams remain application-owned.
+    """
+    root_id = group_id or getattr(settings, "GITLAB_GROUP_ID", None)
+    if not root_id:
+        raise RuntimeError("Set GITLAB_GROUP_ID or pass a group_id")
+
+    client = _client()
+    summary = {"groups": 0, "users": 0, "memberships": 0, "projects": 0}
+    _sync_group(client, int(root_id), None, summary)
+    return summary
+
+
+def _sync_group(client, external_group_id, parent_record, summary):
+    key = str(external_group_id)
+    state, _ = GitLabSyncState.objects.get_or_create(
+        resource_type="group", resource_key=key
+    )
+    state.status = GitLabSyncState.STATUS_RUNNING
+    state.last_error = ""
+    state.save(update_fields=("status", "last_error", "updated_at"))
+
+    try:
+        remote = client.groups.get(external_group_id)
+        record, _ = GitLabGroupRecord.objects.update_or_create(
+            external_id=int(remote.id),
+            defaults={
+                "name": remote.name,
+                "full_path": remote.full_path,
+                "web_url": getattr(remote, "web_url", "") or "",
+                "parent": parent_record,
+                "last_synced_at": timezone.now(),
+            },
+        )
+        summary["groups"] += 1
+
+        for member in remote.members_all.list(iterator=True):
+            user, _ = GitLabUserRecord.objects.update_or_create(
+                external_id=int(member.id),
+                defaults={
+                    "username": getattr(member, "username", "") or "",
+                    "name": getattr(member, "name", "") or "",
+                    "state": getattr(member, "state", "") or "",
+                    "avatar_url": getattr(member, "avatar_url", "") or "",
+                    "web_url": getattr(member, "web_url", "") or "",
+                    "last_activity_on": _as_date(getattr(member, "last_activity_on", None)),
+                    "last_synced_at": timezone.now(),
+                },
+            )
+            summary["users"] += 1
+            GitLabMembershipRecord.objects.update_or_create(
+                user=user,
+                group=record,
+                scope=GitLabMembershipRecord.SCOPE_GROUP,
+                gitlab_project_id=None,
+                defaults={
+                    "access_level": int(getattr(member, "access_level", 0) or 0),
+                    "state": getattr(member, "state", "active") or "active",
+                    "expires_at": _as_date(getattr(member, "expires_at", None)),
+                },
+            )
+            summary["memberships"] += 1
+
+        for remote_project in remote.projects.list(iterator=True, include_subgroups=False):
+            project_id = str(remote_project.id)
+            GitlabProjectModel.objects.update_or_create(
+                gitlab_project_id=project_id,
+                defaults={
+                    "name": getattr(remote_project, "name", project_id)[:100],
+                    "is_enabled": True,
+                },
+            )
+            summary["projects"] += 1
+
+        state.status = GitLabSyncState.STATUS_SUCCESS
+        state.last_synced_at = timezone.now()
+        state.cursor = str(timezone.now().isoformat())
+        state.save(update_fields=("status", "last_synced_at", "cursor", "updated_at"))
+
+        for child in remote.subgroups.list(iterator=True):
+            _sync_group(client, int(child.id), record, summary)
+
+    except Exception as exc:
+        state.status = GitLabSyncState.STATUS_FAILED
+        state.last_error = str(exc)[:4000]
+        state.save(update_fields=("status", "last_error", "updated_at"))
+        logger.exception("GitLab group synchronization failed for %s", key)
+        raise
