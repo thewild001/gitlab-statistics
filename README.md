@@ -83,12 +83,12 @@ La configuración Compose requiere `variables.env` con `POSTGRES_DB`, `POSTGRES_
 La nueva capa separa la identidad GitLab de la cuenta local de Django y agrega:
 
 - Grupos GitLab y su jerarquía.
-- Usuarios y membresías observadas en GitLab.
+- Usuarios e identidades GitLab, con membresías tanto de grupo como de proyecto.
 - Departamentos y equipos organizativos administrados localmente.
 - Asignación explícita de identidades GitLab a equipos.
 - Estado/checkpoint de sincronización y bandeja durable de webhooks con UUID idempotente.
 
 Configura `GITLAB_URL`, `GITLAB_TOKEN`, `GITLAB_GROUP_ID` y `GITLAB_WEBHOOK_TOKEN`. Ejecuta una sincronización inicial con `python manage.py sync_gitlab_group` (o `--group-id ID`). El endpoint de webhook es `/webhooks/gitlab/`; configura en GitLab el mismo token secreto y limita el endpoint a HTTPS.
 
-Los webhooks se almacenan antes de encolarse en Celery. La primera implementación usa el webhook como disparador de una reconciliación completa del grupo configurado; el procesamiento granular por tipo de evento y la sincronización incremental real mediante cursores de API quedan para la siguiente iteración. Los departamentos y equipos no se infieren de los grupos GitLab: son datos organizativos explícitos de la aplicación.
+La sincronización recorre el grupo configurado, sus subgrupos, proyectos, miembros directos de grupo y miembros directos de cada proyecto. Los webhooks se almacenan antes de encolarse en Celery y disparan una reconciliación completa; Beat ejecuta la misma reconciliación como respaldo periódico. La ingestión incremental granular por tipo de evento y el uso de cursores de API quedan para una siguiente iteración. Los departamentos y equipos no se infieren de los grupos GitLab: son datos organizativos explícitos de la aplicación.
 
