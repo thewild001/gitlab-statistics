@@ -85,3 +85,29 @@ def compare_teams(*, since, until, department_id=None, project_id=None, limit=10
         "unresolved_commit_count": commits.filter(gitlab_user__isnull=True).count(),
         "total_commit_count": commits.count(),
     }
+
+
+
+def contribution_timeline(*, since, until, interval="week", project_id=None):
+    """Aggregate observed contribution volume by calendar week or month."""
+    from django.db.models.functions import TruncMonth, TruncWeek
+
+    truncation = {"week": TruncWeek, "month": TruncMonth}.get(interval)
+    if truncation is None:
+        raise ValueError("interval must be 'week' or 'month'")
+
+    commits = _commit_queryset(since=since, until=until, project_id=project_id)
+    rows = (
+        commits.annotate(period=truncation("authored_at"))
+        .values("period")
+        .annotate(
+            commit_count=Count("id"),
+            contributor_count=Count("gitlab_user_id", distinct=True),
+            project_count=Count("project_id", distinct=True),
+            additions=Sum("additions"),
+            deletions=Sum("deletions"),
+            unresolved_commit_count=Count("id", filter=Q(gitlab_user__isnull=True)),
+        )
+        .order_by("period")
+    )
+    return list(rows)
