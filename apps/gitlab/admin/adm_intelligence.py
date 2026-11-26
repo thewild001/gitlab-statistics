@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from apps.gitlab.models import (
     Department, GitLabGroupRecord, GitLabMembershipRecord, GitLabSyncState, OrganizationAuditLog,
-    GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember, ProjectTeamAssignment, GitLabCommitRecord,
+    GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember, ProjectTeamAssignment, GitLabCommitRecord, GitLabAuthorIdentityMapping,
 )
 
 
@@ -104,3 +104,17 @@ class GitLabCommitRecordAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+
+@admin.register(GitLabAuthorIdentityMapping)
+class GitLabAuthorIdentityMappingAdmin(admin.ModelAdmin):
+    list_display = ("gitlab_user", "email_fingerprint", "is_active", "verified_by", "updated_at")
+    list_filter = ("is_active",)
+    search_fields = ("gitlab_user__username", "gitlab_user__name", "email_fingerprint")
+    readonly_fields = ("created_at", "updated_at")
+
+    def save_model(self, request, obj, form, change):
+        if not obj.verified_by_id:
+            obj.verified_by = request.user
+        super().save_model(request, obj, form, change)
