@@ -25,9 +25,7 @@ services:
       retries: 20
 
   migrate:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
     env_file:
       - variables.env
     environment:
@@ -44,9 +42,7 @@ services:
       - static_data:/usr/src/app/staticfiles
 
   web:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
     restart: unless-stopped
     env_file:
       - variables.env
@@ -70,9 +66,7 @@ services:
       start_period: 30s
 
   worker:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
     restart: unless-stopped
     env_file:
       - variables.env
@@ -88,9 +82,7 @@ services:
       - media_data:/usr/src/app/upload
 
   beat:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
     restart: unless-stopped
     env_file:
       - variables.env
