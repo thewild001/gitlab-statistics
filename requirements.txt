@@ -1,2 +1,2 @@
-# Runtime dependency entry point. Development tools live in requirements/dev.txt.
--r requirements/base.txt
+# Reproducible runtime dependency entry point.
+-r requirements/base.lock
