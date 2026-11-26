@@ -31,3 +31,9 @@ class WorkspaceRouteTests(SimpleTestCase):
             with self.subTest(route=route_name):
                 response = self.client.get(reverse(route_name))
                 self.assertEqual(response.status_code, 302)
+
+    def test_workspace_templates_compile(self):
+        from django.template.loader import get_template
+
+        get_template("gitlab/workspace/page.html")
+        get_template("gitlab/index.html")
