@@ -3,7 +3,7 @@ from django.utils import timezone
 
 from apps.gitlab.models import GitLabWebhookEvent
 from apps.gitlab.services.synchronization import sync_group_tree
-from apps.gitlab.services.commit_ingestion import sync_group_contributions
+from apps.gitlab.services.commit_ingestion import sync_group_contributions, sync_project_contributions
 
 
 @shared_task(
@@ -39,8 +39,7 @@ def process_gitlab_webhook_event(self, event_id):
         # Push events reduce latency, but scheduled/API ingestion remains the
         # completeness mechanism and performs an idempotent overlap backfill.
         if event.event_type == "Push Hook" and event.project_id:
-            from apps.gitlab.services.commit_ingestion import sync_group_contributions
-            sync_group_contributions()
+            sync_project_contributions(event.project_id)
         event.processed_at = timezone.now()
         event.processing_error = ""
         event.save(update_fields=("processed_at", "processing_error"))
