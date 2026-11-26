@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from apps.gitlab.models import (
-    Department, GitLabGroupRecord, GitLabMembershipRecord, GitLabSyncState,
+    Department, GitLabGroupRecord, GitLabMembershipRecord, GitLabSyncState, OrganizationAuditLog,
     GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember,
 )
 
@@ -63,3 +63,20 @@ class GitLabSyncStateAdmin(admin.ModelAdmin):
     list_filter = ("resource_type", "status")
     search_fields = ("resource_key", "last_error")
     readonly_fields = ("resource_type", "resource_key", "cursor", "last_synced_at", "status", "last_error", "updated_at")
+
+
+@admin.register(OrganizationAuditLog)
+class OrganizationAuditLogAdmin(admin.ModelAdmin):
+    list_display = ("created_at", "actor", "action", "entity_type", "entity_label")
+    list_filter = ("action", "entity_type", "created_at")
+    search_fields = ("entity_label", "entity_id", "actor__username")
+    readonly_fields = ("actor", "action", "entity_type", "entity_id", "entity_label", "changes", "created_at")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
