@@ -18,7 +18,7 @@ from apps.gitlab.models import (
     GitlabProjectModel, Team, TeamMember, OrganizationAuditLog, ProjectTeamAssignment,
 )
 from apps.gitlab.workspace_forms import DepartmentWorkspaceForm, TeamWorkspaceForm, TeamMemberWorkspaceForm, ProjectTeamAssignmentForm
-from apps.gitlab.services.contribution_analytics import compare_contributors, compare_teams
+from apps.gitlab.services.contribution_analytics import compare_contributors, compare_teams, contribution_timeline
 
 
 def _workspace_context(active, title, description, request, **extra):
@@ -326,6 +326,10 @@ def workspace_reports(request):
     until = timezone.make_aware(datetime.combine(until_date + timedelta(days=1), time.min), timezone.get_current_timezone())
     contributor_comparison = compare_contributors(since=since, until=until)
     team_comparison = compare_teams(since=since, until=until)
+    interval = request.GET.get("interval", "week")
+    if interval not in ("week", "month"):
+        interval = "week"
+    contribution_series = contribution_timeline(since=since, until=until, interval=interval)
     return render(request, "gitlab/workspace/page.html", _workspace_context(
         "reports", "Informes", "Comparativas de actividad observada por período, equipo y contribuidor.",
         request,
@@ -337,6 +341,8 @@ def workspace_reports(request):
         until_date=until_date.isoformat(),
         contributor_comparison=contributor_comparison,
         team_comparison=team_comparison,
+        contribution_series=contribution_series,
+        selected_interval=interval,
     ))
 
 @login_required
