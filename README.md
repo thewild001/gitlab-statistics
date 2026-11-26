@@ -48,3 +48,15 @@ Las métricas de commits se describen como actividad observada y no como una med
 ### Gestión de usuarios e informes
 
 Las pantallas de administración de usuarios y los informes de proyectos comparten los estilos Akademos definidos en `apps/core/static/core/css/gitlab-statistics-admin.css`. Se conserva la lógica existente de DataTables, permisos y consultas; esta fase modifica la presentación, no introduce métricas ni datos simulados. Los informes distinguen explícitamente la actividad de commits de una evaluación de productividad individual.
+
+
+## Configuración segura y arranque
+
+El contenedor ya no ejecuta `flush` ni carga fixtures automáticamente: un reinicio no debe borrar ni sobrescribir datos de negocio. Las migraciones y la recolección de estáticos se ejecutan antes de iniciar Daphne.
+
+1. Copia `variables.env.example` a `variables.env` y completa los valores en tu entorno; el archivo real está excluido de Git.
+2. Configura obligatoriamente `SECRET_KEY`, `DATABASE_URL` y `REDIS_URL` en producción. Configura también `GITLAB_URL`, `GITLAB_TOKEN` y las variables SMTP cuando correspondan.
+3. No reutilices credenciales que hayan estado versionadas. Rótalas en los servicios correspondientes y revisa el historial Git; eliminar un secreto del último commit no lo elimina de commits anteriores.
+4. Para crear datos iniciales, ejecuta explícitamente los comandos de carga de fixtures revisados para el entorno; nunca se ejecutan automáticamente al arrancar.
+
+Para desarrollo local se mantiene `project.settings_dev`; su clave por defecto es solo de desarrollo y no debe usarse en despliegues.
