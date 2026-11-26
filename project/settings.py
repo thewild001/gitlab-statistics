@@ -27,6 +27,8 @@ ENV_FILE_PATH = os.path.join(BASE_DIR, 'variables.env')
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY', 'development-only-insecure-key')
+# Optional stable HMAC key for commit author fingerprints; keep independent of SECRET_KEY.
+GITLAB_AUTHOR_HASH_KEY = os.environ.get('GITLAB_AUTHOR_HASH_KEY', '')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
