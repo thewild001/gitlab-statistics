@@ -60,3 +60,13 @@ El contenedor ya no ejecuta `flush` ni carga fixtures automáticamente: un reini
 4. Para crear datos iniciales, ejecuta explícitamente los comandos de carga de fixtures revisados para el entorno; nunca se ejecutan automáticamente al arrancar.
 
 Para desarrollo local se mantiene `project.settings_dev`; su clave por defecto es solo de desarrollo y no debe usarse en despliegues.
+
+
+## Python y dependencias
+
+- Runtime: Python 3.12 sobre Debian Bookworm.
+- Django: 5.2.19 (rama LTS).
+- Dependencias de ejecución: `requirements/base.txt`; `requirements.txt` es el punto de entrada para instalaciones de runtime.
+- Herramientas de desarrollo y CI: `requirements/dev.txt`.
+
+Para desarrollo instala `python -m pip install -r requirements/dev.txt`. Para la imagen de producción se instalan solo las dependencias de runtime. Las versiones de las bibliotecas auxiliares se mantienen dentro de rangos compatibles y el pipeline valida la resolución efectiva; cualquier incompatibilidad deberá corregirse antes del despliegue.
