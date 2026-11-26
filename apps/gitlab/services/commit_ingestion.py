@@ -141,3 +141,17 @@ def sync_group_contributions(group_id=None):
         )
         summary["projects"] += 1
     return summary
+
+
+
+def apply_author_identity_mappings():
+    """Reconcile previously ingested commits against staff-verified mappings."""
+    updated = 0
+    mappings = GitLabAuthorIdentityMapping.objects.filter(is_active=True).select_related("gitlab_user")
+    for mapping in mappings.iterator():
+        updated += GitLabCommitRecord.objects.filter(
+            author_email_hash=mapping.email_fingerprint
+        ).exclude(gitlab_user=mapping.gitlab_user).update(
+            gitlab_user=mapping.gitlab_user
+        )
+    return updated
