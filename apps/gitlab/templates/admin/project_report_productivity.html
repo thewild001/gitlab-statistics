@@ -31,6 +31,7 @@
 {% block bodyclass %}bg-light{% endblock %}
 
 {% block extrastyle %}
+<link rel="stylesheet" href="{% static 'core/css/gitlab-statistics-admin.css' %}"/>
 
      <link href="{% static '/core/bootstrap/css/bootstrap-v5.1.3.min.css' %}" rel="stylesheet" type="text/css"/>
 
@@ -54,13 +55,7 @@
 {% block bodyheader %}
     <div class="bg-white container">
 
-      <div class="jumbotron">
-        <h1 class="display-4">Hacking the Django Admin with Bootstrap</h1>
-        <p class="lead">
-          The <a ref="https://docs.djangoproject.com/en/dev/ref/contrib/admin/">Django administration site</a>
-            is great—full-featured, easy to use, secure by design, rock solid… and somewhat ugly, which can be something of a downside when you want to integrate it with the look-and-feel of the rest of the website. Let’s sort that out.
-        </p>
-      </div>
+      <div class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · {% trans "Project report" %}</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">{% trans "Observed contribution activity for the selected reporting period." %}</p></div>
 {% endblock %}
 
 {% block bodyfooter %}
@@ -87,7 +82,7 @@
 
 
 {% block content %}
-<br/>
+<main class="gitlab-report">
 
 
 <style>
@@ -105,13 +100,7 @@
   Monitoreo del aprovechamiento de la jornada laboral del proyecto: <label>{{ project.name }}</label>
 </div>
 
-<ul class="list-group">
-  <li class="list-group-item">An item</li>
-  <li class="list-group-item">A second item</li>
-  <li class="list-group-item">A third item</li>
-  <li class="list-group-item">A fourth item</li>
-  <li class="list-group-item">And a fifth one</li>
-</ul>
+<div class="gitlab-report__notice" role="note">{% trans "Commit activity is an observable signal, not a standalone measure of individual productivity." %}</div>
 
 <br/>
 
@@ -162,6 +151,8 @@
         </tbody>
     </table>
 
+
+</main>
 
 {% endblock %}
 
