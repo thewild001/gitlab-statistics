@@ -5,7 +5,8 @@ from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
 from django.utils.text import slugify
 from uuid import uuid4
-from django.db.models import Count, Q
+from django.db import transaction
+from django.db.models import Count, Q, Prefetch
 from django.core.paginator import Paginator
 from django.shortcuts import render
 from django.utils import timezone
@@ -13,7 +14,7 @@ from django.utils import timezone
 from apps.gitlab.models import (
     Department, GitLabGroupRecord, GitLabMembershipRecord,
     GitLabSyncState, GitLabUserRecord, GitLabWebhookEvent,
-    GitlabProjectModel, Team, TeamMember,
+    GitlabProjectModel, Team, TeamMember, OrganizationAuditLog,
 )
 from apps.gitlab.workspace_forms import DepartmentWorkspaceForm, TeamWorkspaceForm, TeamMemberWorkspaceForm
 
@@ -107,8 +108,11 @@ def workspace_activity(request):
 
 @login_required
 def workspace_assignments(request):
+    active_teams = Team.objects.filter(is_active=True).annotate(
+        active_member_count=Count("members", filter=Q(members__is_active=True))
+    ).prefetch_related("members__gitlab_user")
     departments = Department.objects.filter(is_active=True).prefetch_related(
-        "teams__members__gitlab_user"
+        Prefetch("teams", queryset=active_teams)
     )
     unassigned_users = GitLabUserRecord.objects.exclude(
         team_assignments__is_active=True
@@ -124,6 +128,13 @@ def workspace_assignments(request):
     ))
 
 
+def _record_organization_action(request, action, entity_type, entity, changes=None):
+    OrganizationAuditLog.objects.create(
+        actor=request.user, action=action, entity_type=entity_type,
+        entity_id=entity.pk, entity_label=str(entity)[:255], changes=changes or {},
+    )
+
+
 def _staff_only(user):
     return user.is_authenticated and user.is_staff
 
@@ -131,12 +142,14 @@ def _staff_only(user):
 @login_required
 @user_passes_test(_staff_only)
 @require_POST
+@transaction.atomic
 def workspace_create_department(request):
     form = DepartmentWorkspaceForm(request.POST)
     if form.is_valid():
         department = form.save(commit=False)
         department.slug = f"{slugify(department.name)[:130]}-{uuid4().hex[:6]}"
         department.save()
+        _record_organization_action(request, OrganizationAuditLog.ACTION_CREATE, "department", department, {"name": department.name, "slug": department.slug})
         messages.success(request, "Departamento creado correctamente.")
     else:
         messages.error(request, "No se pudo crear el departamento. Revisa los campos.")
@@ -146,12 +159,14 @@ def workspace_create_department(request):
 @login_required
 @user_passes_test(_staff_only)
 @require_POST
+@transaction.atomic
 def workspace_create_team(request):
     form = TeamWorkspaceForm(request.POST)
     if form.is_valid():
         team = form.save(commit=False)
         team.slug = f"{slugify(team.name)[:130]}-{uuid4().hex[:6]}"
         team.save()
+        _record_organization_action(request, OrganizationAuditLog.ACTION_CREATE, "team", team, {"department_id": str(team.department_id), "name": team.name, "slug": team.slug})
         messages.success(request, "Equipo creado correctamente.")
     else:
         messages.error(request, "No se pudo crear el equipo. Revisa los campos.")
@@ -161,16 +176,25 @@ def workspace_create_team(request):
 @login_required
 @user_passes_test(_staff_only)
 @require_POST
+@transaction.atomic
 def workspace_assign_member(request):
     form = TeamMemberWorkspaceForm(request.POST)
     if form.is_valid():
         team = form.cleaned_data["team"]
         gitlab_user = form.cleaned_data["gitlab_user"]
-        assignment, created = TeamMember.objects.update_or_create(
-            team=team,
-            gitlab_user=gitlab_user,
-            defaults={"role": form.cleaned_data["role"], "is_active": True},
-        )
+        assignment = TeamMember.objects.filter(team=team, gitlab_user=gitlab_user).first()
+        previous = {"is_active": assignment.is_active, "role": assignment.role} if assignment else None
+        created = assignment is None
+        if created:
+            assignment = TeamMember(team=team, gitlab_user=gitlab_user)
+        assignment.role = form.cleaned_data["role"]
+        assignment.is_active = True
+        assignment.save()
+        action = OrganizationAuditLog.ACTION_ASSIGN if created or not previous["is_active"] else OrganizationAuditLog.ACTION_UPDATE
+        _record_organization_action(request, action, "team_member", assignment, {
+            "team_id": str(team.pk), "gitlab_user_id": str(gitlab_user.pk),
+            "before": previous, "after": {"is_active": True, "role": assignment.role},
+        })
         messages.success(request, "Usuario asignado al equipo." if created else "Asignación reactivada o actualizada.")
     else:
         messages.error(request, "No se pudo asignar el usuario. Puede que ya pertenezca al equipo.")
@@ -180,11 +204,13 @@ def workspace_assign_member(request):
 @login_required
 @user_passes_test(_staff_only)
 @require_POST
+@transaction.atomic
 def workspace_remove_member(request, assignment_id):
     assignment = TeamMember.objects.filter(pk=assignment_id, is_active=True).first()
     if assignment:
         assignment.is_active = False
         assignment.save(update_fields=("is_active",))
+        _record_organization_action(request, OrganizationAuditLog.ACTION_REMOVE, "team_member", assignment, {"team_id": str(assignment.team_id), "gitlab_user_id": str(assignment.gitlab_user_id)})
         messages.success(request, "Asignación desactivada.")
     return redirect("gitlab:workspace_assignments")
 
@@ -192,12 +218,15 @@ def workspace_remove_member(request, assignment_id):
 @login_required
 @user_passes_test(_staff_only)
 @require_POST
+@transaction.atomic
 def workspace_deactivate_team(request, team_id):
     team = Team.objects.filter(pk=team_id, is_active=True).first()
     if team:
+        member_ids = list(team.members.filter(is_active=True).values_list("pk", flat=True))
         team.is_active = False
         team.save(update_fields=("is_active",))
         team.members.filter(is_active=True).update(is_active=False)
+        _record_organization_action(request, OrganizationAuditLog.ACTION_DEACTIVATE, "team", team, {"deactivated_member_ids": [str(item) for item in member_ids]})
         messages.success(request, "Equipo desactivado; sus asignaciones también.")
     return redirect("gitlab:workspace_assignments")
 
@@ -205,13 +234,17 @@ def workspace_deactivate_team(request, team_id):
 @login_required
 @user_passes_test(_staff_only)
 @require_POST
+@transaction.atomic
 def workspace_deactivate_department(request, department_id):
     department = Department.objects.filter(pk=department_id, is_active=True).first()
     if department:
+        team_ids = list(department.teams.filter(is_active=True).values_list("pk", flat=True))
+        member_ids = list(TeamMember.objects.filter(team__department=department, is_active=True).values_list("pk", flat=True))
         department.is_active = False
         department.save(update_fields=("is_active",))
         department.teams.filter(is_active=True).update(is_active=False)
         TeamMember.objects.filter(team__department=department, is_active=True).update(is_active=False)
+        _record_organization_action(request, OrganizationAuditLog.ACTION_DEACTIVATE, "department", department, {"deactivated_team_ids": [str(item) for item in team_ids], "deactivated_member_ids": [str(item) for item in member_ids]})
         messages.success(request, "Departamento desactivado; equipos y asignaciones también.")
     return redirect("gitlab:workspace_assignments")
 
