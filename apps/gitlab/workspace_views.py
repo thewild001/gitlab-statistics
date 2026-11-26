@@ -5,6 +5,7 @@ from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
 from django.utils.text import slugify
 from uuid import uuid4
+from datetime import datetime, time, timedelta
 from django.db import transaction
 from django.db.models import Count, Q, Prefetch
 from django.core.paginator import Paginator
@@ -17,6 +18,7 @@ from apps.gitlab.models import (
     GitlabProjectModel, Team, TeamMember, OrganizationAuditLog, ProjectTeamAssignment,
 )
 from apps.gitlab.workspace_forms import DepartmentWorkspaceForm, TeamWorkspaceForm, TeamMemberWorkspaceForm, ProjectTeamAssignmentForm
+from apps.gitlab.services.contribution_analytics import compare_contributors, compare_teams
 
 
 def _workspace_context(active, title, description, request, **extra):
@@ -310,15 +312,32 @@ def workspace_alerts(request):
 
 @login_required
 def workspace_reports(request):
+    today = timezone.localdate()
+    default_since = today - timedelta(days=29)
+    try:
+        since_date = datetime.strptime(request.GET.get("since", ""), "%Y-%m-%d").date()
+        until_date = datetime.strptime(request.GET.get("until", ""), "%Y-%m-%d").date()
+        if since_date > until_date:
+            raise ValueError("Invalid date range")
+    except (TypeError, ValueError):
+        since_date, until_date = default_since, today
+
+    since = timezone.make_aware(datetime.combine(since_date, time.min), timezone.get_current_timezone())
+    until = timezone.make_aware(datetime.combine(until_date + timedelta(days=1), time.min), timezone.get_current_timezone())
+    contributor_comparison = compare_contributors(since=since, until=until)
+    team_comparison = compare_teams(since=since, until=until)
     return render(request, "gitlab/workspace/page.html", _workspace_context(
-        "reports", "Informes", "Resumen de los datos disponibles en la plataforma.",
+        "reports", "Informes", "Comparativas de actividad observada por período, equipo y contribuidor.",
         request,
         total_users=GitLabUserRecord.objects.count(),
         total_projects=GitlabProjectModel.objects.count(),
         total_memberships=GitLabMembershipRecord.objects.count(),
         total_events=GitLabWebhookEvent.objects.count(),
+        since_date=since_date.isoformat(),
+        until_date=until_date.isoformat(),
+        contributor_comparison=contributor_comparison,
+        team_comparison=team_comparison,
     ))
-
 
 @login_required
 def workspace_settings(request):
