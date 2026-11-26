@@ -76,7 +76,7 @@ Para desarrollo instala `python -m pip install --require-hashes -r requirements/
 
 Compose levanta PostgreSQL, Redis, la aplicación ASGI y un worker Celery. Compose espera los healthchecks de PostgreSQL y Redis y ejecuta un servicio único `migrate` para migraciones y `collectstatic` antes de arrancar web, worker y Beat. Así se evita que varios procesos compitan por aplicar migraciones. Celery Beat ejecuta una reconciliación del grupo configurado cada 300 segundos por defecto (ajustable con `GITLAB_SYNC_INTERVAL_SECONDS`); solo se activa si existe `GITLAB_GROUP_ID`.
 
-La configuración Compose requiere `variables.env` con `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `DATABASE_URL`, `SECRET_KEY` y `REDIS_URL`. Para despliegues detrás de un proxy, configura también `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` y `CORS_ALLOWED_ORIGINS`. Cuando HTTPS esté correctamente terminado en el proxy, habilita `SECURE_COOKIES=True`; activa `SECURE_SSL_REDIRECT` y HSTS solo después de validar la ruta HTTPS y los subdominios.
+La configuración Compose requiere `variables.env` con `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `DATABASE_URL`, `SECRET_KEY` y `REDIS_URL`. Para despliegues detrás de un proxy, configura también `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` y `CORS_ALLOWED_ORIGINS`. Cuando HTTPS esté correctamente terminado en el proxy, habilita `SECURE_COOKIES=True`; si el proxy elimina el header entrante y establece `X-Forwarded-Proto`, configura `TRUST_PROXY_SSL_HEADER=True`. Activa `SECURE_SSL_REDIRECT` y HSTS solo después de validar la ruta HTTPS y los subdominios.
 
 ## Inteligencia de equipos: primera base funcional
 
