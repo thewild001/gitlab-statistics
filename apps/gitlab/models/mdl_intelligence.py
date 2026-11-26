@@ -219,3 +219,42 @@ class GitLabSyncState(models.Model):
                 name="uniq_gitlab_sync_resource",
             )
         ]
+
+
+class OrganizationAuditLog(models.Model):
+    """Immutable record of organization-management actions performed in the workspace."""
+
+    ACTION_CREATE = "create"
+    ACTION_UPDATE = "update"
+    ACTION_DEACTIVATE = "deactivate"
+    ACTION_ASSIGN = "assign"
+    ACTION_REMOVE = "remove"
+    ACTION_CHOICES = (
+        (ACTION_CREATE, "Create"),
+        (ACTION_UPDATE, "Update"),
+        (ACTION_DEACTIVATE, "Deactivate"),
+        (ACTION_ASSIGN, "Assign"),
+        (ACTION_REMOVE, "Remove"),
+    )
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="gitlab_organization_actions",
+    )
+    action = models.CharField(max_length=16, choices=ACTION_CHOICES)
+    entity_type = models.CharField(max_length=32)
+    entity_id = models.UUIDField()
+    entity_label = models.CharField(max_length=255)
+    changes = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        indexes = [
+            models.Index(fields=("entity_type", "entity_id"), name="org_audit_entity_idx"),
+            models.Index(fields=("actor", "created_at"), name="org_audit_actor_time_idx"),
+        ]
+
+    def __str__(self):
+        return f"{self.action} {self.entity_type}: {self.entity_label}"
