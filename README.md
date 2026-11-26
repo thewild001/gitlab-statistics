@@ -12,9 +12,16 @@
 - Iniciar: `python manage.py runserver`.
 
 
+## Imagen Docker y GitHub Container Registry
+
+El workflow **Build and publish Docker image** construye la imagen multi-arquitectura (`linux/amd64` y `linux/arm64`) y la publica en `ghcr.io/thewild001/gitlab-statistics` al hacer push a `main`, `feat/**` o crear un tag `v*`. Los pull requests construyen la imagen para validar el Dockerfile, pero no publican paquetes. Se generan etiquetas por rama, SHA y versión; `latest` se reserva para `main`. El workflow genera `requirements/base.lock` antes de construir, por lo que el build usa dependencias fijadas y verificadas por hash.
+
+Para desplegar una versión concreta, define `GITLAB_STATISTICS_IMAGE` en `variables.env`, por ejemplo `ghcr.io/thewild001/gitlab-statistics:latest` o una etiqueta SHA/versionada. Si el paquete GHCR es privado, autentícate antes con `docker login ghcr.io` usando un token con permiso `read:packages`. Para publicar, GitHub Actions utiliza `GITHUB_TOKEN` con permiso `packages: write`; no requiere secretos PAT adicionales.
+
 ## Despliegue con Docker Compose
 - Copiar `variables.env.example` a `variables.env` y establecer contraseñas/secretos reales.
-- `docker compose up --build -d`
+- `docker compose pull` descarga la imagen publicada en GitHub Container Registry (GHCR).
+- `docker compose up -d` inicia PostgreSQL, Redis, migraciones, Django, Celery Worker y Beat.
 - `docker compose logs -f web worker`
 - `docker compose exec web python manage.py createsuperuser`
 - Los datos de PostgreSQL, Redis, estáticos y media se conservan en volúmenes nombrados.
