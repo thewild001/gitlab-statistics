@@ -18,12 +18,14 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from apps.gitlab import views
+from apps.gitlab.webhooks import gitlab_webhook
 from django.contrib.staticfiles.urls import static, staticfiles_urlpatterns
 from django.views.generic import TemplateView
 
 app_name='gitlab'
 
 urlpatterns = [
+    path('webhooks/gitlab/', gitlab_webhook, name='webhook'),
     
     # path('reports/', views.productivity_report, name="reports"),
     path('index/', views.index, name="gitlab_index"),
