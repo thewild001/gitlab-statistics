@@ -4,13 +4,10 @@ services:
     restart: unless-stopped
     env_file:
       - variables.env
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-gitlab_statistics}
-      POSTGRES_USER: ${POSTGRES_USER:-gitlab_statistics}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gitlab_statistics} -d ${POSTGRES_DB:-gitlab_statistics}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 20
