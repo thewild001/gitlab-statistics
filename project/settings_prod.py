@@ -100,3 +100,10 @@ CORS_ALLOWED_ORIGINS = [
     for origin in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
     if origin.strip()
 ]
+
+
+# Celery uses the same private Redis service as the Django cache by default.
+CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", os.environ["REDIS_URL"])
+CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", os.environ["REDIS_URL"])
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_TIME_LIMIT = 30 * 60
