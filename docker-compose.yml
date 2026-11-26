@@ -2,10 +2,11 @@ services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
+    env_file:
+      - variables.env
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-gitlab_statistics}
       POSTGRES_USER: ${POSTGRES_USER:-gitlab_statistics}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in variables.env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
