@@ -20,3 +20,15 @@
 - Pre-requirements:
 - Install docker, docker-compose
 - docker-compose up -d
+
+## Interfaz y sistema visual
+
+La interfaz de GitLab Statistics utiliza una identidad visual inspirada en la aplicación Akademos:
+
+- **Color principal:** ámbar/dorado (`#E49828`), reservado para acciones y elementos destacados.
+- **Superficies:** blanco (`#FFFFFF`) sobre un fondo gris azulado claro (`#F1F2F6`).
+- **Texto:** grafito (`#263247`) y gris secundario (`#718096`).
+- **Componentes:** tarjetas con bordes discretos, radios moderados y sombras suaves.
+- **Responsive:** navegación adaptable a pantallas pequeñas, con preferencia por movimiento reducido y enlace para saltar al contenido principal.
+
+La hoja de estilos de esta identidad se encuentra en `apps/core/static/core/css/gitlab-statistics-dashboard.css`. El dashboard distingue los datos disponibles de las métricas que aún requieren sincronización; no presenta valores ficticios como métricas reales.
