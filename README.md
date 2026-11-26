@@ -16,7 +16,7 @@
 
 El workflow **Build and publish Docker image** construye la imagen multi-arquitectura (`linux/amd64` y `linux/arm64`) y la publica en `ghcr.io/thewild001/gitlab-statistics` al hacer push a `main`, `feat/**` o crear un tag `v*`. Los pull requests construyen la imagen para validar el Dockerfile, pero no publican paquetes. Se generan etiquetas por rama, SHA y versión; `latest` se reserva para `main`. El workflow genera `requirements/base.lock` antes de construir, por lo que el build usa dependencias fijadas y verificadas por hash.
 
-Para desplegar una versión concreta, define `GITLAB_STATISTICS_IMAGE` en `variables.env`, por ejemplo `ghcr.io/thewild001/gitlab-statistics:latest` o una etiqueta SHA/versionada. Si el paquete GHCR es privado, autentícate antes con `docker login ghcr.io` usando un token con permiso `read:packages`. Para publicar, GitHub Actions utiliza `GITHUB_TOKEN` con permiso `packages: write`; no requiere secretos PAT adicionales.
+Para desplegar una versión concreta, exporta `GITLAB_STATISTICS_IMAGE` en la shell antes de ejecutar Compose (o declárala en el archivo `.env` de Compose, no en `variables.env`, que solo alimenta el entorno de los contenedores), por ejemplo: `export GITLAB_STATISTICS_IMAGE=ghcr.io/thewild001/gitlab-statistics:sha-<commit>`. Si el paquete GHCR es privado, autentícate antes con `docker login ghcr.io` usando un token con permiso `read:packages`. Para publicar, GitHub Actions utiliza `GITHUB_TOKEN` con permiso `packages: write`; no requiere secretos PAT adicionales.
 
 ## Despliegue con Docker Compose
 - Copiar `variables.env.example` a `variables.env` y establecer contraseñas/secretos reales.
