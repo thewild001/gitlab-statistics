@@ -1,12 +1,17 @@
 import json
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.test import TestCase, override_settings
 from django.db import IntegrityError, transaction
 from django.urls import reverse
 
+from apps.gitlab.services.synchronization import _upsert_membership
+
 from apps.gitlab.models import (
     Department,
+    GitLabGroupRecord,
+    GitLabMembershipRecord,
     GitLabWebhookEvent,
     GitLabUserRecord,
     Team,
@@ -70,3 +75,56 @@ class GitLabWebhookTests(TestCase):
         self.assertEqual(duplicate.status_code, 202)
         self.assertEqual(GitLabWebhookEvent.objects.count(), 1)
         enqueue.assert_called_once()
+
+
+
+class GitLabMembershipSyncTests(TestCase):
+    def test_group_and_project_memberships_are_distinct_and_idempotent(self):
+        group = GitLabGroupRecord.objects.create(
+            external_id=500,
+            name="Engineering",
+            full_path="engineering",
+        )
+        member = SimpleNamespace(
+            id=1001,
+            username="developer",
+            name="Developer",
+            state="active",
+            avatar_url="",
+            web_url="",
+            last_activity_on="2026-11-20",
+            access_level=30,
+            expires_at=None,
+        )
+
+        _upsert_membership(
+            member,
+            group=group,
+            scope=GitLabMembershipRecord.SCOPE_GROUP,
+        )
+        _upsert_membership(
+            member,
+            group=group,
+            scope=GitLabMembershipRecord.SCOPE_GROUP,
+        )
+        _upsert_membership(
+            member,
+            group=group,
+            scope=GitLabMembershipRecord.SCOPE_PROJECT,
+            project_id=7001,
+        )
+
+        self.assertEqual(GitLabUserRecord.objects.count(), 1)
+        self.assertEqual(GitLabMembershipRecord.objects.count(), 2)
+        self.assertEqual(
+            GitLabMembershipRecord.objects.filter(
+                scope=GitLabMembershipRecord.SCOPE_GROUP
+            ).count(),
+            1,
+        )
+        self.assertEqual(
+            GitLabMembershipRecord.objects.get(
+                scope=GitLabMembershipRecord.SCOPE_PROJECT
+            ).gitlab_project_id,
+            7001,
+        )
