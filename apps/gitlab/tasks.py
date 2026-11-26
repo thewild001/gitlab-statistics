@@ -35,11 +35,16 @@ def sync_gitlab_contributions(self, group_id=None):
 def process_gitlab_webhook_event(self, event_id):
     event = GitLabWebhookEvent.objects.get(pk=event_id)
     try:
-        result = sync_group_tree()
-        # Push events reduce latency, but scheduled/API ingestion remains the
-        # completeness mechanism and performs an idempotent overlap backfill.
         if event.event_type == "Push Hook" and event.project_id:
-            sync_project_contributions(event.project_id)
+            # Push hooks only refresh the affected project's commit window.
+            # The scheduled group ingestion remains the completeness fallback.
+            result = {
+                "project_id": event.project_id,
+                "commits": sync_project_contributions(event.project_id),
+            }
+        else:
+            result = sync_group_tree()
+
         event.processed_at = timezone.now()
         event.processing_error = ""
         event.save(update_fields=("processed_at", "processing_error"))
