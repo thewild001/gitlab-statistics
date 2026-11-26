@@ -1,86 +1,74 @@
-# django
-django==4.0
+# Runtime dependencies for GitLab Statistics.
+# Keep Django on the latest 5.2 LTS patch until the next LTS is released.
+Django==5.2.19
 
-# django libs
-django-utils-six
-django-polymorphic==3.1.0
-django-treenode==0.18.2
+# Django extensions
+django-polymorphic>=4.0,<5
+django-treenode
 django-dbbackup
 django-storages
 django-minio-storage
 django-auto-prefetching
 django-cacheops
-django-celery-beat
-django-minio-storage
-django-admin-autocomplete-filter==0.6.1
-django-cors-headers==3.13.0
-django-filter==22.1
-django-url-filter-fix==0.3.15
-django-guardian==2.4.0
-django-redis==5.2.0
-django-auditlog
-django-cockroachdb==4.1.1
+django-celery-beat>=2.8,<3
+django-admin-autocomplete-filter
+django-cors-headers>=4.7,<5
+django-filter>=25,<26
+django-url-filter-fix
+django-guardian>=3,<4
+django-redis>=6,<7
+django-auditlog>=3,<4
 django-location-field
-django-debug-toolbar
-django-extensions==3.2.1
-django-soft-delete==0.9.21
-#django_mail_admin
+django-extensions
+django-soft-delete
 django-admin-object-actions
 
-# djangorestframework libs
-djangorestframework==3.13.1
-djangorestframework-simplejwt==5.2.2
-djangorestframework-datatables==0.7.0
-djangorestframework-word-filter==0.2.0
-django-rest-polymorphic==0.1.10
-# drf-yasg2
-# drf-yasg2[validation]
+# Django REST Framework
+djangorestframework>=3.18,<3.19
+djangorestframework-simplejwt>=5.5,<6
+djangorestframework-datatables
+djangorestframework-word-filter
+django-rest-polymorphic
 
-# user agent
-pyyaml
-ua-parser==0.16.1
-user-agents==2.2.0
-django-user-agents==0.4.0
+# User agent parsing
+PyYAML
+ua-parser
+user-agents
+django-user-agents
 
-# web server
+# ASGI / WSGI and background jobs
 gunicorn
-boto3
+uvicorn[standard]
+channels[daphne]>=4.2,<5
+channels-redis
+daphne
+celery>=5.5,<6
+redis>=5,<7
 gevent
 psycogreen
-uvicorn
-uvicorn[standard]
-channels
-channels_redis
-daphne
-channels[daphne]
-Twisted[tls,http2]
 
-# db
-databases==0.7.0
-asyncpg
-psycopg2-binary==2.9.5
+# Database
 dj-database-url
+psycopg2-binary>=2.9.10
+asyncpg
+databases
 
-
-# auth
+# Authentication and utilities
 PyJWT
 python-jose
 python-multipart
-pycparser
 bcrypt
-passlib==1.7.4
+passlib
+python-dotenv
 
-# others
-Pillow==9.3.0
-pygments==2.13.0
-six
-greenlet==2.0.1
-celery==5.2.7  
-redis==4.4.2
-whitenoise[brotli]
+# GitLab integration
+python-gitlab>=6,<8
 
-python-gitlab==3.13.0
-python-dotenv==1.0.0
-xlwt==1.3.0
-django-import-export==3.1.0
+# Storage, exports and reports
+boto3
+Pillow>=11,<13
+pandas>=2.2,<4
+xlwt
+openpyxl
 weasyprint
+whitenoise[brotli]
