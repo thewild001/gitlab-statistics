@@ -56,26 +56,26 @@ def compare_teams(*, since, until, department_id=None, project_id=None, limit=10
         .annotate(
             commit_count=Count(
                 "members__gitlab_user__contribution_commits",
-                filter=Q(members__gitlab_user__contribution_commits__in=commits),
+                filter=Q(members__is_active=True, members__gitlab_user__contribution_commits__in=commits),
                 distinct=True,
             ),
             contributor_count=Count(
                 "members__gitlab_user_id",
-                filter=Q(members__gitlab_user__contribution_commits__in=commits),
+                filter=Q(members__is_active=True, members__gitlab_user__contribution_commits__in=commits),
                 distinct=True,
             ),
             project_count=Count(
                 "members__gitlab_user__contribution_commits__project_id",
-                filter=Q(members__gitlab_user__contribution_commits__in=commits),
+                filter=Q(members__is_active=True, members__gitlab_user__contribution_commits__in=commits),
                 distinct=True,
             ),
             additions=Sum(
                 "members__gitlab_user__contribution_commits__additions",
-                filter=Q(members__gitlab_user__contribution_commits__in=commits),
+                filter=Q(members__is_active=True, members__gitlab_user__contribution_commits__in=commits),
             ),
             deletions=Sum(
                 "members__gitlab_user__contribution_commits__deletions",
-                filter=Q(members__gitlab_user__contribution_commits__in=commits),
+                filter=Q(members__is_active=True, members__gitlab_user__contribution_commits__in=commits),
             ),
         )
         .order_by("-commit_count", "department__name", "name")[:limit]
