@@ -1,30 +1,26 @@
 from __future__ import absolute_import
+
 import os
+from datetime import timedelta
+
 from celery import Celery
-from celery.schedules import crontab
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "project.settings")
 
-app = Celery('project')
-app.config_from_object('django.conf:settings', namespace='CELERY')
-
+app = Celery("project")
+app.config_from_object("django.conf:settings", namespace="CELERY")
 app.autodiscover_tasks()
 
-@app.task(bind=True)
-def debug_task(self):
-    print('Request: {0!r}'.format(self.request))
+app.conf.timezone = os.getenv("TIME_ZONE", "America/Havana")
 
-
-app.conf.beat_schedule = {
-     # Everyday at 20:30
-    "backup": {
-        "task": "core.tasks.create_sqlite_backup",
-        "schedule": crontab(hour=20, minute=30)
-    },
-     # Every Monday at 20:30
-    "mediabackup": {
-        "task": "core.tasks.mediabackup",
-        "schedule": crontab(hour=20, minute=30, day_of_week=1),
-        "enabled": False
-    },
-}
+# Run a bounded reconciliation periodically as a safety net for missed webhooks.
+# GitLab webhooks enqueue the same task for lower latency.
+if os.getenv("GITLAB_GROUP_ID"):
+    app.conf.beat_schedule = {
+        "gitlab-group-reconciliation": {
+            "task": "apps.gitlab.tasks.sync_gitlab_group",
+            "schedule": timedelta(
+                seconds=max(60, int(os.getenv("GITLAB_SYNC_INTERVAL_SECONDS", "300")))
+            ),
+        }
+    }
