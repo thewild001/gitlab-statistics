@@ -7,6 +7,7 @@ from apps.gitlab.models import Department, Team
 from apps.gitlab.services.contribution_analytics import (
     compare_contributors,
     compare_teams,
+    contribution_timeline,
 )
 
 
@@ -74,3 +75,24 @@ class ContributionReportsViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Comparativa entre contribuidores")
+
+
+
+class ContributionTimelineTests(TestCase):
+    def setUp(self):
+        self.until = timezone.now() + timedelta(days=1)
+        self.since = self.until - timedelta(days=30)
+
+    def test_empty_weekly_and_monthly_timeline(self):
+        self.assertEqual(
+            contribution_timeline(since=self.since, until=self.until, interval="week"),
+            [],
+        )
+        self.assertEqual(
+            contribution_timeline(since=self.since, until=self.until, interval="month"),
+            [],
+        )
+
+    def test_invalid_timeline_interval_is_rejected(self):
+        with self.assertRaisesMessage(ValueError, "interval must be 'week' or 'month'"):
+            contribution_timeline(since=self.since, until=self.until, interval="day")
