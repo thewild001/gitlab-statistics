@@ -1,5 +1,10 @@
 from django.conf import settings
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib import messages
+from django.shortcuts import redirect
+from django.views.decorators.http import require_POST
+from django.utils.text import slugify
+from uuid import uuid4
 from django.db.models import Count, Q
 from django.core.paginator import Paginator
 from django.shortcuts import render
@@ -104,12 +109,106 @@ def workspace_assignments(request):
     departments = Department.objects.filter(is_active=True).prefetch_related(
         "teams__members__gitlab_user"
     )
-    unassigned_users = GitLabUserRecord.objects.filter(team_assignments__isnull=True).distinct()
+    unassigned_users = GitLabUserRecord.objects.exclude(
+        team_assignments__is_active=True
+    ).distinct()
     return render(request, "gitlab/workspace/page.html", _workspace_context(
         "assignments", "Asignaciones", "Organización local de departamentos, equipos y miembros.",
         request, departments=departments, unassigned_users=unassigned_users,
-        total_departments=departments.count(), total_teams=Team.objects.filter(is_active=True).count(),
+        total_departments=departments.count(),
+        total_teams=Team.objects.filter(is_active=True).count(),
+        department_form=DepartmentWorkspaceForm(),
+        team_form=TeamWorkspaceForm(),
+        member_form=TeamMemberWorkspaceForm(),
     ))
+
+
+def _staff_only(user):
+    return user.is_authenticated and user.is_staff
+
+
+@login_required
+@user_passes_test(_staff_only)
+@require_POST
+def workspace_create_department(request):
+    form = DepartmentWorkspaceForm(request.POST)
+    if form.is_valid():
+        department = form.save(commit=False)
+        department.slug = f"{slugify(department.name)[:130]}-{uuid4().hex[:6]}"
+        department.save()
+        messages.success(request, "Departamento creado correctamente.")
+    else:
+        messages.error(request, "No se pudo crear el departamento. Revisa los campos.")
+    return redirect("gitlab:workspace_assignments")
+
+
+@login_required
+@user_passes_test(_staff_only)
+@require_POST
+def workspace_create_team(request):
+    form = TeamWorkspaceForm(request.POST)
+    if form.is_valid():
+        team = form.save(commit=False)
+        team.slug = f"{slugify(team.name)[:130]}-{uuid4().hex[:6]}"
+        team.save()
+        messages.success(request, "Equipo creado correctamente.")
+    else:
+        messages.error(request, "No se pudo crear el equipo. Revisa los campos.")
+    return redirect("gitlab:workspace_assignments")
+
+
+@login_required
+@user_passes_test(_staff_only)
+@require_POST
+def workspace_assign_member(request):
+    form = TeamMemberWorkspaceForm(request.POST)
+    if form.is_valid():
+        assignment = form.save(commit=False)
+        assignment.is_active = True
+        assignment.save()
+        messages.success(request, "Usuario asignado al equipo.")
+    else:
+        messages.error(request, "No se pudo asignar el usuario. Puede que ya pertenezca al equipo.")
+    return redirect("gitlab:workspace_assignments")
+
+
+@login_required
+@user_passes_test(_staff_only)
+@require_POST
+def workspace_remove_member(request, assignment_id):
+    assignment = TeamMember.objects.filter(pk=assignment_id, is_active=True).first()
+    if assignment:
+        assignment.is_active = False
+        assignment.save(update_fields=("is_active",))
+        messages.success(request, "Asignación desactivada.")
+    return redirect("gitlab:workspace_assignments")
+
+
+@login_required
+@user_passes_test(_staff_only)
+@require_POST
+def workspace_deactivate_team(request, team_id):
+    team = Team.objects.filter(pk=team_id, is_active=True).first()
+    if team:
+        team.is_active = False
+        team.save(update_fields=("is_active",))
+        team.members.filter(is_active=True).update(is_active=False)
+        messages.success(request, "Equipo desactivado; sus asignaciones también.")
+    return redirect("gitlab:workspace_assignments")
+
+
+@login_required
+@user_passes_test(_staff_only)
+@require_POST
+def workspace_deactivate_department(request, department_id):
+    department = Department.objects.filter(pk=department_id, is_active=True).first()
+    if department:
+        department.is_active = False
+        department.save(update_fields=("is_active",))
+        department.teams.filter(is_active=True).update(is_active=False)
+        TeamMember.objects.filter(team__department=department, is_active=True).update(is_active=False)
+        messages.success(request, "Departamento desactivado; equipos y asignaciones también.")
+    return redirect("gitlab:workspace_assignments")
 
 
 @login_required
