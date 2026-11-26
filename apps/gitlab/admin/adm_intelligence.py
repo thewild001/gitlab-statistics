@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from apps.gitlab.models import (
     Department, GitLabGroupRecord, GitLabMembershipRecord, GitLabSyncState, OrganizationAuditLog,
-    GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember,
+    GitLabUserRecord, GitLabWebhookEvent, Team, TeamMember, ProjectTeamAssignment,
 )
 
 
@@ -80,3 +80,10 @@ class OrganizationAuditLogAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+@admin.register(ProjectTeamAssignment)
+class ProjectTeamAssignmentAdmin(admin.ModelAdmin):
+    list_display = ("project", "team", "assigned_by", "is_active", "assigned_at")
+    list_filter = ("is_active", "team__department")
+    search_fields = ("project__name", "team__name")
