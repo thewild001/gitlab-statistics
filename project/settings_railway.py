@@ -2,10 +2,10 @@ from .settings import *
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY', default='p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6')
+SECRET_KEY = os.environ['SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 CSRF_TRUSTED_ORIGINS = ['https://gitlab-tools.up.railway.app']
 
@@ -17,7 +17,7 @@ MIDDLEWARE = ['django.middleware.cache.UpdateCacheMiddleware'] + MIDDLEWARE + ['
 DATABASES = {
      'default': dj_database_url.config(
         # Feel free to alter this value to suit your needs.
-        default='postgresql://postgres:ffKIEEYqk7tqbfdWTWtr@containers-us-west-17.railway.app:6424/railway',
+        default=os.environ['DATABASE_URL'],
         conn_max_age=600
     )
 }
@@ -28,7 +28,7 @@ DATABASES = {
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://default:OwxYZC8pd3A4evTKy0rb@containers-us-west-166.railway.app:5687",
+        "LOCATION": os.environ["REDIS_URL"],
         #"LOCATION": 'unix://var/run/redis/redis.sock',
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
