@@ -31,6 +31,7 @@
   letter-spacing: -.025em;
 }
 .gitlab-admin-page .panel,
+.panel.gitlab-admin-page,
 .gitlab-report__panel {
   overflow: hidden;
   background: var(--gs-surface);
@@ -150,3 +151,20 @@
   font-size: clamp(1.35rem, 2vw, 1.8rem);
   font-weight: 700;
 }
+
+/* Report tables are standalone content blocks in the legacy templates. */
+.gitlab-report > .table {
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--gs-border);
+  border-radius: 10px;
+  background: var(--gs-surface);
+}
+.gitlab-report > .table caption {
+  padding: 1rem 1.1rem;
+  color: var(--gs-ink);
+  font-weight: 700;
+  caption-side: top;
+}
+.gitlab-report > .table td,
+.gitlab-report > .table th { padding: .75rem; }
