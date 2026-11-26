@@ -81,10 +81,12 @@ def workspace_activity(request):
     search = request.GET.get("q", "").strip()
     event_type = request.GET.get("event_type", "").strip()
     queryset = GitLabWebhookEvent.objects.all()
-    if search:
+    if search.isdigit():
         queryset = queryset.filter(
-            Q(project_id__icontains=search) | Q(author_id__icontains=search)
+            Q(project_id=int(search)) | Q(author_id=int(search))
         )
+    elif search:
+        queryset = queryset.filter(event_type__icontains=search)
     if event_type:
         queryset = queryset.filter(event_type=event_type)
     total_events = queryset.count()
