@@ -16,7 +16,6 @@ __pycache__
 .ruff_cache
 .coverage
 htmlcov
-static
 staticfiles
 upload
 media
