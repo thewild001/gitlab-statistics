@@ -138,7 +138,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'project.wsgi.application'
-ASGI_APPLICATION = 'project.wsgi.application'
+ASGI_APPLICATION = 'project.asgi.application'
 
 
 # Database
@@ -288,3 +288,5 @@ DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
 
 GITLAB_TOKEN=os.getenv('GITLAB_TOKEN', '')
 GITLAB_URL=os.getenv('GITLAB_URL', '')
+GITLAB_GROUP_ID=os.getenv('GITLAB_GROUP_ID')
+GITLAB_WEBHOOK_TOKEN=os.getenv('GITLAB_WEBHOOK_TOKEN', '')
