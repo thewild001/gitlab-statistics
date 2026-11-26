@@ -67,6 +67,7 @@
         <div class="gs-kpi-foot">Actividad basada en commits consultados</div>
       </article>
     </section>
+    <div id="container-data">
     <section class="gs-card gs-detail-card" id="project-members" aria-labelledby="members-heading">
       <div class="gs-card-heading"><h2 id="members-heading"><i class="fas fa-users" aria-hidden="true"></i>Miembros del proyecto</h2><span class="gs-count">{{ project_members|length }}</span></div>
       <div class="gs-card-body">{% include "gitlab/_members.html" with project_members=project_members %}</div>
@@ -82,6 +83,7 @@
         {% include "gitlab/_productivity.html" with productivity=productivity dates=dates %}
       </div>
     </section>
+    </div>
   </main>
 </div>
 {% endblock %}
