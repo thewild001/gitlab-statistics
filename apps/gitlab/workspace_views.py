@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count
+from django.db.models import Count, Q
+from django.core.paginator import Paginator
 from django.shortcuts import render
 from django.utils import timezone
 
@@ -35,31 +36,64 @@ def _workspace_context(active, title, description, request, **extra):
 
 @login_required
 def workspace_users(request):
-    users = GitLabUserRecord.objects.annotate(
-        membership_count=Count("memberships", distinct=True),
-        assignment_count=Count("team_assignments", distinct=True),
-    ).order_by("name", "username")
+    search = request.GET.get("q", "").strip()
+    state = request.GET.get("state", "").strip()
+    queryset = GitLabUserRecord.objects.all()
+    if search:
+        queryset = queryset.filter(
+            Q(name__icontains=search) | Q(username__icontains=search)
+        )
+    if state:
+        queryset = queryset.filter(state=state)
+    total_users = queryset.count()
+    users = Paginator(
+        queryset.annotate(
+            membership_count=Count("memberships", distinct=True),
+            assignment_count=Count("team_assignments", distinct=True),
+        ).order_by("name", "username"),
+        25,
+    ).get_page(request.GET.get("page"))
     return render(request, "gitlab/workspace/page.html", _workspace_context(
         "users", "Usuarios", "Directorio de identidades sincronizadas desde GitLab.",
-        request, users=users, total_users=users.count(),
+        request, users=users, total_users=total_users, search=search, selected_state=state,
+        user_states=GitLabUserRecord.objects.order_by().values_list("state", flat=True).distinct(),
     ))
 
 
 @login_required
 def workspace_projects(request):
-    projects = GitlabProjectModel.objects.all().order_by("name")
+    search = request.GET.get("q", "").strip()
+    queryset = GitlabProjectModel.objects.all()
+    if search:
+        queryset = queryset.filter(
+            Q(name__icontains=search) | Q(gitlab_project_id__icontains=search)
+        )
+    total_projects = queryset.count()
+    projects = Paginator(queryset.order_by("name"), 25).get_page(request.GET.get("page"))
     return render(request, "gitlab/workspace/page.html", _workspace_context(
         "projects", "Proyectos", "Inventario de proyectos registrados en el workspace.",
-        request, projects=projects, total_projects=projects.count(),
+        request, projects=projects, total_projects=total_projects, search=search,
     ))
 
 
 @login_required
 def workspace_activity(request):
-    events = GitLabWebhookEvent.objects.order_by("-received_at")[:100]
+    search = request.GET.get("q", "").strip()
+    event_type = request.GET.get("event_type", "").strip()
+    queryset = GitLabWebhookEvent.objects.all()
+    if search:
+        queryset = queryset.filter(
+            Q(project_id__icontains=search) | Q(author_id__icontains=search)
+        )
+    if event_type:
+        queryset = queryset.filter(event_type=event_type)
+    total_events = queryset.count()
+    events = Paginator(queryset.order_by("-received_at"), 50).get_page(request.GET.get("page"))
     return render(request, "gitlab/workspace/page.html", _workspace_context(
         "activity", "Actividad", "Eventos recibidos mediante la integración de GitLab.",
-        request, events=events, total_events=GitLabWebhookEvent.objects.count(),
+        request, events=events, total_events=total_events, search=search,
+        selected_event_type=event_type,
+        event_types=GitLabWebhookEvent.objects.order_by().values_list("event_type", flat=True).distinct(),
     ))
 
 
