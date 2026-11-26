@@ -32,3 +32,14 @@ La interfaz de GitLab Statistics utiliza una identidad visual inspirada en la ap
 - **Responsive:** navegación adaptable a pantallas pequeñas, con preferencia por movimiento reducido y enlace para saltar al contenido principal.
 
 La hoja de estilos de esta identidad se encuentra en `apps/core/static/core/css/gitlab-statistics-dashboard.css`. El dashboard distingue los datos disponibles de las métricas que aún requieren sincronización; no presenta valores ficticios como métricas reales.
+### Vistas de detalle de proyectos
+
+Las vistas de detalle mantienen el mismo lenguaje visual del dashboard y presentan:
+
+- Resumen de miembros, ramas y contribuyentes incluidos en la consulta.
+- Tablas adaptables con desplazamiento horizontal en pantallas pequeñas.
+- Roles y estados mediante etiquetas semánticas.
+- Estados vacíos explícitos cuando GitLab no devuelve registros.
+- Resultados del filtro de fechas con la misma presentación que la vista inicial.
+
+Las métricas de commits se describen como actividad observada y no como una medida aislada de productividad individual.
