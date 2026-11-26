@@ -47,11 +47,7 @@ def compare_teams(*, since, until, department_id=None, project_id=None, limit=10
     assigned. Projects assigned to a team do not, by themselves, imply authorship.
     """
     commits = _commit_queryset(since=since, until=until, project_id=project_id)
-    teams = Team.objects.filter(
-        is_active=True,
-        members__is_active=True,
-        members__gitlab_user__contribution_commits__in=commits,
-    )
+    teams = Team.objects.filter(is_active=True)
     if department_id is not None:
         teams = teams.filter(department_id=department_id)
 
