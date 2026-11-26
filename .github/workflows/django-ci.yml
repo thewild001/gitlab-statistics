@@ -15,6 +15,29 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gitlab_statistics
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d gitlab_statistics"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +77,15 @@ jobs:
         env:
           DJANGO_SETTINGS_MODULE: project.settings_dev
         run: python manage.py test --verbosity 2
+
+      - name: Production PostgreSQL migration smoke test
+        env:
+          DJANGO_SETTINGS_MODULE: project.settings_prod
+          SECRET_KEY: ci-only-not-a-real-secret
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/gitlab_statistics
+          REDIS_URL: redis://localhost:6379/0
+          ALLOWED_HOSTS: localhost
+        run: python manage.py migrate --noinput
 
       - name: Validate Docker Compose configuration
         run: |
