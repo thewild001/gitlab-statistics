@@ -29,7 +29,7 @@ def project_details(request, id):
 
     obj = GitlabProjectModel.objects.get(id=id)
 
-    gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN, ssl_verify=False)
+    gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN)
 
     # Configurar el proyecto y el rango de fechas para el reporte de productividad
     project_id = obj.gitlab_project_id
@@ -173,7 +173,7 @@ def project_details_by_filter(request):
 
         obj = GitlabProjectModel.objects.get(id=proj_id)
 
-        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN, ssl_verify=False)
+        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN)
 
         # Configurar el proyecto y el rango de fechas para el reporte de productividad
         project_id = obj.gitlab_project_id
