@@ -54,13 +54,14 @@
         <form method="post" action="{% url 'gitlab:workspace_assign_member' %}" class="gs-management-form">{% csrf_token %}{{ member_form.as_p }}<button type="submit">Asignar usuario</button></form>
       </div></section>
       {% else %}<p class="gs-data-note">La gestión de la estructura organizativa está reservada a usuarios con permisos de staff.</p>{% endif %}
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-project-diagram"></i>Asignar proyecto a equipo</h2></div><div class="gs-card-body"><form method="post" action="{% url 'gitlab:workspace_assign_project' %}" class="gs-management-form">{% csrf_token %}{{ project_assignment_form.as_p }}<button type="submit">Asignar proyecto</button></form></div></section>
       <section class="gs-grid gs-content-grid">
         <article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-sitemap"></i>Estructura organizativa</h2></div><div class="gs-card-body">
           {% for department in departments %}
             <div class="gs-org-department"><strong>{{ department.name }}</strong><span class="gs-count">{{ department.teams.all|length }} equipos</span></div>
             {% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_deactivate_department' department.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Desactivar departamento</button></form>{% endif %}
             {% for team in department.teams.all %}
-              <div class="gs-org-team"><strong>{{ team.name }}</strong><span>{{ team.active_member_count }} miembros activos</span></div>
+              <div class="gs-org-team"><strong>{{ team.name }}</strong><span>{{ team.active_member_count }} miembros activos · Responsable: {{ team.lead.get_username|default:"Sin responsable" }}</span></div>
               {% for member in team.members.all %}{% if member.is_active %}
                 <div class="gs-compact-row"><strong>{{ member.gitlab_user.name|default:member.gitlab_user.username }}</strong><span>@{{ member.gitlab_user.username }} · {{ member.role|default:"Sin rol definido" }}{% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_remove_member' member.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Quitar</button></form>{% endif %}</span></div>
               {% endif %}{% empty %}<p class="gs-muted">Sin miembros asignados.</p>{% endfor %}
@@ -72,6 +73,7 @@
           {% for item in unassigned_users|slice:":12" %}<div class="gs-compact-row"><strong>{{ item.name|default:item.username }}</strong><span>@{{ item.username }}</span></div>{% empty %}<div class="gs-empty">No hay identidades pendientes de asignación.</div>{% endfor %}
         </div></article>
       </section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-project-diagram"></i>Proyectos asignados a equipos</h2><span class="gs-count">{{ project_assignments|length }}</span></div><div class="gs-card-body">{% for assignment in project_assignments %}<div class="gs-compact-row"><strong>{{ assignment.project.name }}</strong><span>{{ assignment.team.department.name }} / {{ assignment.team.name }}{% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_remove_project_assignment' assignment.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Retirar</button></form>{% endif %}</span></div>{% empty %}<p class="gs-muted">Todavía no hay proyectos asignados a equipos.</p>{% endfor %}</div></section>
       <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-history"></i>Historial de cambios organizativos</h2><span class="gs-count">Últimos {{ audit_entries|length }}</span></div><div class="gs-card-body">
         {% for entry in audit_entries %}
           <div class="gs-compact-row"><strong>{{ entry.get_action_display }} · {{ entry.entity_label }}</strong><span>{{ entry.entity_type }} · {% if entry.actor %}{{ entry.actor.get_username }}{% else %}Usuario eliminado{% endif %} · {{ entry.created_at|date:"d/m/Y H:i" }}</span></div>
