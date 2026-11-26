@@ -59,7 +59,11 @@ def compare_teams(*, since, until, department_id=None, project_id=None, limit=10
                 filter=Q(members__gitlab_user__contribution_commits__in=commits),
                 distinct=True,
             ),
-            contributor_count=Count("members__gitlab_user_id", distinct=True),
+            contributor_count=Count(
+                "members__gitlab_user_id",
+                filter=Q(members__gitlab_user__contribution_commits__in=commits),
+                distinct=True,
+            ),
             project_count=Count(
                 "members__gitlab_user__contribution_commits__project_id",
                 filter=Q(members__gitlab_user__contribution_commits__in=commits),
