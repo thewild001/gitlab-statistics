@@ -2,6 +2,7 @@ import json
 from unittest.mock import patch
 
 from django.test import TestCase, override_settings
+from django.db import IntegrityError, transaction
 from django.urls import reverse
 
 from apps.gitlab.models import (
@@ -17,8 +18,9 @@ class OrganizationModelTests(TestCase):
     def test_team_slug_is_unique_within_department(self):
         department = Department.objects.create(name="Engineering", slug="engineering")
         Team.objects.create(department=department, name="Platform", slug="platform")
-        with self.assertRaises(Exception):
-            Team.objects.create(department=department, name="Platform 2", slug="platform")
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Team.objects.create(department=department, name="Platform 2", slug="platform")
 
     def test_team_member_is_unique_for_team_and_gitlab_identity(self):
         department = Department.objects.create(name="Engineering", slug="engineering")
@@ -27,8 +29,9 @@ class OrganizationModelTests(TestCase):
             external_id=1001, username="dev", name="Developer"
         )
         TeamMember.objects.create(team=team, gitlab_user=gitlab_user)
-        with self.assertRaises(Exception):
-            TeamMember.objects.create(team=team, gitlab_user=gitlab_user)
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                TeamMember.objects.create(team=team, gitlab_user=gitlab_user)
 
 
 @override_settings(GITLAB_WEBHOOK_TOKEN="test-secret")
