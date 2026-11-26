@@ -1,0 +1,207 @@
+import uuid
+
+from django.conf import settings
+from django.db import models
+
+
+class GitLabGroupRecord(models.Model):
+    """Cached representation of a GitLab group in the configured hierarchy."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    external_id = models.PositiveBigIntegerField(unique=True, db_index=True)
+    name = models.CharField(max_length=255)
+    full_path = models.CharField(max_length=512, unique=True)
+    web_url = models.URLField(max_length=1024, blank=True)
+    parent = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="children",
+    )
+    last_synced_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("full_path",)
+        indexes = [models.Index(fields=("parent", "name"))]
+
+    def __str__(self):
+        return self.full_path
+
+
+class GitLabUserRecord(models.Model):
+    """GitLab identity, kept separate from the application's login account."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    external_id = models.PositiveBigIntegerField(unique=True, db_index=True)
+    username = models.CharField(max_length=255, db_index=True)
+    name = models.CharField(max_length=255, blank=True)
+    state = models.CharField(max_length=32, blank=True)
+    avatar_url = models.URLField(max_length=1024, blank=True)
+    web_url = models.URLField(max_length=1024, blank=True)
+    last_activity_on = models.DateField(null=True, blank=True)
+    last_synced_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("username",)
+
+    def __str__(self):
+        return f"{self.username} ({self.external_id})"
+
+
+class GitLabMembershipRecord(models.Model):
+    """Observed group/project membership and GitLab access level."""
+
+    SCOPE_GROUP = "group"
+    SCOPE_PROJECT = "project"
+    SCOPE_CHOICES = ((SCOPE_GROUP, "Group"), (SCOPE_PROJECT, "Project"))
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        GitLabUserRecord, on_delete=models.CASCADE, related_name="memberships"
+    )
+    group = models.ForeignKey(
+        GitLabGroupRecord, null=True, blank=True, on_delete=models.CASCADE,
+        related_name="memberships",
+    )
+    scope = models.CharField(max_length=16, choices=SCOPE_CHOICES)
+    gitlab_project_id = models.PositiveBigIntegerField(null=True, blank=True)
+    access_level = models.PositiveSmallIntegerField()
+    state = models.CharField(max_length=32, default="active")
+    expires_at = models.DateField(null=True, blank=True)
+    observed_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("user", "group", "scope", "gitlab_project_id"),
+                name="uniq_gitlab_membership_scope",
+            )
+        ]
+        indexes = [
+            models.Index(fields=("scope", "access_level")),
+            models.Index(fields=("gitlab_project_id",)),
+        ]
+
+
+class Department(models.Model):
+    """Application-owned organizational department."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=120, unique=True)
+    slug = models.SlugField(max_length=140, unique=True)
+    description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("name",)
+
+    def __str__(self):
+        return self.name
+
+
+class Team(models.Model):
+    """Application-owned team associated with a department."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    department = models.ForeignKey(
+        Department, on_delete=models.PROTECT, related_name="teams"
+    )
+    name = models.CharField(max_length=120)
+    slug = models.SlugField(max_length=140)
+    description = models.TextField(blank=True)
+    lead = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="led_gitlab_teams",
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("department__name", "name")
+        constraints = [
+            models.UniqueConstraint(
+                fields=("department", "slug"), name="uniq_team_slug_per_department"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.department.name} / {self.name}"
+
+
+class TeamMember(models.Model):
+    """Explicit mapping between an organizational team and a GitLab identity."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="members")
+    gitlab_user = models.ForeignKey(
+        GitLabUserRecord, on_delete=models.CASCADE, related_name="team_assignments"
+    )
+    local_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="gitlab_team_assignments",
+    )
+    role = models.CharField(max_length=80, blank=True)
+    is_active = models.BooleanField(default=True)
+    assigned_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("team", "gitlab_user"), name="uniq_gitlab_user_per_team"
+            )
+        ]
+
+
+class GitLabWebhookEvent(models.Model):
+    """Durable, idempotent inbox for GitLab webhook deliveries."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    event_uuid = models.CharField(max_length=128, unique=True, null=True, blank=True)
+    event_type = models.CharField(max_length=100, db_index=True)
+    project_id = models.PositiveBigIntegerField(null=True, blank=True, db_index=True)
+    author_id = models.PositiveBigIntegerField(null=True, blank=True, db_index=True)
+    occurred_at = models.DateTimeField(null=True, blank=True)
+    payload = models.JSONField(default=dict)
+    received_at = models.DateTimeField(auto_now_add=True)
+    processed_at = models.DateTimeField(null=True, blank=True)
+    processing_error = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ("-received_at",)
+
+
+class GitLabSyncState(models.Model):
+    """Checkpoint and status for an incremental or reconciliation sync."""
+
+    STATUS_PENDING = "pending"
+    STATUS_RUNNING = "running"
+    STATUS_SUCCESS = "success"
+    STATUS_FAILED = "failed"
+    STATUS_CHOICES = (
+        (STATUS_PENDING, "Pending"),
+        (STATUS_RUNNING, "Running"),
+        (STATUS_SUCCESS, "Success"),
+        (STATUS_FAILED, "Failed"),
+    )
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    resource_type = models.CharField(max_length=64)
+    resource_key = models.CharField(max_length=255)
+    cursor = models.CharField(max_length=255, blank=True)
+    last_synced_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(max_length=16, choices=STATUS_CHOICES, default=STATUS_PENDING)
+    last_error = models.TextField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("resource_type", "resource_key"),
+                name="uniq_gitlab_sync_resource",
+            )
+        ]
