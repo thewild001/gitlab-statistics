@@ -377,3 +377,14 @@ body {
 .gs-filterbar a{color:var(--gs-accent-strong);font-size:11px;font-weight:700}
 .gs-pagination{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:15px 0 2px;color:var(--gs-muted);font-size:10px}
 .gs-pagination a{color:var(--gs-accent-strong);font-weight:750}
+
+.gs-management-form{display:grid;gap:10px}
+.gs-management-form p{display:grid;gap:5px;margin:0;color:var(--gs-muted);font-size:11px}
+.gs-management-form label{color:var(--gs-ink);font-weight:700}
+.gs-management-form input,.gs-management-form select,.gs-management-form textarea{width:100%;min-height:36px;border:1px solid var(--gs-border);border-radius:8px;background:#fff;padding:8px 10px;color:var(--gs-ink);font:inherit;font-size:11px}
+.gs-management-form button,.gs-inline-action button{width:max-content;min-height:34px;border:0;border-radius:8px;background:var(--gs-accent);padding:7px 13px;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.gs-inline-action{display:inline-flex;margin:0 0 8px 12px}
+.gs-inline-action button{min-height:25px;padding:4px 8px;background:#f1f2f6;color:#596579}
+.gs-flash-list{display:grid;gap:8px;margin-bottom:16px}
+.gs-flash{border-radius:8px;padding:10px 13px;background:#e7f6ee;color:#16845d;font-size:11px}
+.gs-flash.error{background:#ffeded;color:#b63d3d}
