@@ -14,6 +14,10 @@ class DepartmentWorkspaceForm(forms.ModelForm):
 
 
 class TeamWorkspaceForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["department"].queryset = Department.objects.filter(is_active=True)
+
     class Meta:
         model = Team
         fields = ("department", "name", "description")
