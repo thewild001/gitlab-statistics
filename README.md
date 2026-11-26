@@ -120,3 +120,8 @@ El menú principal del workspace enlaza a vistas protegidas por autenticación p
 - **Configuración:** indica si las variables de integración están configuradas sin exponer tokens ni secretos.
 
 Las vistas no rellenan con datos de demostración las métricas que aún no están implementadas (por ejemplo, tasa de éxito de pipelines o tendencias históricas). Los estados vacíos explican qué integración o datos faltan.
+
+
+### Filtros y navegación de datos
+
+Las vistas de Usuarios, Proyectos y Actividad admiten búsqueda del lado del servidor y paginación para evitar cargar listados completos en una sola respuesta. Usuarios permite filtrar por estado y buscar por nombre/username; Proyectos busca por nombre o identificador GitLab; Actividad filtra por tipo de evento y por identificadores numéricos de proyecto/autor. Los filtros se conservan al navegar entre páginas.
