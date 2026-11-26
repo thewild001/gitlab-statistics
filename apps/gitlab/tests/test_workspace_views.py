@@ -51,3 +51,73 @@ class WorkspaceRouteTests(SimpleTestCase):
             with self.subTest(route=route_name):
                 response = self.client.post(reverse(route_name, kwargs=kwargs), {})
                 self.assertEqual(response.status_code, 302)
+
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from apps.gitlab.models import (
+    Department, GitLabUserRecord, OrganizationAuditLog, Team, TeamMember,
+)
+
+
+class OrganizationWorkspaceMutationTests(TestCase):
+    def setUp(self):
+        self.staff = get_user_model().objects.create_user(
+            username="workspace-admin", email="admin@example.test",
+            password="test-password", is_staff=True,
+        )
+        self.client.force_login(self.staff)
+
+    def test_department_creation_is_audited(self):
+        response = self.client.post(
+            reverse("gitlab:workspace_create_department"),
+            {"name": "Engineering", "description": "Product engineering"},
+        )
+        self.assertRedirects(response, reverse("gitlab:workspace_assignments"))
+        department = Department.objects.get(name="Engineering")
+        audit = OrganizationAuditLog.objects.get(entity_id=department.pk)
+        self.assertEqual(audit.actor, self.staff)
+        self.assertEqual(audit.action, OrganizationAuditLog.ACTION_CREATE)
+        self.assertEqual(audit.changes["name"], "Engineering")
+
+    def test_team_assignment_and_removal_are_audited(self):
+        department = Department.objects.create(name="Engineering", slug="engineering")
+        team = Team.objects.create(
+            department=department, name="Platform", slug="platform"
+        )
+        gitlab_user = GitLabUserRecord.objects.create(
+            external_id=1234, username="developer", name="Developer"
+        )
+        response = self.client.post(
+            reverse("gitlab:workspace_assign_member"),
+            {"team": str(team.pk), "gitlab_user": str(gitlab_user.pk), "role": "Backend"},
+        )
+        self.assertRedirects(response, reverse("gitlab:workspace_assignments"))
+        assignment = TeamMember.objects.get(team=team, gitlab_user=gitlab_user)
+        self.assertTrue(OrganizationAuditLog.objects.filter(
+            entity_id=assignment.pk, action=OrganizationAuditLog.ACTION_ASSIGN
+        ).exists())
+
+        response = self.client.post(
+            reverse("gitlab:workspace_remove_member", kwargs={"assignment_id": assignment.pk})
+        )
+        self.assertRedirects(response, reverse("gitlab:workspace_assignments"))
+        assignment.refresh_from_db()
+        self.assertFalse(assignment.is_active)
+        self.assertTrue(OrganizationAuditLog.objects.filter(
+            entity_id=assignment.pk, action=OrganizationAuditLog.ACTION_REMOVE
+        ).exists())
+
+    def test_non_staff_cannot_create_department(self):
+        regular_user = get_user_model().objects.create_user(
+            username="regular-user", email="regular@example.test",
+            password="test-password", is_staff=False,
+        )
+        self.client.force_login(regular_user)
+        response = self.client.post(
+            reverse("gitlab:workspace_create_department"),
+            {"name": "Forbidden", "description": ""},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Department.objects.filter(name="Forbidden").exists())
+        self.assertFalse(OrganizationAuditLog.objects.exists())
