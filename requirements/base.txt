@@ -22,6 +22,8 @@ django-location-field
 django-extensions
 django-soft-delete
 django-admin-object-actions
+django-import-export
+django-crum
 
 # Django REST Framework
 djangorestframework>=3.18,<3.19
