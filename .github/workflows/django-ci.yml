@@ -40,7 +40,7 @@ jobs:
           DJANGO_SETTINGS_MODULE: project.settings_dev
         run: python manage.py check
 
-      - name: Django tests
+      - name: Migration consistency\n        env:\n          DJANGO_SETTINGS_MODULE: project.settings_dev\n        run: python manage.py makemigrations --check --dry-run\n\n      - name: Django tests
         env:
           DJANGO_SETTINGS_MODULE: project.settings_dev
         run: python manage.py test --verbosity 2
