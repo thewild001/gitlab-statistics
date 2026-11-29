@@ -48,7 +48,7 @@ jobs:
           if git diff --quiet "$BASE_SHA" "$CURRENT_SHA" -- \
             'apps/' 'project/' 'manage.py' 'requirements.txt' 'requirements/' \
             'Dockerfile' 'docker-compose.yml' 'variables.env.example' \
-            'scripts/' '.github/workflows/django-ci.yml'; then
+            'scripts/' '.github/workflows/'; then
             echo "django_changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "django_changed=true" >> "$GITHUB_OUTPUT"
