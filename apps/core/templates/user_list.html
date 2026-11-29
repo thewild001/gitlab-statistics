@@ -3,6 +3,7 @@
 {% load static i18n settings_value %}
 
 {% block stylesheet %}
+<link rel="stylesheet" href="{% static 'core/css/gitlab-statistics-admin.css' %}"/>
       <!-- DataTables -->
   
     <link href="{% static 'core/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css' %}" rel="stylesheet"/>
@@ -19,8 +20,7 @@
 {% block content %}
 
 
-    <h1 class="text-center"> WELCOME {{ user.get_username }} !!!! </h1>
-    <br/><br/>
+    <header class="content-header gitlab-admin-page"><h1>{% trans "User management" %}</h1><p class="text-muted mb-0">{% trans "Manage access, account status and permissions." %}</p></header>
 
     <section class="content-header">
         <div class="container-fluid">
@@ -37,16 +37,14 @@
           </div>
         </div>
       </section>
-      <section class="content">
+      <section class="content gitlab-admin-page">
           <div class="container-fluid">
               <div class="row">
 
                     
 
-                    <div class="panel panel-default">
-                        <div class="panel-heading">
-                            This is a heading of bootstrap panel
-                        </div>
+                    <div class="panel panel-default gitlab-admin-page">
+                        <div class="panel-heading">{% trans "Registered users" %}</div>
                         <div class="panel-body">
                             
                             {% if perms.user.add %}

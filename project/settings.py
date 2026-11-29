@@ -253,7 +253,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework_datatables.pagination.DatatablesLimitOffsetPagination',
     'PAGE_SIZE': 100,
     #'DEFAULT_SCHEMA_CLASS': 'rest_framework.schemas.openapi.AutoSchema',
-    'DEFAULT_SCHEMA_CLASS': 'rest_framework.schemas.coreapi.AutoSchema',
+    'DEFAULT_SCHEMA_CLASS': 'rest_framework.schemas.openapi.AutoSchema',
     'DEFAULT_FILTER_BACKENDS': ('django_filters.rest_framework.DjangoFilterBackend',
                                 'rest_framework_datatables.filters.DatatablesFilterBackend'),
     'DEFAULT_PARSER_CLASSES': (
@@ -324,6 +324,8 @@ DEFAULT_FROM_EMAIL = EMAIL_FROM or os.getenv('EMAIL_HOST_USER', '')
 GITLAB_URL = os.getenv('GITLAB_URL', 'https://gitlab.prod.uci.cu/')
 # El token NUNCA debe hardcodearse: proveerlo via variable de entorno.
 GITLAB_TOKEN = os.getenv('GITLAB_TOKEN', '')
+# Stable, independent HMAC key for privacy-preserving GitLab author fingerprints.
+GITLAB_AUTHOR_HASH_KEY = os.getenv('GITLAB_AUTHOR_HASH_KEY', '')
 
 
 # ------------------------------------------------------------------

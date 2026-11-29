@@ -1,27 +1,15 @@
-<table class="table caption-top table-hover" id="table-members">
-    <!-- <caption>Members <span class="badge bg-success">{{ project_members|length }}</span></caption> -->
-        <thead class="table-light">
-        <tr>
-            <th scope="col">#</th>
-            <th>Avatar</th>
-            <th>Member</th>
-            <th>Role</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for m in project_members %}
-                <tr>
-                    <th scope="row">{{ forloop.counter }}</th>
-                    <td><img width="80" height="80" src="{{ m.avatar_url }}" alt="{{ m.name }}" title="{{ m.name }}" ></td>
-                    <td><a target="_blank" href="{{ m.web_url }}">{{m.name}}</a></td>
-                    <td>{{ m.role }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
+<div class="gs-table-wrap">
+<table class="table table-hover gs-table" id="table-members">
+  <thead><tr><th scope="col">#</th><th>Avatar</th><th>Miembro</th><th>Rol</th></tr></thead>
+  <tbody>
+    {% for m in project_members %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td><img class="gs-avatar" src="{{ m.avatar_url }}" alt="Avatar de {{ m.name }}" loading="lazy"></td>
+      <td><a class="gs-table-link" target="_blank" rel="noopener noreferrer" href="{{ m.web_url }}">{{ m.name }}</a><div class="gs-table-subtext">@{{ m.username }}</div></td>
+      <td><span class="gs-role">{{ m.role }}</span></td>
+    </tr>
+    {% empty %}<tr><td colspan="4"><div class="gs-empty">No hay miembros disponibles para mostrar.</div></td></tr>{% endfor %}
+  </tbody>
 </table>
-
-
-
-
-
-
+</div>

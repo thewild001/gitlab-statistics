@@ -1,0 +1,124 @@
+{% extends "base/layout_base_mdb.html" %}
+{% load static %}
+{% block filters %}{% endblock filters %}
+{% block sidebar %}{% endblock sidebar %}
+{% block main-layout %}
+<a class="gs-skip-link" href="#main-content">Saltar al contenido principal</a>
+<div class="gs-shell">
+  <aside class="gs-sidebar" aria-label="Navegación principal">
+    <div class="gs-brand"><span class="gs-brand-mark"><i class="fab fa-gitlab"></i></span><span>GitLab<br>Statistics</span></div>
+    <div class="gs-sidebar-label">Workspace</div>
+    <nav class="gs-nav">
+      {% for key,label,url_name,icon in navigation %}
+      <a href="{% url url_name %}" class="{% if active_view == key %}is-active{% endif %}" {% if active_view == key %}aria-current="page"{% endif %}><i class="fas fa-{{ icon }}" aria-hidden="true"></i>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="gs-sidebar-note"><strong>Grupo de trabajo</strong><br>{% if gitlab_group %}{{ gitlab_group.full_path }}{% else %}Grupo pendiente de sincronización{% endif %}</div>
+  </aside>
+  <main class="gs-main" id="main-content">
+    <div class="gs-page-heading"><div><div class="gs-eyebrow">Workspace · GitLab Statistics</div><h1>{{ page_title }}</h1><p>{{ page_description }}</p></div><div class="gs-period"><i class="far fa-calendar-alt"></i> Datos sincronizados</div></div>
+
+    {% if active_view == "users" %}
+      <section class="gs-grid gs-kpis gs-detail-kpis">
+        <article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-users"></i></div><div class="gs-kpi-value">{{ total_users }}</div><div class="gs-kpi-label">Identidades GitLab</div><div class="gs-kpi-foot">Registros locales sincronizados</div></article>
+      </section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-users"></i>Directorio de usuarios</h2><span class="gs-count">{{ total_users }}</span></div><div class="gs-card-body gs-table-wrap">
+      <form method="get" class="gs-filterbar"><input type="search" name="q" value="{{ search }}" placeholder="Buscar por nombre o username" aria-label="Buscar usuarios"><select name="state" aria-label="Filtrar por estado"><option value="">Todos los estados</option>{% for state in user_states %}{% if state %}<option value="{{ state }}" {% if selected_state == state %}selected{% endif %}>{{ state|title }}</option>{% endif %}{% endfor %}</select><button type="submit">Filtrar</button>{% if search or selected_state %}<a href="{% url 'gitlab:workspace_users' %}">Limpiar</a>{% endif %}</form>
+      {% if users %}<table class="gs-table"><thead><tr><th>Usuario</th><th>Username</th><th>Estado GitLab</th><th>Última actividad</th><th>Membresías</th><th>Asignaciones</th></tr></thead><tbody>{% for item in users %}<tr><td><div class="gs-user-cell">{% if item.avatar_url %}<img class="gs-avatar" src="{{ item.avatar_url }}" alt="">{% else %}<span class="gs-avatar gs-avatar-fallback">{{ item.username|slice:":1"|upper }}</span>{% endif %}<strong>{{ item.name|default:item.username }}</strong></div></td><td><code>@{{ item.username }}</code></td><td><span class="gs-status-pill {% if item.state == 'active' %}is-good{% else %}is-muted{% endif %}">{{ item.state|default:"Desconocido" }}</span></td><td>{{ item.last_activity_on|default:"—" }}</td><td>{{ item.membership_count }}</td><td>{{ item.assignment_count }}</td></tr>{% endfor %}</tbody></table>{% if users.has_other_pages %}<nav class="gs-pagination" aria-label="Paginación de usuarios">{% if users.has_previous %}<a href="?q={{ search|urlencode }}&state={{ selected_state|urlencode }}&page={{ users.previous_page_number }}">Anterior</a>{% endif %}<span>Página {{ users.number }} de {{ users.paginator.num_pages }}</span>{% if users.has_next %}<a href="?q={{ search|urlencode }}&state={{ selected_state|urlencode }}&page={{ users.next_page_number }}">Siguiente</a>{% endif %}</nav>{% endif %}{% else %}<div class="gs-empty"><i class="fas fa-user-friends"></i><strong>No hay usuarios sincronizados</strong><br>Ejecuta la sincronización inicial del grupo GitLab para poblar este directorio.</div>{% endif %}
+      </div></section>
+
+    {% elif active_view == "projects" %}
+      <section class="gs-grid gs-kpis gs-detail-kpis"><article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-folder-open"></i></div><div class="gs-kpi-value">{{ total_projects }}</div><div class="gs-kpi-label">Proyectos registrados</div><div class="gs-kpi-foot">Inventario local disponible</div></article></section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-folder-open"></i>Inventario de proyectos</h2><span class="gs-count">{{ total_projects }}</span></div><div class="gs-card-body gs-table-wrap"><form method="get" class="gs-filterbar"><input type="search" name="q" value="{{ search }}" placeholder="Buscar proyecto o ID GitLab" aria-label="Buscar proyectos"><button type="submit">Buscar</button>{% if search %}<a href="{% url 'gitlab:workspace_projects' %}">Limpiar</a>{% endif %}</form>{% if projects %}<table class="gs-table"><thead><tr><th>Proyecto</th><th>ID GitLab</th><th>Acción</th></tr></thead><tbody>{% for item in projects %}<tr><td><strong>{{ item.name }}</strong></td><td><code>{{ item.gitlab_project_id }}</code></td><td><a class="gs-project-action" href="{% url 'gitlab:project_details' id=item.id %}">Ver detalles <i class="fas fa-arrow-right"></i></a></td></tr>{% endfor %}</tbody></table>{% if projects.has_other_pages %}<nav class="gs-pagination" aria-label="Paginación de proyectos">{% if projects.has_previous %}<a href="?q={{ search|urlencode }}&page={{ projects.previous_page_number }}">Anterior</a>{% endif %}<span>Página {{ projects.number }} de {{ projects.paginator.num_pages }}</span>{% if projects.has_next %}<a href="?q={{ search|urlencode }}&page={{ projects.next_page_number }}">Siguiente</a>{% endif %}</nav>{% endif %}{% else %}<div class="gs-empty"><i class="far fa-folder-open"></i><strong>No hay proyectos registrados</strong><br>Los proyectos aparecerán después de sincronizar el grupo configurado.</div>{% endif %}</div></section>
+
+    {% elif active_view == "activity" %}
+      <section class="gs-grid gs-kpis gs-detail-kpis"><article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-bolt"></i></div><div class="gs-kpi-value">{{ total_events }}</div><div class="gs-kpi-label">Webhooks recibidos</div><div class="gs-kpi-foot">Eventos persistidos en la bandeja de entrada</div></article></section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-stream"></i>Eventos recientes</h2><span class="gs-count">Últimos 100</span></div><div class="gs-card-body gs-table-wrap"><form method="get" class="gs-filterbar"><input type="search" name="q" value="{{ search }}" placeholder="Buscar por ID de proyecto o autor" aria-label="Buscar eventos"><select name="event_type" aria-label="Filtrar por tipo de evento"><option value="">Todos los eventos</option>{% for event_type in event_types %}<option value="{{ event_type }}" {% if selected_event_type == event_type %}selected{% endif %}>{{ event_type }}</option>{% endfor %}</select><button type="submit">Filtrar</button>{% if search or selected_event_type %}<a href="{% url 'gitlab:workspace_activity' %}">Limpiar</a>{% endif %}</form>{% if events %}<table class="gs-table"><thead><tr><th>Evento</th><th>Proyecto</th><th>Autor GitLab</th><th>Recibido</th><th>Procesado</th></tr></thead><tbody>{% for item in events %}<tr><td><strong>{{ item.event_type }}</strong></td><td>{{ item.project_id|default:"—" }}</td><td>{{ item.author_id|default:"—" }}</td><td>{{ item.received_at|date:"Y-m-d H:i" }}</td><td>{% if item.processed_at %}<span class="gs-status-pill is-good">Procesado</span>{% else %}<span class="gs-status-pill is-muted">Pendiente</span>{% endif %}</td></tr>{% endfor %}</tbody></table>{% if events.has_other_pages %}<nav class="gs-pagination" aria-label="Paginación de eventos">{% if events.has_previous %}<a href="?q={{ search|urlencode }}&event_type={{ selected_event_type|urlencode }}&page={{ events.previous_page_number }}">Anterior</a>{% endif %}<span>Página {{ events.number }} de {{ events.paginator.num_pages }}</span>{% if events.has_next %}<a href="?q={{ search|urlencode }}&event_type={{ selected_event_type|urlencode }}&page={{ events.next_page_number }}">Siguiente</a>{% endif %}</nav>{% endif %}{% else %}<div class="gs-empty"><i class="fas fa-wave-square"></i><strong>Aún no se han recibido eventos</strong><br>Configura el webhook de GitLab para comenzar a registrar actividad.</div>{% endif %}</div></section>
+
+    {% elif active_view == "assignments" %}
+      {% if messages %}<div class="gs-flash-list">{% for message in messages %}<div class="gs-flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      <section class="gs-grid gs-kpis gs-detail-kpis">
+        <article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-sitemap"></i></div><div class="gs-kpi-value">{{ total_departments }}</div><div class="gs-kpi-label">Departamentos</div></article>
+        <article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-people-group"></i></div><div class="gs-kpi-value">{{ total_teams }}</div><div class="gs-kpi-label">Equipos activos</div></article>
+      </section>
+      {% if request.user.is_staff %}
+      <section class="gs-grid gs-content-grid">
+        <article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-plus-circle"></i>Crear departamento</h2></div><div class="gs-card-body">
+          <form method="post" action="{% url 'gitlab:workspace_create_department' %}" class="gs-management-form">{% csrf_token %}{{ department_form.as_p }}<button type="submit">Crear departamento</button></form>
+        </div></article>
+        <article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-users-cog"></i>Crear equipo</h2></div><div class="gs-card-body">
+          <form method="post" action="{% url 'gitlab:workspace_create_team' %}" class="gs-management-form">{% csrf_token %}{{ team_form.as_p }}<button type="submit">Crear equipo</button></form>
+        </div></article>
+      </section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-user-plus"></i>Asignar usuario a equipo</h2></div><div class="gs-card-body">
+        <form method="post" action="{% url 'gitlab:workspace_assign_member' %}" class="gs-management-form">{% csrf_token %}{{ member_form.as_p }}<button type="submit">Asignar usuario</button></form>
+      </div></section>
+      {% else %}<p class="gs-data-note">La gestión de la estructura organizativa está reservada a usuarios con permisos de staff.</p>{% endif %}
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-project-diagram"></i>Asignar proyecto a equipo</h2></div><div class="gs-card-body"><form method="post" action="{% url 'gitlab:workspace_assign_project' %}" class="gs-management-form">{% csrf_token %}{{ project_assignment_form.as_p }}<button type="submit">Asignar proyecto</button></form></div></section>
+      <section class="gs-grid gs-content-grid">
+        <article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-sitemap"></i>Estructura organizativa</h2></div><div class="gs-card-body">
+          {% for department in departments %}
+            <div class="gs-org-department"><strong>{{ department.name }}</strong><span class="gs-count">{{ department.teams.all|length }} equipos</span></div>
+            {% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_deactivate_department' department.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Desactivar departamento</button></form>{% endif %}
+            {% for team in department.teams.all %}
+              <div class="gs-org-team"><strong>{{ team.name }}</strong><span>{{ team.active_member_count }} miembros activos · Responsable: {{ team.lead.get_username|default:"Sin responsable" }}</span></div>
+              {% for member in team.members.all %}{% if member.is_active %}
+                <div class="gs-compact-row"><strong>{{ member.gitlab_user.name|default:member.gitlab_user.username }}</strong><span>@{{ member.gitlab_user.username }} · {{ member.role|default:"Sin rol definido" }}{% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_remove_member' member.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Quitar</button></form>{% endif %}</span></div>
+              {% endif %}{% empty %}<p class="gs-muted">Sin miembros asignados.</p>{% endfor %}
+              {% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_deactivate_team' team.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Desactivar equipo</button></form>{% endif %}
+            {% empty %}<p class="gs-muted">Sin equipos registrados.</p>{% endfor %}
+          {% empty %}<div class="gs-empty"><i class="fas fa-sitemap"></i><strong>No hay departamentos configurados</strong><br>Los departamentos creados aparecerán aquí.</div>{% endfor %}
+        </div></article>
+        <article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-user-minus"></i>Usuarios sin equipo</h2><span class="gs-count">{{ unassigned_users.count }}</span></div><div class="gs-card-body">
+          {% for item in unassigned_users|slice:":12" %}<div class="gs-compact-row"><strong>{{ item.name|default:item.username }}</strong><span>@{{ item.username }}</span></div>{% empty %}<div class="gs-empty">No hay identidades pendientes de asignación.</div>{% endfor %}
+        </div></article>
+      </section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-project-diagram"></i>Proyectos asignados a equipos</h2><span class="gs-count">{{ project_assignments|length }}</span></div><div class="gs-card-body">{% for assignment in project_assignments %}<div class="gs-compact-row"><strong>{{ assignment.project.name }}</strong><span>{{ assignment.team.department.name }} / {{ assignment.team.name }}{% if request.user.is_staff %}<form method="post" action="{% url 'gitlab:workspace_remove_project_assignment' assignment.id %}" class="gs-inline-action">{% csrf_token %}<button type="submit">Retirar</button></form>{% endif %}</span></div>{% empty %}<p class="gs-muted">Todavía no hay proyectos asignados a equipos.</p>{% endfor %}</div></section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-history"></i>Historial de cambios organizativos</h2><span class="gs-count">Últimos {{ audit_entries|length }}</span></div><div class="gs-card-body">
+        {% for entry in audit_entries %}
+          <div class="gs-compact-row"><strong>{{ entry.get_action_display }} · {{ entry.entity_label }}</strong><span>{{ entry.entity_type }} · {% if entry.actor %}{{ entry.actor.get_username }}{% else %}Usuario eliminado{% endif %} · {{ entry.created_at|date:"d/m/Y H:i" }}</span></div>
+        {% empty %}<p class="gs-muted">Todavía no hay operaciones organizativas registradas.</p>{% endfor %}
+      </div></section>
+
+    {% elif active_view == "alerts" %}
+      <section class="gs-grid gs-kpis gs-detail-kpis"><article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-exclamation-triangle"></i></div><div class="gs-kpi-value">{{ failed_event_count }}</div><div class="gs-kpi-label">Webhooks con error</div></article><article class="gs-card gs-kpi"><div class="gs-kpi-icon"><i class="fas fa-sync-alt"></i></div><div class="gs-kpi-value">{{ failed_sync_count }}</div><div class="gs-kpi-label">Sincronizaciones fallidas</div></article></section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-exclamation-circle"></i>Errores de integración</h2></div><div class="gs-card-body">{% for item in failed_events %}<div class="gs-alert-row"><div><strong>{{ item.event_type }} · Proyecto {{ item.project_id|default:"—" }}</strong><p>{{ item.processing_error|truncatechars:180 }}</p><small>{{ item.received_at|date:"Y-m-d H:i" }}</small></div><span class="gs-status-pill is-bad">Error</span></div>{% empty %}<div class="gs-empty"><i class="fas fa-check-circle"></i><strong>No hay errores de webhook registrados</strong><br>Esta lista se alimenta de fallos reales de procesamiento.</div>{% endfor %}{% for item in failed_syncs %}<div class="gs-alert-row"><div><strong>Sincronización {{ item.resource_type }} · {{ item.resource_key }}</strong><p>{{ item.last_error|truncatechars:180 }}</p><small>{{ item.updated_at|date:"Y-m-d H:i" }}</small></div><span class="gs-status-pill is-bad">Fallida</span></div>{% endfor %}</div></section>
+
+    {% elif active_view == "reports" %}
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-calendar-alt"></i>Período de análisis</h2></div><div class="gs-card-body">
+        <form method="get" class="gs-filterbar"><label>Desde <input type="date" name="since" value="{{ since_date }}" required></label><label>Hasta <input type="date" name="until" value="{{ until_date }}" required></label><button type="submit">Aplicar período</button></form>
+      </div></section>
+      <section class="gs-grid gs-kpis gs-detail-kpis">
+        <article class="gs-card gs-kpi"><div class="gs-kpi-value">{{ team_comparison.total_commit_count }}</div><div class="gs-kpi-label">Commits observados</div><div class="gs-kpi-foot">En el período seleccionado</div></article>
+        <article class="gs-card gs-kpi"><div class="gs-kpi-value">{{ contributor_comparison.contributors|length }}</div><div class="gs-kpi-label">Contribuidores identificados</div><div class="gs-kpi-foot">Con actividad en el período</div></article>
+        <article class="gs-card gs-kpi"><div class="gs-kpi-value">{{ team_comparison.teams|length }}</div><div class="gs-kpi-label">Equipos activos</div><div class="gs-kpi-foot">Con asignaciones vigentes</div></article>
+        <article class="gs-card gs-kpi"><div class="gs-kpi-value">{{ contributor_comparison.unresolved_commit_count }}</div><div class="gs-kpi-label">Commits sin identidad</div><div class="gs-kpi-foot">No atribuidos a una persona</div></article>
+      </section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-chart-line"></i>Evolución de contribuciones</h2></div><div class="gs-card-body gs-table-wrap">
+        <form method="get" class="gs-filterbar"><input type="hidden" name="since" value="{{ since_date }}"><input type="hidden" name="until" value="{{ until_date }}"><label>Granularidad <select name="interval"><option value="week" {% if selected_interval == "week" %}selected{% endif %}>Semanal</option><option value="month" {% if selected_interval == "month" %}selected{% endif %}>Mensual</option></select></label><button type="submit">Actualizar evolución</button></form>
+        {% if contribution_series %}<table class="gs-table"><thead><tr><th>Período</th><th>Commits</th><th>Contribuidores</th><th>Proyectos</th><th>Adiciones</th><th>Eliminaciones</th><th>Sin identidad</th></tr></thead><tbody>{% for item in contribution_series %}<tr><td>{{ item.period|date:"Y-m-d" }}</td><td>{{ item.commit_count }}</td><td>{{ item.contributor_count }}</td><td>{{ item.project_count }}</td><td>{{ item.additions|default:"—" }}</td><td>{{ item.deletions|default:"—" }}</td><td>{{ item.unresolved_commit_count }}</td></tr>{% endfor %}</tbody></table>{% else %}<div class="gs-empty">No hay contribuciones observadas para el período seleccionado.</div>{% endif %}
+      </div></section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-people-group"></i>Comparativa entre equipos</h2></div><div class="gs-card-body gs-table-wrap">
+        {% if team_comparison.teams %}<table class="gs-table"><thead><tr><th>Departamento</th><th>Equipo</th><th>Commits</th><th>Contribuidores activos</th><th>Proyectos</th></tr></thead><tbody>{% for item in team_comparison.teams %}<tr><td>{{ item.department__name }}</td><td><strong>{{ item.name }}</strong></td><td>{{ item.commit_count }}</td><td>{{ item.contributor_count }}</td><td>{{ item.project_count }}</td></tr>{% endfor %}</tbody></table>{% else %}<div class="gs-empty">No hay equipos activos configurados.</div>{% endif %}
+      </div></section>
+      <section class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-user-chart"></i>Comparativa entre contribuidores</h2></div><div class="gs-card-body gs-table-wrap">
+        {% if contributor_comparison.contributors %}<table class="gs-table"><thead><tr><th>Contribuidor</th><th>Username GitLab</th><th>Commits</th><th>Proyectos</th></tr></thead><tbody>{% for item in contributor_comparison.contributors %}<tr><td><strong>{{ item.gitlab_user__name|default:item.gitlab_user__username }}</strong></td><td><code>@{{ item.gitlab_user__username }}</code></td><td>{{ item.commit_count }}</td><td>{{ item.project_count }}</td></tr>{% endfor %}</tbody></table>{% else %}<div class="gs-empty"><strong>Aún no hay contribuidores identificados con actividad en este período</strong><br>La ingesta puede contener commits cuyos autores todavía no se han vinculado a identidades GitLab.</div>{% endif %}
+      </div></section>
+      <p class="gs-data-note">Los commits sin identidad se contabilizan aparte. Las comparativas de equipos usan asignaciones activas de identidades a equipos; una asignación de proyecto no determina la autoría. Estas métricas describen actividad observada, no productividad individual. Las estadísticas de additions/deletions todavía no están disponibles.</p>
+    {% elif active_view == "settings" %}
+      <section class="gs-grid gs-content-grid"><article class="gs-card"><div class="gs-card-heading"><h2><i class="fab fa-gitlab"></i>Integración GitLab</h2></div><div class="gs-card-body">
+        <div class="gs-setting-row"><span>URL de instancia</span><strong>{% if gitlab_url_configured %}Configurada{% else %}Pendiente{% endif %}</strong></div>
+        <div class="gs-setting-row"><span>Token de acceso</span><strong>{% if gitlab_token_configured %}Configurado · oculto{% else %}Pendiente{% endif %}</strong></div>
+        <div class="gs-setting-row"><span>Grupo principal</span><strong>{% if group_configured %}Configurado{% else %}Pendiente{% endif %}</strong></div>
+        <div class="gs-setting-row"><span>Secreto de webhook</span><strong>{% if webhook_configured %}Configurado · oculto{% else %}Pendiente{% endif %}</strong></div>
+      </div></article><article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-sync-alt"></i>Sincronización</h2></div><div class="gs-card-body">
+        <div class="gs-setting-row"><span>Frecuencia de reconciliación</span><strong>{{ sync_interval }} s</strong></div>
+        <div class="gs-setting-row"><span>Último estado</span><strong>{% if latest_sync %}{{ latest_sync.get_status_display }}{% else %}Sin ejecuciones{% endif %}</strong></div>
+        <div class="gs-setting-row"><span>Última sincronización</span><strong>{% if latest_sync.last_synced_at %}{{ latest_sync.last_synced_at|date:"Y-m-d H:i" }}{% else %}—{% endif %}</strong></div>
+      </div></article></section>
+      <p class="gs-data-note">Los secretos nunca se muestran en esta pantalla. Los parámetros se gestionan mediante variables de entorno y configuración de despliegue.</p>
+    {% endif %}
+    <div class="gs-footer">GitLab Statistics · Datos de la aplicación · {% now "Y-m-d H:i" %}</div>
+  </main>
+</div>
+{% endblock main-layout %}

@@ -1,44 +1,21 @@
-<table class="table caption-top table-hover" id="table-productivity">
-    <!-- <caption>Productivity <span class="badge bg-success"> last 30th days</span></caption> -->
-        <thead class="table-light">
-        <tr>
-            <th scope="col">#</th>
-            <th>Avatar</th>
-            <th>Member</th>
-            <th>Commits</th>
-
-
-                {% for d in dates %}
-                    <th> {{ d }}</th>
-                {% endfor %}
-            </tr>
-        </thead>
-        <tbody>
-            {% for key, user in productivity.items %}
-
-                    <tr>
-                        <th scope="row">{{ forloop.counter }}</th>
-                        <td><img width="80" height="80" src="{{ user.avatar_url }}" alt="{{ obj.name }}" title="{{ user.name }}" ></td>
-                        <td><a target="_blank" href="{{ user.web_url }}">{{ user.name}}</a></td>
-                        <td>{{ user.total }}</td>
-                        {% for d in dates %}
-
-                            {% if user.dates and d in user.dates %}
-
-                                    <td>
-                                        <span class="badge bg-success">
-
-                                            {{ user.dates.d | default:'WORK'  }}
-
-                                        </span>
-                                    </td>
-
-                            {% else %}
-                                <td><span class="badge bg-black"> NOT WORK </span> </td>
-                            {% endif %}
-                        {% endfor %}
-                    </tr>
-
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="gs-table-wrap">
+<table class="table table-hover gs-table gs-productivity-table" id="table-productivity">
+  <thead><tr><th scope="col">#</th><th>Avatar</th><th>Miembro</th><th>Commits</th>
+    {% for d in dates %}<th>{{ d }}</th>{% endfor %}
+  </tr></thead>
+  <tbody>
+    {% for key, user in productivity.items %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td><img class="gs-avatar" src="{{ user.avatar_url }}" alt="Avatar de {{ user.name }}" loading="lazy"></td>
+      <td><a class="gs-table-link" target="_blank" rel="noopener noreferrer" href="{{ user.web_url }}">{{ user.name }}</a><div class="gs-table-subtext">@{{ user.username }}</div></td>
+      <td><strong>{{ user.total|default:"0" }}</strong></td>
+      {% for d in dates %}
+        {% if user.dates and d in user.dates %}<td><span class="gs-activity-cell is-active">{{ user.dates.d|default:"•" }}</span></td>
+        {% else %}<td><span class="gs-activity-cell" aria-label="Sin commits registrados">—</span></td>{% endif %}
+      {% endfor %}
+    </tr>
+    {% empty %}<tr><td colspan="{{ dates|length|add:4 }}"><div class="gs-empty">No hay actividad disponible para el período consultado.</div></td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

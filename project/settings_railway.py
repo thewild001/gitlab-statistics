@@ -1,4 +1,5 @@
 from .settings import *
+from .settings import _env_bool, _env_list
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -13,7 +14,6 @@ CSRF_TRUSTED_ORIGINS = _env_list('CSRF_TRUSTED_ORIGINS', 'https://gitlab-tools.u
 MIDDLEWARE = ['django.middleware.cache.UpdateCacheMiddleware'] + MIDDLEWARE + ['django.middleware.cache.FetchFromCacheMiddleware']
 
 
-
 DATABASES = {
      'default': dj_database_url.config(
         # Feel free to alter this value to suit your needs.
@@ -21,7 +21,6 @@ DATABASES = {
         conn_max_age=600
     )
 }
-
 
 
 # Django-Redis CACHE
@@ -49,6 +48,3 @@ USER_AGENTS_CACHE = 'default'
 
 SIMPLE_JWT['ACCESS_TOKEN_LIFETIME'] = timedelta(days=2)
 SIMPLE_JWT['REFRESH_TOKEN_LIFETIME'] = timedelta(days=5)
-
-
-

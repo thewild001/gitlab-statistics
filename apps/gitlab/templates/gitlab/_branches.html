@@ -1,34 +1,19 @@
-<table class="table caption-top table-hover" id="table-branch">
-    <!-- <caption>Branches <span class="badge bg-success">{{ project_branches|length }}</span></caption> -->
-        <thead class="table-light">
-            <tr>
-                <th scope="col">#</th>
-                <th>Branch</th>
-                <th>Protected</th>
-                <th>Merged</th>
-                <th>Can push</th>
-                <th>Developers can push</th>
-                <th>Developers can merge</th>
-                <th>Committer email</th>
-                <th>Committed date</th>
-                <th>Commit short id</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for b in project_branches %}
-                <tr>
-                    <th scope="row">{{ forloop.counter }}</th>
-                    <td><a target="_blank" href="{{ b.web_url }}">{{b.name}}</a></td>
-                    <td>{{ b.protected }}</td>
-                    <td>{{ b.merged }}</td>
-                    <td>{{ b.can_push }}</td>
-                    <td>{{ b.developers_can_push }}</td>
-                    <td>{{ b.developers_can_merge }}</td>
-                    <td title="{{ b.committer_name }}">{{ b.committer_email }}</td>
-                    <td>{{ b.committed_date }}</td>
-                    <td title="{{ b.message }}">{{ b.commit_short_id }}</td>
-
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="gs-table-wrap">
+<table class="table table-hover gs-table" id="table-branch">
+  <thead><tr><th scope="col">#</th><th>Rama</th><th>Protegida</th><th>Fusionada</th><th>Puede publicar</th><th>Commiter</th><th>Fecha del commit</th><th>Commit</th></tr></thead>
+  <tbody>
+    {% for b in project_branches %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td><a class="gs-table-link" target="_blank" rel="noopener noreferrer" href="{{ b.web_url }}">{{ b.name }}</a></td>
+      <td><span class="gs-state {% if b.protected %}is-positive{% endif %}">{{ b.protected|yesno:"Sí,No" }}</span></td>
+      <td>{{ b.merged|yesno:"Sí,No" }}</td>
+      <td>{{ b.can_push|yesno:"Sí,No" }}</td>
+      <td title="{{ b.committer_name }}">{{ b.committer_name|default:"—" }}</td>
+      <td>{{ b.committed_date|default:"—" }}</td>
+      <td title="{{ b.message }}"><code>{{ b.commit_short_id|default:"—" }}</code></td>
+    </tr>
+    {% empty %}<tr><td colspan="8"><div class="gs-empty">No hay ramas disponibles para mostrar.</div></td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
