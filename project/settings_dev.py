@@ -1,4 +1,5 @@
 from .settings import *
+from .settings import _env_bool
 import os
 
 SENTRY_ENVIRONMENT = 'development'
