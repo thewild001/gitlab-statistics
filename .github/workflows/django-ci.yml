@@ -13,17 +13,17 @@ permissions:
   contents: read
 
 jobs:
-  check-changes:
+  detect-changes:
     runs-on: ubuntu-latest
     outputs:
-      django_changed: ${{ steps.changes.outputs.django_changed }}
+      application_changed: ${{ steps.changes.outputs.application_changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Detect Django and runtime changes
+      - name: Detect application and runtime changes
         id: changes
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -41,7 +41,7 @@ jobs:
 
           if [ -z "$BASE_SHA" ]; then
             echo "No valid base commit found; running checks defensively."
-            echo "django_changed=true" >> "$GITHUB_OUTPUT"
+            echo "application_changed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -49,14 +49,14 @@ jobs:
             'apps/' 'project/' 'manage.py' 'requirements.txt' 'requirements/' \
             'Dockerfile' 'docker-compose.yml' 'variables.env.example' \
             'scripts/' '.github/workflows/'; then
-            echo "django_changed=false" >> "$GITHUB_OUTPUT"
+            echo "application_changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "django_changed=true" >> "$GITHUB_OUTPUT"
+            echo "application_changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-  checks:
-    needs: check-changes
-    if: needs.check-changes.outputs.django_changed == 'true'
+  application-checks:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.application_changed == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
