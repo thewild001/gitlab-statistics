@@ -1,42 +1,102 @@
-version: '3.2'
-
-
-networks:
-  django_backend_network:
-    external:
-      name: server_network
-
 services:
-
-  django-backend:
-    hostname: django-backend
-    build:
-      context: .
-      dockerfile: Dockerfile
-    working_dir: /usr/src/app
-    ports:
-      - 8010:8000
-       
-    # command: sh -c "python manage.py makemigrations &&
-    #                 python manage.py migrate &&
-    #                 python manage.py collectstatic --noinput &&
-    #                 python manage.py runserver 0.0.0.0:8000" 
-
-    # command: sh -c "python manage.py makemigrations &&
-    #                 python manage.py migrate &&
-    #                 python manage.py collectstatic --noinput &&
-    #                 daphne -b 0.0.0.0 -p 8000 project.asgi:application" 
-        
-    command: sh -c "python manage.py makemigrations &&
-                    python manage.py migrate &&
-                    python manage.py compilemessages &&
-                    python manage.py collectstatic --noinput &&
-                    python manage.py loaddata provinces &&
-                    python -m gunicorn project.asgi:application  -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --preload" 
-
-    networks:
-        - django_backend_network
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
     env_file:
-      - .env
+      - variables.env
     volumes:
-      - .:/usr/src/app
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
+    env_file:
+      - variables.env
+    environment:
+      DJANGO_SETTINGS_MODULE: project.settings_prod
+      RUN_MIGRATIONS: "1"
+      RUN_COLLECTSTATIC: "1"
+    command: ["sh", "-c", "true"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - static_data:/usr/src/app/staticfiles
+
+  web:
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
+    restart: unless-stopped
+    env_file:
+      - variables.env
+    environment:
+      DJANGO_SETTINGS_MODULE: project.settings_prod
+      RUN_MIGRATIONS: "0"
+      RUN_COLLECTSTATIC: "0"
+    ports:
+      - "${WEB_PORT:-8010}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - static_data:/usr/src/app/staticfiles
+      - media_data:/usr/src/app/upload
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  worker:
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
+    restart: unless-stopped
+    env_file:
+      - variables.env
+    environment:
+      DJANGO_SETTINGS_MODULE: project.settings_prod
+      RUN_MIGRATIONS: "0"
+      RUN_COLLECTSTATIC: "0"
+    command: ["celery", "-A", "project.celery:app", "worker", "--loglevel=INFO"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - media_data:/usr/src/app/upload
+
+  beat:
+    image: ${GITLAB_STATISTICS_IMAGE:-ghcr.io/thewild001/gitlab-statistics:latest}
+    restart: unless-stopped
+    env_file:
+      - variables.env
+    environment:
+      DJANGO_SETTINGS_MODULE: project.settings_prod
+      RUN_MIGRATIONS: "0"
+      RUN_COLLECTSTATIC: "0"
+    command: ["celery", "-A", "project.celery:app", "beat", "--loglevel=INFO"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_data:
+  media_data:

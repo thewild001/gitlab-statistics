@@ -1,54 +1,15 @@
-<br/><br/><br/>
-        <div class="container-fluid">
-            <!--Section: Projects list-->
-              <section class="mb-4">
-                <div class="card">
-                    <div class="card-header text-center py-3">
-                        <h5 class="mb-0 text-center">
-                        <strong>Miembros</strong>
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        
-                        {% include "gitlab/_members.html" with project_members=project_members %}
-
-                    </div>
-                </div>
-
-                <br/>
-                <br/>
-
-                <div class="card">
-                    <div class="card-header text-center py-3">
-                        <h5 class="mb-0 text-center">
-                        <strong>Ramas</strong>
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        
-                        {% include "gitlab/_branches.html" with project_branches=project_branches %}
-
-                    </div>
-                </div>
-
-                <br/>
-                <br/>
-
-                <div class="card">
-                    <div class="card-header text-center py-3">
-                        <h5 class="mb-0 text-center">
-                        <strong>Productividad</strong>
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        
-                        {% include "gitlab/_productivity.html" with productivity=productivity %}
-
-                    </div>
-                </div>
-
-              </section>
-        <!--Section: Projects list-->
-        </div>
-
-    <br/><br/>
+<section class="gs-card gs-detail-card" id="project-members" aria-labelledby="members-heading">
+  <div class="gs-card-heading"><h2 id="members-heading"><i class="fas fa-users" aria-hidden="true"></i>Miembros del proyecto</h2><span class="gs-count">{{ project_members|length }}</span></div>
+  <div class="gs-card-body">{% include "gitlab/_members.html" with project_members=project_members %}</div>
+</section>
+<section class="gs-card gs-detail-card" id="project-branches" aria-labelledby="branches-heading">
+  <div class="gs-card-heading"><h2 id="branches-heading"><i class="fas fa-code-branch" aria-hidden="true"></i>Ramas</h2><span class="gs-count">{{ project_branches|length }}</span></div>
+  <div class="gs-card-body">{% include "gitlab/_branches.html" with project_branches=project_branches %}</div>
+</section>
+<section class="gs-card gs-detail-card" id="project-activity" aria-labelledby="activity-heading">
+  <div class="gs-card-heading"><h2 id="activity-heading"><i class="fas fa-chart-line" aria-hidden="true"></i>Actividad de commits</h2><span class="gs-count">Período seleccionado</span></div>
+  <div class="gs-card-body">
+    <p class="gs-data-note">Esta tabla representa commits identificados por la consulta actual; no debe interpretarse por sí sola como una medida de productividad o valor individual.</p>
+    {% include "gitlab/_productivity.html" with productivity=productivity dates=dates %}
+  </div>
+</section>

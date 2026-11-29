@@ -6,7 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <meta http-equiv="x-ua-compatible" content="ie=edge" />
-  <title>Material Design for Bootstrap</title>
+  <title>{% block title %}GitLab Statistics{% endblock title %}</title>
 
     <!-- MDB STYLES start-->
 
@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{% static 'core/mdb/css/mdb-6.2.0.min.css' %}"/>
     <!-- Custom styles -->
     <link rel="stylesheet" href="{% static 'core/mdb/css/admin.css' %}"/>
+    <link rel="stylesheet" href="{% static 'core/css/gitlab-statistics-dashboard.css' %}"/>
     <!-- MDB STYLES end-->
     <style>
 
@@ -99,6 +100,7 @@
               <path class="tanuki-shape chin" d="m7.707 20.677 2.56 1.935 1.555 1.176a1.051 1.051 0 0 0 1.268 0l1.555-1.176 2.56-1.935-4.743-3.584-4.755 3.584Z" fill="#FCA326"></path>
               <path class="tanuki-shape left-cheek" d="M5.01 11.461a11.43 11.43 0 0 0-4.56-2.05L.416 9.5a6.297 6.297 0 0 0 2.09 7.278l.012.01.03.022 5.16 3.867 4.745-3.584-7.444-5.632Z" fill="#FC6D26"></path>
             </svg>
+            <span>GitLab Statistics<span class="brand-caption">Team intelligence</span></span>
         </a>
         {% if user.is_superuser %}
 			<a href="{% url 'admin:index' %}" style="float: left; margin-left: 10px; color: black;">

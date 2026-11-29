@@ -1,20 +1,18 @@
-#!/bin/bash
+#!/bin/sh
+set -eu
 
-set -o errexit
+export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-project.settings_prod}"
 
-export DJANGO_SETTINGS_MODULE=project.settings_railway
+if [ "${RUN_MIGRATIONS:-1}" = "1" ]; then
+    python manage.py migrate --noinput
+fi
 
-pip install --no-cache-dir -r requirements/dev.txt
+if [ "${RUN_COLLECTSTATIC:-1}" = "1" ]; then
+    python manage.py collectstatic --noinput
+fi
 
-python manage.py collectstatic --no-input
+if [ "$#" -gt 0 ]; then
+    exec "$@"
+fi
 
-python manage.py flush --noinput
-
-python manage.py migrate
-
-python manage.py loaddata users
-python manage.py loaddata gitlab_project
-                    
-
-# Iniciar Daphne
-daphne -b 0.0.0.0 project.asgi:application
+exec daphne -b 0.0.0.0 -p "${PORT:-8000}" project.asgi:application

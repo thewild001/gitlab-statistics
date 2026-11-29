@@ -15,7 +15,7 @@ class GitlabProjectModel(BaseModel):
     """
 
     history = AuditlogHistoryField()
-    gitlab_project_id = models.CharField(max_length=10)
+    gitlab_project_id = models.CharField(max_length=20)
 
 
     def __str__(self):

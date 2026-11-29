@@ -1,11 +1,10 @@
 -r base.txt
+
+# Development and quality tooling
+coverage>=7.6,<8
+pytest>=8.3,<10
+pytest-django>=4.10,<5
+ruff>=0.14,<1
 django-debug-toolbar
-pylint==2.12.2
-pycodestyle==2.8.0
-pydocstyle==6.1.1
-coverage
-pandas
-sphinx==4.4.0
-recommonmark==0.7.1
-drf-yasg2
-drf-yasg2[validation]
+Sphinx>=8,<10
+recommonmark

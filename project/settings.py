@@ -324,6 +324,8 @@ DEFAULT_FROM_EMAIL = EMAIL_FROM or os.getenv('EMAIL_HOST_USER', '')
 GITLAB_URL = os.getenv('GITLAB_URL', 'https://gitlab.prod.uci.cu/')
 # El token NUNCA debe hardcodearse: proveerlo via variable de entorno.
 GITLAB_TOKEN = os.getenv('GITLAB_TOKEN', '')
+# Stable, independent HMAC key for privacy-preserving GitLab author fingerprints.
+GITLAB_AUTHOR_HASH_KEY = os.getenv('GITLAB_AUTHOR_HASH_KEY', '')
 
 
 # ------------------------------------------------------------------

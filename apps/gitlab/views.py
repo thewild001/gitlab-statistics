@@ -2,30 +2,32 @@ import datetime
 import gitlab
 import json
 import collections
+import logging
+
+logger = logging.getLogger(__name__)
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.urls import path, include, reverse
 
-from apps.gitlab.models import GitlabProjectModel
-import logging
-
-logger = logging.getLogger(__name__)
+from apps.gitlab.models import GitLabGroupRecord, GitLabSyncState, GitLabUserRecord, GitLabWebhookEvent, GitlabProjectModel
 
 
 @login_required
 def index(request):
-    user = request.user
-    logger.info('**********************gitlab/index.html******************************************')
-    logger.info(user)
-
-    projects = GitlabProjectModel.objects.all()
-    logger.info(projects)
-
-    context = {'user': user, 'projects': projects}
-
-    return render(request, 'gitlab/index.html', context)
+    projects = GitlabProjectModel.objects.all().order_by("name")
+    latest_sync = GitLabSyncState.objects.order_by("-updated_at").first()
+    context = {
+        "user": request.user,
+        "projects": projects,
+        "total_users": GitLabUserRecord.objects.count(),
+        "total_events": GitLabWebhookEvent.objects.count(),
+        "gitlab_group": GitLabGroupRecord.objects.order_by("full_path").first(),
+        "latest_sync": latest_sync,
+        "failed_events": GitLabWebhookEvent.objects.exclude(processing_error="").count(),
+    }
+    return render(request, "gitlab/index.html", context)
 
 @login_required
 def project_details(request, id):
