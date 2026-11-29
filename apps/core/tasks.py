@@ -7,6 +7,9 @@ from os import path
 
 from django.conf import settings
 from django.core.management import call_command
+import logging
+
+logger = logging.getLogger(__name__)
 
 @app.task(bind=True)
 def create_sqlite_backup(self):
@@ -31,7 +34,7 @@ def execute_command(cmd=None):
 
     if isinstance(cmd, str):
         returned_value = subprocess.call(cmd, shell=True)  # returns the exit code in unix
-        #print('returned value:', returned_value)
+        #logger.info('returned value:', returned_value)
 
 
 @app.task(bind=True)

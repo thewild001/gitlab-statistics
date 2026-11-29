@@ -124,7 +124,11 @@ urlpatterns += i18n_patterns(
 
 
 
-# Active toolbar if DEBUG is TRUE
+# Active toolbar if DEBUG is TRUE (y esta instalado: es dependencia de dev)
 if settings.DEBUG:
-    import debug_toolbar
-    urlpatterns = [path('__debug__/', include(debug_toolbar.urls)), ] + urlpatterns
+    try:
+        import debug_toolbar
+    except ImportError:
+        pass
+    else:
+        urlpatterns = [path('__debug__/', include(debug_toolbar.urls)), ] + urlpatterns

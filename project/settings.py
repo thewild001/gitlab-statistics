@@ -11,9 +11,23 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 """
 
 import os
+import logging
+import logging.config
 import dj_database_url
 from datetime import timedelta
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
+
+LOGGING_LEVEL = os.getenv('LOG_LEVEL', 'INFO').upper()
+
+
+def _env_bool(name, default='False'):
+    return os.getenv(name, default).strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def _env_list(name, default=''):
+    raw = os.getenv(name, default)
+    return [item.strip() for item in raw.split(',') if item.strip()]
 
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
@@ -26,21 +40,37 @@ ENV_FILE_PATH = os.path.join(BASE_DIR, 'variables.env')
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'p)nuo5jcpu@e+!zvexzg9#dji5*4m@r=_h(r7xilnx=kqrecr6'
+# La clave se provee SIEMPRE via variable de entorno (ver .env.example).
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    # Solo util para desarrollo local; en produccion DEBE definirse DJANGO_SECRET_KEY.
+    'dev-insecure-change-me-please-000000000000000000000000000000',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = _env_bool('DJANGO_DEBUG', 'False')
 
 
-ALLOWED_HOSTS = ['*']
+if DEBUG:
+    ALLOWED_HOSTS = ['*']
+else:
+    ALLOWED_HOSTS = _env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
+    if not ALLOWED_HOSTS:
+        raise ImproperlyConfigured('ALLOWED_HOSTS debe definirse cuando DEBUG=False')
+
 INTERNAL_IPS = ['127.0.0.1', ]
+
+CSRF_TRUSTED_ORIGINS = _env_list('CSRF_TRUSTED_ORIGINS')
 
 AUTH_USER_MODEL = "user.User"
 LOGIN_URL = "user:login"
 LOGIN_REDIRECT_URL = "gitlab:gitlab_index"
 LOGOUT_REDIRECT_URL = LOGIN_URL
 
-CORS_ORIGIN_ALLOW_ALL = True
+# CORS: lista blanca via env; solo permitir todo en desarrollo.
+CORS_ORIGIN_ALLOW_ALL = DEBUG
+CORS_ALLOWED_ORIGINS = _env_list('CORS_ALLOWED_ORIGINS')
+CORS_ALLOW_CREDENTIALS = True
 
 # Application definition
 
@@ -116,7 +146,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 GUARDIAN_RAISE_403 = True
 GUARDIAN_AUTO_PREFETCH = False
-GUARDIAN_MONKEY_PATCH = False
+GUARDIAN_MONKEY_PATCH_USER = False  # renombrado en django-guardian >= 2.4
 
 ROOT_URLCONF = 'project.urls'
 
@@ -145,10 +175,14 @@ ASGI_APPLICATION = 'project.wsgi.application'
 # https://docs.djangoproject.com/en/3.0/ref/settings/#databases
 
 DATABASES = {
-     'default': dj_database_url.config(
-        # Feel free to alter this value to suit your needs.
-        default='postgresql://postgres:ffKIEEYqk7tqbfdWTWtr@containers-us-west-17.railway.app:6424/railway',
-        conn_max_age=600
+    'default': dj_database_url.config(
+        # Definir DATABASE_URL en el entorno (ver .env.example).
+        # Fallback solo para desarrollo local con Postgres en localhost.
+        default=os.getenv(
+            'DATABASE_URL',
+            'postgres://postgres:postgres@localhost:5432/django-base-db',
+        ),
+        conn_max_age=int(os.getenv('CONN_MAX_AGE', '600')),
     )
 }
 
@@ -178,8 +212,8 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'es'
 TIME_ZONE = 'America/Havana'
 USE_I18N = True
-USE_L10N = True
-USE_TZ = False
+# USE_L10N eliminado: en Django >= 4.0 la localizacion esta siempre activada.
+USE_TZ = True
 
 
 LANGUAGES = [
@@ -275,16 +309,100 @@ SIMPLE_JWT = {
 
 
 # EMAIL SETTINGS
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND = os.getenv(
+    'EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
 
-EMAIL_FROM = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
-EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
-EMAIL_PORT = os.getenv('EMAIL_PORT', '587')
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'miguelmedinaramirez.87@gmail.com')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'uciwildadmin*++')
-EMAIL_USE_TLS = True
-DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM', 'miguelmedinaramirez.87@gmail.com')
+EMAIL_FROM = os.getenv('EMAIL_FROM', '')
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = _env_bool('EMAIL_USE_TLS', 'True')
+DEFAULT_FROM_EMAIL = EMAIL_FROM or os.getenv('EMAIL_HOST_USER', '')
 
 
-GITLAB_TOKEN='glpat-WMf3x1Q_azKJu9f5hxg9'
+GITLAB_URL = os.getenv('GITLAB_URL', 'https://gitlab.prod.uci.cu/')
+# El token NUNCA debe hardcodearse: proveerlo via variable de entorno.
+GITLAB_TOKEN = os.getenv('GITLAB_TOKEN', '')
+
+
+# ------------------------------------------------------------------
+# Seguridad HTTP (activas solo cuando DEBUG=False / en produccion)
+# ------------------------------------------------------------------
+if not DEBUG:
+    SECURE_SSL_REDIRECT = _env_bool('SECURE_SSL_REDIRECT', 'True')
+    SECURE_HSTS_SECONDS = int(os.getenv('SECURE_HSTS_SECONDS', '31536000'))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_BROWSER_XSS_FILTER = True
+    X_FRAME_OPTIONS = 'DENY'
+else:
+    SECURE_SSL_REDIRECT = False
+
+
+# ------------------------------------------------------------------
+# Logging estructurado (reemplaza el uso de print() en el codigo)
+# ------------------------------------------------------------------
+LOG_DIR = os.path.join(BASE_DIR, 'logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '[{asctime}] {levelname} {name} {process:d} {message}',
+            'style': '{',
+        },
+        'simple': {
+            'format': '{levelname} {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'simple',
+        },
+        'file': {
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': os.path.join(LOG_DIR, 'app.log'),
+            'maxBytes': 5 * 1024 * 1024,  # 5 MB
+            'backupCount': 5,
+            'formatter': 'verbose',
+        },
+    },
+    'root': {
+        'handlers': ['console', 'file'],
+        'level': LOGGING_LEVEL,
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console', 'file'],
+            'level': LOGGING_LEVEL,
+            'propagate': False,
+        },
+        'django.request': {
+            'handlers': ['console', 'file'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+        'apps': {
+            'handlers': ['console', 'file'],
+            'level': LOGGING_LEVEL,
+            'propagate': False,
+        },
+    },
+}
+
+
+logger = logging.getLogger(__name__)
+
+if not DEBUG and not os.environ.get('DJANGO_SECRET_KEY'):
+    logger.warning(
+        'DJANGO_SECRET_KEY no definida: se usa una clave insegura de desarrollo.'
+    )
 GITLAB_URL='https://gitlab.prod.uci.cu/'

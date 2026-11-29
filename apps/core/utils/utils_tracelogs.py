@@ -3,6 +3,9 @@ from django.conf import settings
 from django_user_agents.utils import get_user_agent
 
 from apps.core.models.mdl_trace_log import TraceLog
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 
@@ -26,7 +29,7 @@ class TraceLogHelper():
 
         http_referer = self.get_http_referer()
 
-        # print(http_referer)
+        # logger.info(http_referer)
         
         tracelog_obj = None
         if self.request.user.is_authenticated:

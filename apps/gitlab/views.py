@@ -9,16 +9,19 @@ from django.shortcuts import render
 from django.urls import path, include, reverse
 
 from apps.gitlab.models import GitlabProjectModel
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 @login_required
 def index(request):
     user = request.user
-    print('**********************gitlab/index.html******************************************')
-    print(user)
+    logger.info('**********************gitlab/index.html******************************************')
+    logger.info(user)
 
     projects = GitlabProjectModel.objects.all()
-    print(projects)
+    logger.info(projects)
 
     context = {'user': user, 'projects': projects}
 
@@ -29,7 +32,7 @@ def project_details(request, id):
 
     obj = GitlabProjectModel.objects.get(id=id)
 
-    gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN, ssl_verify=False)
+    gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN)
 
     # Configurar el proyecto y el rango de fechas para el reporte de productividad
     project_id = obj.gitlab_project_id
@@ -123,7 +126,7 @@ def project_details(request, id):
             productivity[username]['total'] = user_commits
 
 
-    print(productivity)
+    logger.info(productivity)
 
     projects = GitlabProjectModel.objects.all()
 
@@ -173,7 +176,7 @@ def project_details_by_filter(request):
 
         obj = GitlabProjectModel.objects.get(id=proj_id)
 
-        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN, ssl_verify=False)
+        gl = gitlab.Gitlab(settings.GITLAB_URL, private_token=settings.GITLAB_TOKEN)
 
         # Configurar el proyecto y el rango de fechas para el reporte de productividad
         project_id = obj.gitlab_project_id
@@ -280,7 +283,7 @@ def project_details_by_filter(request):
 
                 productivity[username]['total'] = user_commits
 
-        print(productivity)
+        logger.info(productivity)
 
         projects = GitlabProjectModel.objects.all()
 

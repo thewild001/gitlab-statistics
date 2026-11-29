@@ -22,6 +22,9 @@ from apps.core.models import TraceLog
 from apps.core.base.report import ScoresReport
 
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def download_scores_report(request):
@@ -38,8 +41,8 @@ def download_scores_report(request):
 # @login_required
 # def index(request):
 #     user = request.user
-#     print('****************************************************************')
-#     print(user)
+#     logger.info('****************************************************************')
+#     logger.info(user)
 #     context = {'user': user}
 #     # return render(request, 'user_list.html', context)
 #     return render(request, 'gitlab/index.html', context)
@@ -141,7 +144,7 @@ class TraceLogTemplateView(TemplateView):
 
             } for d in users]
 
-        print(users_access)
+        logger.info(users_access)
 
 
         tracelog_data = {
@@ -166,9 +169,9 @@ class TraceLogTemplateView(TemplateView):
         context['device_values'] = SafeString(json.dumps(device_values))
         context['users_access'] = SafeString(json.dumps(users_access))
 
-        print('****context***')
-        print(context)
-        print('*******')
+        logger.info('****context***')
+        logger.info(context)
+        logger.info('*******')
 
 
         return context

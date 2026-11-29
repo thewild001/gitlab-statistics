@@ -21,6 +21,9 @@ from django.dispatch import receiver
 from minio import Minio
 from minio.helpers import is_valid_bucket_name
 from minio.error import (InvalidBucketError, BucketAlreadyOwnedByYou, ResponseError, NoSuchBucket, BucketNotEmpty, InvalidArgumentError)
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 
@@ -57,11 +60,11 @@ class MinioStorageHandler():
                 self.client.make_bucket(bucket_name, location="us-east-1")
 
         except InvalidBucketError as err:
-            print(err)
+            logger.info(err)
             pass
 
         except BucketAlreadyOwnedByYou as err:
-            print(err)
+            logger.info(err)
             pass
 
 
@@ -75,7 +78,7 @@ class MinioStorageHandler():
             buckets = self.client.list_buckets()
 
         except ResponseError as err:
-            print(err)
+            logger.info(err)
             pass
 
         return buckets
@@ -95,11 +98,11 @@ class MinioStorageHandler():
 
 
         except NoSuchBucket as err:
-            print(err)
+            logger.info(err)
             pass
 
         except ResponseError as err:
-            print(err)
+            logger.info(err)
             pass
 
         return result
@@ -118,11 +121,11 @@ class MinioStorageHandler():
                 result = self._get_objects_data(objects)
 
         except NoSuchBucket as err:
-            print(err)
+            logger.info(err)
             pass
 
         except ResponseError as err:
-            print(err)
+            logger.info(err)
             pass
 
         return result
@@ -199,11 +202,11 @@ class MinioStorageHandler():
                 self.client.fput_object(bucket_name, object_name, file_path)
 
         except NoSuchBucket as err:
-            print(err)
+            logger.info(err)
             pass 
 
         except ResponseError as err:
-            print(err)
+            logger.info(err)
             pass
             
 
@@ -219,15 +222,15 @@ class MinioStorageHandler():
                 self.client.remove_bucket(bucket_name)
 
         except NoSuchBucket as err:
-            print(err)
+            logger.info(err)
             pass
 
         except BucketNotEmpty as err:
-            print(err)
+            logger.info(err)
             pass
 
         except ResponseError as err:
-            print(err)
+            logger.info(err)
             pass
 
 
@@ -250,7 +253,7 @@ class MinioStorageHandler():
                     subprocess.call(cmd, shell=True)
 
             except PermissionError as err:
-                print(err)
+                logger.info(err)
                 
     
     def file_storage(self, extension):
@@ -404,14 +407,14 @@ def minio_storage_path(instance, filename):
 
 
 """ def minio_listen_request_finished(sender, **kwargs):
-    print("Request finished !!!")
+    logger.info("Request finished !!!")
 
 request_finished.connect(minio_listen_request_finished, dispatch_uid="minio_listen_request_finished_id")
 
 
 def minio_listen_request_started(sender, **kwargs):
-    print('\n')
-    print("Request is started !!!")
+    logger.info('\n')
+    logger.info("Request is started !!!")
     
 request_started.connect(minio_listen_request_started, dispatch_uid="minio_listen_request_started_id")
  """
@@ -425,7 +428,7 @@ def get_setting(name, default=_NoValue):
     result = getattr(settings, name, default)
 
     if result is _NoValue:
-        print(f"Attr {name} : {_NoValue}")
+        logger.info(f"Attr {name} : {_NoValue}")
         raise ImproperlyConfigured
     else:
         return result       
@@ -449,7 +452,7 @@ def minio_client():
         return client
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -494,7 +497,7 @@ def minio_download_object(request, bucket_name=None, object_name=None):
         return response
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -516,7 +519,7 @@ def minio_create_bucket(request, bucket_name=None):
         return JsonResponse({'msg': msg}, safe=False)
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -539,7 +542,7 @@ def minio_list_buckets(request):
         return JsonResponse(response_data, safe=False)
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -566,7 +569,7 @@ def minio_list_all_objects(request):
         return JsonResponse(response_data, safe=False)
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -670,7 +673,7 @@ def minio_remove_object(request, bucket_name=None, object_name=None):
         
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         # force remove via filesystem
         minio_force_remove_object(bucket_name, object_name)
         msg = 'The selected item has been removed successfull.'
@@ -697,7 +700,7 @@ def minio_list_objects_by_bucket(request, bucket_name=None):
         return JsonResponse(response_data, safe=False)
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -720,7 +723,7 @@ def minio_delete_bucket(request, bucket_name=None):
         return JsonResponse({'msg': msg}, safe=False)
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 
@@ -746,7 +749,7 @@ def minio_bucket_policy(request, bucket_name=None):
         return JsonResponse({'msg': msg}, safe=False)
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         pass
 
 #messages.debug(request, '%s SQL statements were executed.' % count)
@@ -772,7 +775,7 @@ def remove_object_json(request, bucket_name=None, object_name=None):
        
 
     except ResponseError as err:
-        print(err)
+        logger.info(err)
         # force remove via filesystem
         minio_force_remove_object(bucket_name, object_name)
         return JsonResponse({'result': err}, safe=False)

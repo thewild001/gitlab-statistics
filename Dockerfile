@@ -1,5 +1,5 @@
 # pull official base image
-FROM python:3.11-rc-slim-buster
+FROM python:3.12-slim-bookworm
 
 LABEL django.author="Miguel" django.email="miguelmedinaramirez.87@gmail.com"
 
@@ -27,7 +27,7 @@ WORKDIR ${APP_PATH}
 COPY . .
 
 # Instala las dependencias de la aplicación
-RUN python -m pip install --upgrade pip && python -m pip install --no-cache-dir -r requirements/dev.txt
+RUN python -m pip install --upgrade pip && python -m pip install --no-cache-dir -r requirements/production.txt
 
 # Define la variable de ambiente para el proyecto Django
 ENV DJANGO_SETTINGS_MODULE=project.settings_prod
