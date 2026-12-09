@@ -16,7 +16,7 @@ RUN set -eux; \
     BASE_URL="https://github.com/tailwindlabs/tailwindcss/releases/download/v${TAILWIND_VERSION}"; \
     curl --fail --location --silent --show-error "${BASE_URL}/sha256sums.txt" -o /tmp/tailwind-sha256sums.txt; \
     curl --fail --location --silent --show-error "${BASE_URL}/${TAILWIND_BINARY}" -o /tmp/tailwindcss; \
-    EXPECTED_SHA="$(awk -v binary="${TAILWIND_BINARY}" '$2 == binary { print $1 }' /tmp/tailwind-sha256sums.txt)"; \
+    EXPECTED_SHA="$(awk -v binary="${TAILWIND_BINARY}" 'index($0, binary) { for (i = 1; i <= NF; i++) { token = $i; gsub(/^[^[:xdigit:]]+|[^[:xdigit:]]+$/, "", token); if (length(token) == 64 && token ~ /^[[:xdigit:]]+$/) { print token; exit } } }' /tmp/tailwind-sha256sums.txt)"; \
     test -n "${EXPECTED_SHA}"; \
     printf '%s  %s\n' "${EXPECTED_SHA}" /tmp/tailwindcss | sha256sum --check --status; \
     chmod +x /tmp/tailwindcss; \
