@@ -30,7 +30,7 @@ else
   curl --fail --location --silent --show-error "${BASE_URL}/sha256sums.txt" -o "${TMP_DIR}/sha256sums.txt"
   curl --fail --location --silent --show-error "${BASE_URL}/${BINARY}" -o "${TMP_DIR}/${BINARY}"
 
-  EXPECTED_SHA="$(awk -v binary="${BINARY}" '$2 == binary { print $1 }' "${TMP_DIR}/sha256sums.txt")"
+  EXPECTED_SHA="$(awk -v binary="${BINARY}" 'index($0, binary) { for (i = 1; i <= NF; i++) { token = $i; gsub(/^[^[:xdigit:]]+|[^[:xdigit:]]+$/, "", token); if (length(token) == 64 && token ~ /^[[:xdigit:]]+$/) { print token; exit } } }' "${TMP_DIR}/sha256sums.txt")"
   if [[ -z "${EXPECTED_SHA}" ]]; then
     echo "No SHA-256 entry found for ${BINARY} in Tailwind v${TAILWIND_VERSION} release." >&2
     exit 1
