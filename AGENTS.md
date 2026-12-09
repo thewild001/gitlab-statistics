@@ -2,8 +2,17 @@
 
 ## Frontend standards
 - Follow `docs/frontend/DESIGN_SYSTEM.md` for every UI change.
-- Use `modern-web-guidance` before changing HTML, CSS or client-side JavaScript: search a focused 2–5 word capability query, retrieve the matching guide, apply its browser fallbacks, and document the applied guide IDs in the change summary.
-- Use `ui-ux-pro-max` for visual work: generate a design system first, then supplement with UX/accessibility and stack guidance. Keep the existing GitLab Statistics brand tokens unless a deliberate brand change is approved.
+- Before changing HTML, CSS or client-side JavaScript, use `modern-web-guidance` first. Search one focused 2–5 word English query per capability, then retrieve only matching guide IDs:
+  - `npx -y modern-web-guidance@latest search "responsive data table" --skill-version 2026_11_10-47b4c80e`
+  - `npx -y modern-web-guidance@latest retrieve "<guide-id>"`
+  - Split concerns such as forms, accessibility, responsive layout and tables into separate searches. Never invent guide IDs or quotes.
+- For visual work, use `ui-ux-pro-max` in this order:
+  1. Generate and persist the project design system: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS engineering analytics dashboard" --design-system -p "GitLab Statistics" --persist --output-dir .`
+  2. Retrieve focused UX guidance: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "responsive dashboard accessibility" --domain ux`
+  3. Retrieve stack guidance: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "responsive forms tables layout" --stack html-tailwind`
+  4. Check `design-system/gitlab-statistics/MASTER.md` and any page override before changing a screen.
+- If either skill CLI or its data/scripts are unavailable, do not fabricate search results or claim the skill ran. Report the packaging/network blocker and apply only the rules actually available in `SKILL.md`.
+- Keep the existing GitLab Statistics brand tokens unless a deliberate brand change is approved.
 - Tailwind CSS v4 is the utility framework. Do not add Bootstrap, MDB, CDN runtime CSS, or ad-hoc utility frameworks to product views.
 - Keep Django templates and server-rendered forms. Do not introduce a SPA or duplicate application state for visual reasons.
 - Shared page structure belongs in `apps/core/templates/base/layout_base_tailwind.html`; Tailwind source belongs in `frontend/tailwind.css`; generated static output and legacy component styles belong in `apps/core/static/core/css/`.
