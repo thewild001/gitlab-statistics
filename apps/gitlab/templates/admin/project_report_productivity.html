@@ -1,88 +1,27 @@
-{% extends "admin/base_site.html" %}
+{% extends "base/layout_base_tailwind.html" %}
 {% load static i18n settings_value %}
 
 
 {#{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}#}
 
-{% block branding %}
-<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('GITLAB PROJECT INFORMATION') }}</a></h1>
-{% endblock %}
+{% block title %}{{ project.name }} · Informe de actividad | GitLab Statistics{% endblock %}
 
-{% block nav-global %} {{ project.name }} {% endblock %}
+{% block filters %}{% endblock filters %}
 
 
-{% block title %}{{ project.name }} · Activity report | GitLab Statistics{% endblock %}
-
-
-{% block breadcrumbs %}
-
-    <div class="breadcrumbs">
-      <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
-      &rsaquo;
-      <a href="/admin/gitlab">Gitlab</a>
-      &rsaquo;
-      <a href="/admin/gitlab/productivitymodel">Productivities</a>
-      &rsaquo;
-      <label>{{ project.name }}</label>
-    </div>
-
- {% endblock %}
-
-{% block bodyclass %}bg-light{% endblock %}
-
-{% block extrastyle %}
-     <link href="{% static '/core/bootstrap/css/bootstrap-v5.1.3.min.css' %}" rel="stylesheet" type="text/css"/>
-
+{% block extra_css %}
      <link rel="stylesheet" href="{% static 'core/css/gitlab-statistics-admin.css' %}"/>
 
-{#    <!-- Font Awesome Icons -->#}
-{#<link rel="stylesheet" href="{% static 'core/plugins/fontawesome-free/css/all.min.css' %}"/>#}
-{#<link href="{% static '/assets/global/plugins/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css"/>#}
-{##}
-{#<link href="{% static '/assets/global/plugins/simple-line-icons/simple-line-icons.min.css' %}" rel="stylesheet" type="text/css"/>#}
-{#    <!-- Bootstrap 4 CSS -->#}
-{#<link href="{% static '/assets/global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>#}
-
-    <!-- Compiled and minified CSS -->
-{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">#}
-
-
-
 
 
 {% endblock %}
 
-{% block bodyheader %}
-    <div class="bg-white container">
-
-      <div class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · {% trans "Project report" %}</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">{% trans "Observed contribution activity for the selected reporting period." %}</p></div>
-{% endblock %}
-
-{% block bodyfooter %}
-
-
-
-{#    <script src="{% static 'core/js/jquery-3.6.0.slim.min.js' %}"></script>#}
-{#    <script src="{% static 'core/bootstrap/js/popper-v2.10.2.min.js' %}"></script>#}
-{#    <script src="{% static 'core/bootstrap/js/bootstrap-v5.1.3.min.js' %}"></script>#}
-
-{#    <!-- Bootstrap 4 -->#}
-{#	<script src="{% static 'core/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>#}
-
-    <script src="{% static 'core/bootstrap/js/bootstrap-v5.1.3.bundle.min.js' %}"></script>
-
-     <!-- Compiled and minified JavaScript -->
-{#    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>#}
-
-
-
-
-{% endblock %}
-
-
-
-{% block content %}
-<main class="gitlab-report">
+{% block main-layout %}
+<a class="gs-skip-link" href="#main-content">Saltar al contenido principal</a>
+<div class="gs-shell">
+  {% include "gitlab/_sidebar.html" with active_view="reports" %}
+  <main class="gs-main" id="main-content">
+<div class="gitlab-report">
 
 
 <style>
@@ -96,19 +35,19 @@
 </style>
 
 
-<div class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · {% trans "Activity report" %}</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">{% trans "Observed commit activity during the selected reporting period." %}</p></div>
+<div class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · Informe de actividad</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">Actividad de commits observada durante el período seleccionado.</p></div>
 
-<div class="gitlab-report__notice" role="note">{% trans "Commit activity is an observable signal, not a standalone measure of individual productivity." %}</div>
+<div class="gitlab-report__notice" role="note">La actividad de commits es una señal observable, no una medida independiente de la productividad individual.</div>
 
 <br/>
 
-    <table class="table caption-top table-hover">
-    <caption>Productivity of {{ project.name }} <span class="badge bg-success"> from {{ start_date | date }} to {{ end_date | date }}</span></caption>
-        <thead class="table-light">
+    <table class="gs-report-table w-full text-left text-sm">
+    <caption>Actividad de {{ project.name }} <span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800"> from {{ start_date | date }} to {{ end_date | date }}</span></caption>
+        <thead class="bg-slate-50 text-slate-600">
         <tr>
             <th scope="col">#</th>
             <th>Avatar</th>
-            <th>Member</th>
+            <th>Miembro</th>
             <th>Commits</th>
 
 
@@ -123,23 +62,23 @@
                     <tr>
                         <th scope="row">{{ forloop.counter }}</th>
                         <td><img width="80" height="80" src="{{ user.avatar_url }}" alt="{{ obj.name }}" title="{{ user.name }}" ></td>
-                        <td><a target="_blank" href="{{ user.web_url }}">{{ user.name}}</a></td>
+                        <td><a target="_blank" rel="noopener noreferrer" href="{{ user.web_url }}" aria-label="Abrir perfil GitLab de {{ user.name }}">{{ user.name}}</a></td>
                         <td>{{ user.total }}</td>
                         {% for d in dates %}
 
                             {% if user.dates and d in user.dates %}
 
                                     <td>
-                                        <span class="badge bg-success">
+                                        <span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800">
 
-                                            {{ user.dates.d | default:'WORK' }}
+                                            {{ user.dates.d | default:'Actividad registrada' }}
 
 
                                         </span>
                                     </td>
 
                             {% else %}
-                                <td><span class="badge bg-black"> NOT WORK </span> </td>
+                                <td><span class="inline-flex rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700"> Sin actividad registrada </span> </td>
                             {% endif %}
 
                         {% endfor %}
@@ -150,7 +89,8 @@
     </table>
 
 
-</main>
-
-{% endblock %}
+</div>
+  </main>
+</div>
+{% endblock main-layout %}
 

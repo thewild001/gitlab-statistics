@@ -1,0 +1,16 @@
+{% with current_view=active_view|default:"dashboard" %}
+<aside class="gs-sidebar" aria-label="Navegación principal">
+  <div class="gs-sidebar-label">Espacio de trabajo</div>
+  <nav class="gs-nav">
+    <a href="{% url 'gitlab:gitlab_index' %}" class="{% if current_view == 'dashboard' %}is-active{% endif %}" {% if current_view == 'dashboard' %}aria-current="page"{% endif %}><i class="fas fa-th-large" aria-hidden="true"></i>Dashboard</a>
+    <a href="{% url 'gitlab:workspace_users' %}" class="{% if current_view == 'users' %}is-active{% endif %}" {% if current_view == 'users' %}aria-current="page"{% endif %}><i class="fas fa-users" aria-hidden="true"></i>Usuarios</a>
+    <a href="{% url 'gitlab:workspace_projects' %}" class="{% if current_view == 'projects' %}is-active{% endif %}" {% if current_view == 'projects' %}aria-current="page"{% endif %}><i class="fas fa-folder-open" aria-hidden="true"></i>Proyectos</a>
+    <a href="{% url 'gitlab:workspace_activity' %}" class="{% if current_view == 'activity' %}is-active{% endif %}" {% if current_view == 'activity' %}aria-current="page"{% endif %}><i class="fas fa-chart-line" aria-hidden="true"></i>Actividad</a>
+    <a href="{% url 'gitlab:workspace_assignments' %}" class="{% if current_view == 'assignments' %}is-active{% endif %}" {% if current_view == 'assignments' %}aria-current="page"{% endif %}><i class="fas fa-tasks" aria-hidden="true"></i>Asignaciones</a>
+    <a href="{% url 'gitlab:workspace_alerts' %}" class="{% if current_view == 'alerts' %}is-active{% endif %}" {% if current_view == 'alerts' %}aria-current="page"{% endif %}><i class="fas fa-bell" aria-hidden="true"></i>Alertas</a>
+    <a href="{% url 'gitlab:workspace_reports' %}" class="{% if current_view == 'reports' %}is-active{% endif %}" {% if current_view == 'reports' %}aria-current="page"{% endif %}><i class="fas fa-chart-bar" aria-hidden="true"></i>Informes</a>
+    <a href="{% url 'gitlab:workspace_settings' %}" class="{% if current_view == 'settings' %}is-active{% endif %}" {% if current_view == 'settings' %}aria-current="page"{% endif %}><i class="fas fa-cog" aria-hidden="true"></i>Configuración</a>
+    {% if user.is_superuser %}<a href="{% url 'admin:index' %}"><i class="fas fa-shield-alt" aria-hidden="true"></i>Administración</a>{% endif %}
+  </nav>
+</aside>
+{% endwith %}

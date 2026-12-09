@@ -1,20 +1,11 @@
-{% extends "base/layout_base_mdb.html" %}
+{% extends "base/layout_base_tailwind.html" %}
 {% load static %}
 {% block filters %}{% endblock filters %}
 {% block sidebar %}{% endblock sidebar %}
 {% block main-layout %}
 <a class="gs-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div class="gs-shell">
-  <aside class="gs-sidebar" aria-label="Navegación principal">
-    <div class="gs-brand"><span class="gs-brand-mark"><i class="fab fa-gitlab"></i></span><span>GitLab<br>Statistics</span></div>
-    <div class="gs-sidebar-label">Workspace</div>
-    <nav class="gs-nav">
-      {% for key,label,url_name,icon in navigation %}
-      <a href="{% url url_name %}" class="{% if active_view == key %}is-active{% endif %}" {% if active_view == key %}aria-current="page"{% endif %}><i class="fas fa-{{ icon }}" aria-hidden="true"></i>{{ label }}</a>
-      {% endfor %}
-    </nav>
-    <div class="gs-sidebar-note"><strong>Grupo de trabajo</strong><br>{% if gitlab_group %}{{ gitlab_group.full_path }}{% else %}Grupo pendiente de sincronización{% endif %}</div>
-  </aside>
+  {% include "gitlab/_sidebar.html" with active_view=active_view %}
   <main class="gs-main" id="main-content">
     <div class="gs-page-heading"><div><div class="gs-eyebrow">Workspace · GitLab Statistics</div><h1>{{ page_title }}</h1><p>{{ page_description }}</p></div><div class="gs-period"><i class="far fa-calendar-alt"></i> Datos sincronizados</div></div>
 
@@ -108,7 +99,7 @@
     {% elif active_view == "settings" %}
       <section class="gs-grid gs-content-grid"><article class="gs-card"><div class="gs-card-heading"><h2><i class="fab fa-gitlab"></i>Integración GitLab</h2></div><div class="gs-card-body">
         <div class="gs-setting-row"><span>URL de instancia</span><strong>{% if gitlab_url_configured %}Configurada{% else %}Pendiente{% endif %}</strong></div>
-        <div class="gs-setting-row"><span>Token de acceso</span><strong>{% if gitlab_token_configured %}Configurado · oculto{% else %}Pendiente{% endif %}</strong></div>
+        <div class="gs-setting-row"><span>Credencial de acceso a GitLab</span><strong>{% if gitlab_token_configured %}Configurado · oculto{% else %}Pendiente{% endif %}</strong></div>
         <div class="gs-setting-row"><span>Grupo principal</span><strong>{% if group_configured %}Configurado{% else %}Pendiente{% endif %}</strong></div>
         <div class="gs-setting-row"><span>Secreto de webhook</span><strong>{% if webhook_configured %}Configurado · oculto{% else %}Pendiente{% endif %}</strong></div>
       </div></article><article class="gs-card"><div class="gs-card-heading"><h2><i class="fas fa-sync-alt"></i>Sincronización</h2></div><div class="gs-card-body">

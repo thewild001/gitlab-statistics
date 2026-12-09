@@ -139,3 +139,6 @@ logs/*
 django_cache/
 tmp_cache/
 .static_cache/
+
+# Generated Tailwind CSS bundle (built locally or in the Docker assets stage)
+apps/core/static/core/css/tailwind.min.css

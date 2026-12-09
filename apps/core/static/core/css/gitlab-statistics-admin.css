@@ -267,3 +267,60 @@ body.page-md {
   .page-content-wrapper .page-content { padding: 15px; }
   .content-header.gitlab-admin-page { padding: 1rem; }
 }
+
+
+/* Tailwind-based report tables */
+.gitlab-report {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: var(--gs-ink);
+}
+.gs-report-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--gs-border);
+  border-radius: 12px;
+  background: var(--gs-surface);
+  color: var(--gs-ink);
+}
+.gs-report-table caption {
+  padding: 0 0 .85rem;
+  color: var(--gs-ink);
+  font-weight: 700;
+  text-align: left;
+}
+.gs-report-table thead th {
+  padding: .8rem .9rem;
+  border-bottom: 1px solid var(--gs-border);
+  background: #F8F9FB;
+  color: #526074;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gs-report-table tbody td,
+.gs-report-table tbody th {
+  padding: .75rem .9rem;
+  border-bottom: 1px solid #EEF0F4;
+  vertical-align: middle;
+}
+.gs-report-table tbody tr:last-child td,
+.gs-report-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.gs-report-table tbody tr:hover {
+  background: #FFFAF2;
+}
+.gs-report-table img {
+  max-width: 48px;
+  height: auto;
+  border-radius: 9999px;
+}
+@media (max-width: 640px) {
+  .gitlab-report { padding: 1rem; }
+  .gs-report-table { display: block; max-width: 100%; overflow-x: auto; }
+}

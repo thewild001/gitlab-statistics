@@ -1,0 +1,60 @@
+@import "tailwindcss" source(none);
+
+@source "../apps/core/templates";
+@source "../apps/gitlab/templates";
+
+@theme {
+  --font-sans: Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-gs-accent: #E49828;
+  --color-gs-accent-strong: #A85E00;
+  --color-gs-accent-soft: #FFF3DF;
+  --color-gs-canvas: #F1F2F6;
+  --color-gs-ink: #263247;
+  --color-gs-muted: #526074;
+  --color-gs-border: #E7E9EF;
+  --color-gs-success: #159B69;
+  --color-gs-warning: #C98218;
+  --color-gs-danger: #D94B4B;
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    background: #F1F2F6;
+    color: #263247;
+    font-family: Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #E49828;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #FFE4BA;
+    color: #263247;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

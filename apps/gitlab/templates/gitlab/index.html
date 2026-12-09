@@ -1,4 +1,4 @@
-{% extends "base/layout_base_mdb.html" %}
+{% extends "base/layout_base_tailwind.html" %}
 
 {% block filters %}{% endblock filters %}
 {% block sidebar %}{% endblock sidebar %}
@@ -6,24 +6,7 @@
 {% block main-layout %}
 <a class="gs-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div class="gs-shell">
-  <aside class="gs-sidebar" aria-label="Navegación principal">
-    <div class="gs-sidebar-label">Workspace</div>
-    <nav class="gs-nav">
-      <a class="is-active" href="{% url 'gitlab:gitlab_index' %}" aria-current="page"><i class="fas fa-th-large" aria-hidden="true"></i>Dashboard</a>
-      <a href="{% url 'gitlab:workspace_users' %}"><i class="fas fa-users" aria-hidden="true"></i>Usuarios</a>
-      <a href="{% url 'gitlab:workspace_projects' %}"><i class="fas fa-folder-open" aria-hidden="true"></i>Proyectos</a>
-      <a href="{% url 'gitlab:workspace_activity' %}"><i class="fas fa-chart-line" aria-hidden="true"></i>Actividad</a>
-      <a href="{% url 'gitlab:workspace_assignments' %}"><i class="fas fa-tasks" aria-hidden="true"></i>Asignaciones</a>
-      <a href="{% url 'gitlab:workspace_alerts' %}"><i class="fas fa-bell" aria-hidden="true"></i>Alertas</a>
-      <a href="{% url 'gitlab:workspace_reports' %}"><i class="fas fa-chart-bar" aria-hidden="true"></i>Informes</a>
-      <a href="{% url 'gitlab:workspace_settings' %}"><i class="fas fa-cog" aria-hidden="true"></i>Configuración</a>
-      {% if user.is_superuser %}<a href="{% url 'admin:index' %}"><i class="fas fa-shield-alt" aria-hidden="true"></i>Administración</a>{% endif %}
-    </nav>
-    <div class="gs-sidebar-note">
-      <strong>Seguimiento del grupo</strong><br>
-      Vista inicial del espacio de trabajo. Los indicadores se habilitarán a medida que se instrumente la sincronización con GitLab.
-    </div>
-  </aside>
+  {% include "gitlab/_sidebar.html" with active_view="dashboard" %}
 
   <main class="gs-main" id="main-content">
     <div class="gs-page-heading">
@@ -36,7 +19,7 @@
     </div>
 
     <section class="gs-grid gs-kpis" aria-label="Indicadores principales">
-      <article class="gs-card gs-kpi">
+      <article class="gs-card gs-kpi gs-kpi-primary">
         <div class="gs-kpi-top"><span class="gs-kpi-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span></div>
         <div class="gs-kpi-value">{{ projects|length }}</div>
         <div class="gs-kpi-label">Proyectos registrados</div>
@@ -118,19 +101,16 @@
         <a class="gs-card gs-module gs-module-link" href="{% url 'gitlab:workspace_users' %}">
           <span class="gs-module-icon"><i class="fas fa-user-friends" aria-hidden="true"></i></span>
           <h3>Usuarios y equipos</h3>
-          <p>Miembros, roles, responsables y asignaciones organizativas.</p>
           <span class="gs-status">Directorio disponible</span>
         </a>
         <a class="gs-card gs-module gs-module-link" href="{% url 'gitlab:workspace_activity' %}">
           <span class="gs-module-icon"><i class="fas fa-chart-area" aria-hidden="true"></i></span>
           <h3>Actividad y flujo de trabajo</h3>
-          <p>Eventos webhook recibidos y trazabilidad de procesamiento.</p>
           <span class="gs-status">Bandeja de eventos disponible</span>
         </a>
         <a class="gs-card gs-module gs-module-link" href="{% url 'gitlab:workspace_alerts' %}">
           <span class="gs-module-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
           <h3>Monitoreo y alertas</h3>
-          <p>Errores de webhooks y sincronizaciones fallidas.</p>
           <span class="gs-status">Monitoreo de integración disponible</span>
         </a>
       </div>
