@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "product": "GitLab Statistics",
+  "features": [
+    {
+      "id": "engineering-workspace",
+      "name": "Engineering workspace",
+      "flows": [
+        {
+          "id": "dashboard",
+          "name": "Executive dashboard",
+          "steps": [
+            {
+              "name": "Overview",
+              "route": "/index/",
+              "screen": "apps/gitlab/templates/gitlab/index.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "KPI cards",
+                "Project list",
+                "Integration status"
+              ],
+              "data": [
+                "apps/gitlab/views.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "users",
+          "name": "GitLab user directory",
+          "steps": [
+            {
+              "name": "Users",
+              "route": "/workspace/users/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Search and state filters",
+                "Users table",
+                "Pagination"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "projects",
+          "name": "Project inventory",
+          "steps": [
+            {
+              "name": "Projects",
+              "route": "/workspace/projects/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Project search",
+                "Project table",
+                "Pagination"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "activity",
+          "name": "Webhook activity",
+          "steps": [
+            {
+              "name": "Activity",
+              "route": "/workspace/activity/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Event filters",
+                "Event table",
+                "Pagination"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "assignments",
+          "name": "Organization assignments",
+          "steps": [
+            {
+              "name": "Assignments",
+              "route": "/workspace/assignments/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Department and team cards",
+                "Assignment forms"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/workspace_forms.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alerts",
+          "name": "Integration alerts",
+          "steps": [
+            {
+              "name": "Alerts",
+              "route": "/workspace/alerts/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Alert list"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reports",
+          "name": "Analytics reports",
+          "steps": [
+            {
+              "name": "Reports",
+              "route": "/workspace/reports/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Team and contributor comparisons",
+                "Timeline charts"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/services/contribution_analytics.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "name": "Workspace settings",
+          "steps": [
+            {
+              "name": "Settings",
+              "route": "/workspace/settings/",
+              "screen": "apps/gitlab/templates/gitlab/workspace/page.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Sidebar",
+                "Integration settings"
+              ],
+              "data": [
+                "apps/gitlab/workspace_views.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "project-detail",
+          "name": "Project detail",
+          "steps": [
+            {
+              "name": "Project",
+              "route": "/project_details/<uuid:id>/",
+              "screen": "apps/gitlab/templates/gitlab/project_details.html",
+              "components": [
+                "Shared Tailwind shell",
+                "Project sidebar",
+                "Summary KPIs",
+                "Members table",
+                "Branches table",
+                "Activity table"
+              ],
+              "data": [
+                "apps/gitlab/views.py",
+                "apps/gitlab/models.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "project-reports",
+          "name": "Administrative project reports",
+          "steps": [
+            {
+              "name": "Project report",
+              "route": "/admin/gitlab/gitlabprojectmodel/<id>/reports/",
+              "screen": "apps/gitlab/templates/admin/project_report.html",
+              "components": [
+                "Django admin shell",
+                "Tailwind report tables"
+              ],
+              "data": [
+                "apps/gitlab/admin/adm_gitlab_project.py"
+              ]
+            },
+            {
+              "name": "Activity report",
+              "route": "/admin/gitlab/productivitymodel/<id>/reports/",
+              "screen": "apps/gitlab/templates/admin/project_report_productivity.html",
+              "components": [
+                "Django admin shell",
+                "Tailwind report table"
+              ],
+              "data": [
+                "apps/gitlab/admin/adm_gitlab_project.py"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

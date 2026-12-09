@@ -9,6 +9,7 @@
 - Ejecutar `DJANGO_SETTINGS_MODULE=project.settings_dev python manage.py check`.
 - Aplicar migraciones: `python manage.py migrate`.
 - Crear usuario administrador: `python manage.py createsuperuser`.
+- Compilar los estilos de la interfaz: `bash scripts/build-tailwind.sh` (Tailwind CSS v4.3.5 standalone; descarga el binario oficial y verifica SHA-256).
 - Iniciar: `python manage.py runserver`.
 
 
@@ -33,11 +34,13 @@ La interfaz de GitLab Statistics utiliza una identidad visual inspirada en la ap
 
 - **Color principal:** ámbar/dorado (`#E49828`), reservado para acciones y elementos destacados.
 - **Superficies:** blanco (`#FFFFFF`) sobre un fondo gris azulado claro (`#F1F2F6`).
-- **Texto:** grafito (`#263247`) y gris secundario (`#718096`).
+- **Texto:** grafito (`#263247`) y gris secundario (`#526074`).
 - **Componentes:** tarjetas con bordes discretos, radios moderados y sombras suaves.
 - **Responsive:** navegación adaptable a pantallas pequeñas, con preferencia por movimiento reducido y enlace para saltar al contenido principal.
 
-La hoja de estilos de esta identidad se encuentra en `apps/core/static/core/css/gitlab-statistics-dashboard.css`. El dashboard distingue los datos disponibles de las métricas que aún requieren sincronización; no presenta valores ficticios como métricas reales.
+La interfaz de producto utiliza **Tailwind CSS v4.3.5** compilado a un archivo estático local, sin CDN runtime ni Node.js en la imagen final. El punto de entrada está en `frontend/tailwind.css`; la compilación local se realiza con `bash scripts/build-tailwind.sh` y Docker la ejecuta en una etapa multi-stage.
+
+La estructura común de las vistas está en `apps/core/templates/base/layout_base_tailwind.html`. Los tokens de marca y las reglas de composición se documentan en `docs/frontend/DESIGN_SYSTEM.md`; las pautas para agentes están en `AGENTS.md`. `gitlab-statistics-dashboard.css` conserva los estilos específicos de los componentes Django existentes mientras se completa la migración a utilidades Tailwind. El dashboard distingue los datos disponibles de las métricas que aún requieren sincronización; no presenta valores ficticios como métricas reales.
 ### Vistas de detalle de proyectos
 
 Las vistas de detalle mantienen el mismo lenguaje visual del dashboard y presentan:

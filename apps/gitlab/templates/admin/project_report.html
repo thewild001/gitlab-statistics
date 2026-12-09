@@ -1,62 +1,26 @@
-{% extends "admin/base_site.html" %}
+{% extends "base/layout_base_tailwind.html" %}
 {% load static i18n settings_value %}
 
 
 {#{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}#}
 
-{% block branding %}
-<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('GITLAB PROJECT INFORMATION') }}</a></h1>
-{% endblock %}
+{% block title %}{{ project.name }} · Informe del proyecto | GitLab Statistics{% endblock %}
 
-{% block nav-global %} {{ project.name }} {% endblock %}
+{% block filters %}{% endblock filters %}
 
 
-{% block title %}Django with Bootstrap | Admin site{% endblock %}
-
-
-{% block breadcrumbs %}
-
-    <div class="breadcrumbs">
-      <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
-      &rsaquo;
-      <a href="/admin/gitlab">Gitlab</a>
-      &rsaquo;
-      <a href="/admin/gitlab/gitlabprojectmodel">Gitlab projects</a>
-      &rsaquo;
-      <label>{{ project.name }}</label>
-    </div>
-
- {% endblock %}
-
-{% block bodyclass %}bg-light{% endblock %}
-
-{% block extrastyle %}
-     <link href="{% static '/core/bootstrap/css/bootstrap-v5.1.3.min.css' %}" rel="stylesheet" type="text/css"/>
-
+{% block extra_css %}
      <link rel="stylesheet" href="{% static 'core/css/gitlab-statistics-admin.css' %}"/>
 
 {% endblock %}
 
-{% block bodyheader %}
-    <div class="bg-white container">
-
-      <div class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · {% trans "Project report" %}</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">{% trans "Project members, branch configuration and observed activity." %}</p></div>
-{% endblock %}
-
-{% block bodyfooter %}
-
-{#    <script src="{% static 'core/bootstrap/js/bootstrap-v5.1.3.bundle.min.js' %}"></script>#}
-
-    <script src="{% static 'core/bootstrap/js/popper-v2.10.2.min.js' %}"></script>
-    <script src="{% static 'core/bootstrap/js/bootstrap-v5.1.3.min.js' %}"></script>
-
-
-{% endblock %}
-
-
-
-{% block content %}
-<main class="gitlab-report">
+{% block main-layout %}
+<a class="gs-skip-link" href="#main-content">Saltar al contenido principal</a>
+<div class="gs-shell">
+  {% include "gitlab/_sidebar.html" with active_view="reports" %}
+  <main class="gs-main" id="main-content">
+<div class="gitlab-report">
+<header class="gitlab-report__header"><span class="gitlab-report__eyebrow">GitLab Statistics · Informe del proyecto</span><h1 class="gitlab-report__title">{{ project.name }}</h1><p class="gitlab-report__description">Miembros, configuración de ramas y actividad observada.</p></header>
 
 
 <style>
@@ -76,14 +40,14 @@
 
 
 
-    <table class="table caption-top table-hover">
-    <caption>Members of {{ project.name }} <span class="badge bg-success">{{ project_members|length }}</span></caption>
-        <thead class="table-light">
+    <table class="gs-report-table w-full text-left text-sm">
+    <caption>Miembros de {{ project.name }} <span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800">{{ project_members|length }}</span></caption>
+        <thead class="bg-slate-50 text-slate-600">
         <tr>
             <th scope="col">#</th>
             <th>Avatar</th>
-            <th>Member</th>
-            <th>Role</th>
+            <th>Miembro</th>
+            <th>Rol</th>
             </tr>
         </thead>
         <tbody>
@@ -91,7 +55,7 @@
                 <tr>
                     <th scope="row">{{ forloop.counter }}</th>
                     <td><img width="80" height="80" src="{{ m.avatar_url }}" alt="{{ m.name }}" title="{{ m.name }}" ></td>
-                    <td><a target="_blank" href="{{ m.web_url }}">{{m.name}}</a></td>
+                    <td><a target="_blank" rel="noopener noreferrer" href="{{ m.web_url }}" aria-label="Abrir perfil GitLab de {{ m.name }}">{{m.name}}</a></td>
                     <td>{{ m.role }}</td>
                 </tr>
             {% endfor %}
@@ -106,27 +70,27 @@
 
 
 
-    <table class="table caption-top table-hover">
-    <caption>Branches of {{ project.name }} <span class="badge bg-success">{{ project_branches|length }}</span></caption>
-        <thead class="table-light">
+    <table class="gs-report-table w-full text-left text-sm">
+    <caption>Ramas de {{ project.name }} <span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800">{{ project_branches|length }}</span></caption>
+        <thead class="bg-slate-50 text-slate-600">
             <tr>
                 <th scope="col">#</th>
-                <th>Branch</th>
-                <th>Protected</th>
-                <th>Merged</th>
-                <th>Can push</th>
-                <th>Developers can push</th>
-                <th>Developers can merge</th>
-                <th>Committer email</th>
-                <th>Committed date</th>
-                <th>Commit short id</th>
+                <th>Rama</th>
+                <th>Protegida</th>
+                <th>Fusionada</th>
+                <th>Puede enviar cambios</th>
+                <th>Desarrolladores pueden enviar</th>
+                <th>Desarrolladores pueden fusionar</th>
+                <th>Correo del autor</th>
+                <th>Fecha del commit</th>
+                <th>ID corto del commit</th>
             </tr>
         </thead>
         <tbody>
             {% for b in project_branches %}
                 <tr>
                     <th scope="row">{{ forloop.counter }}</th>
-                    <td><a target="_blank" href="{{ b.web_url }}">{{b.name}}</a></td>
+                    <td><a target="_blank" rel="noopener noreferrer" href="{{ b.web_url }}" aria-label="Abrir rama {{ b.name }} en GitLab">{{b.name}}</a></td>
                     <td>{{ b.protected }}</td>
                     <td>{{ b.merged }}</td>
                     <td>{{ b.can_push }}</td>
@@ -147,9 +111,9 @@
 <br/>
 
 
-    <table class="table caption-top table-hover">
-    <caption>Productivity of {{ project.name }} <span class="badge bg-success"> last 30th days</span></caption>
-        <thead class="table-light">
+    <table class="gs-report-table w-full text-left text-sm">
+    <caption>Actividad de {{ project.name }} <span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800"> last 30th days</span></caption>
+        <thead class="bg-slate-50 text-slate-600">
         <tr>
             <th scope="col">#</th>
             <th>Avatar</th>
@@ -168,22 +132,22 @@
                     <tr>
                         <th scope="row">{{ forloop.counter }}</th>
                         <td><img width="80" height="80" src="{{ user.avatar_url }}" alt="{{ obj.name }}" title="{{ user.name }}" ></td>
-                        <td><a target="_blank" href="{{ user.web_url }}">{{ user.name}}</a></td>
+                        <td><a target="_blank" rel="noopener noreferrer" href="{{ user.web_url }}" aria-label="Abrir perfil GitLab de {{ user.name }}">{{ user.name}}</a></td>
                         <td>{{ user.total }}</td>
                         {% for d in dates %}
 
                             {% if user.dates and d in user.dates %}
 
                                     <td>
-                                        <span class="badge bg-success">
+                                        <span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800">
 
-                                            {{ user.dates.d | default:'WORK'  }}
+                                            {{ user.dates.d | default:'Actividad registrada'  }}
 
                                         </span>
                                     </td>
 
                             {% else %}
-                                <td><span class="badge bg-black"> NOT WORK </span> </td>
+                                <td><span class="inline-flex rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700"> Sin actividad registrada </span> </td>
                             {% endif %}
                         {% endfor %}
                     </tr>
@@ -193,7 +157,8 @@
     </table>
 
 
-</main>
-
-{% endblock %}
+</div>
+  </main>
+</div>
+{% endblock main-layout %}
 

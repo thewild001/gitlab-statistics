@@ -42,10 +42,6 @@ class GitlabProjectModelAdmin(ExportActionMixin, ModelAdminObjectActionsMixin, B
             obj.save()
             messages.success(request, "Successfully made lowercase!")
 
-    # class Media:
-    #    js = ['core/bootstrap/js/bootstrap-v5.1.3.bundle.min.js']
-    #    css = ['core/bootstrap/css/bootstrap-v5.1.3.min.css']
-
     def display_object_actions_list(self, obj=None):
         return self.display_object_actions(obj, list_only=True)
 
